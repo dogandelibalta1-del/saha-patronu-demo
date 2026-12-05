@@ -17,7 +17,7 @@ let d=team?1:-1,gy=team?600:20,own=620-gy;
 let place=(p,x,y)=>{p.x=x;p.y=y;p.vx=p.vy=0;p.decisionAt=0;};
 for(const p of players){p.vx=p.vy=0;p.decisionAt=0;if(p.sentOff||p===owner)continue;
 let has=p.t===team;
-if(kind==='penalty'){if(!has&&p.i===0)place(p,210,gy);else if(p.i===0)place(p,210,own+d*12);else place(p,45+(p.i-1)*36,gy-d*(125+(has?0:22)));}
+if(kind==='penalty'){if(!has&&p.i===0)place(p,210,gy);else if(p.i===0)place(p,210,own+d*12);else {let slots=has?[[72,112],[142,143],[214,151],[286,143],[348,112],[105,181],[175,205],[245,205],[315,181]]:[[48,138],[112,150],[180,155],[248,155],[316,150],[372,138],[145,181],[210,185],[275,181],[350,190]];let list=side(p.t).filter(q=>q.i&&q!==owner);let [sx,depth]=slots[list.indexOf(p)]||[210,235];place(p,sx,gy-d*depth);}}
 else if(kind==='corner'){if(!has&&p.i===0)place(p,210,gy-d*12);else if(p.i===0)place(p,210,own+d*12);else if(has&&p.i>=5)place(p,130+(p.i-5)*30,gy-d*(p.i>=8?45:105));else if(!has&&p.i<=7)place(p,125+p.i*25,gy-d*(p.i<=4?27:78));else place(p,clamp(p.bx,30,390),clamp(gy-d*(has?230:160),30,590));}
 else if(kind==='goal'){if(!has&&Math.abs(p.x-210)<110&&Math.abs(p.y-own)<100)place(p,clamp(p.x,30,390),own+d*110);}
 else if(kind==='free'||kind==='directFree'||kind==='throw'){if(!has&&p.i&&dist(p,{x,y})<(kind==='throw'?14:53)){let dx=p.x-x,dy=p.y-y,l=Math.hypot(dx,dy)||1,r=kind==='throw'?16:55;let nx=clamp(x+dx/l*r,24,396),ny=clamp(y+dy/l*r,26,594);if(Math.hypot(nx-x,ny-y)<r-1){nx=clamp(x+(x<210?r:-r),24,396);ny=y;}place(p,nx,ny);}}

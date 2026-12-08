@@ -88,3 +88,17 @@ Galibiyet %30.25/36.75/35.75/41.5/51.5. Kontra ölçümü 6 gerçek saniye=108 f
 
 ## V11.60
 Kontra ölçüm penceresi 3 simülasyon saniyesi (54 futbol saniyesi), matris 100 top kazanımı başına kontra şut oranı ekli. Defansif ileri koşular formasyonun son sırasına göre, daha uzun destek mesafesi ve açık dikine pas tercihi; ofansif orta saha geri dönüş gecikmesi .36 yerine .24. Skor bonusu yok. Teknik test {"goals":[0,1],"stats":[{"shots":8,"counterShots":0,"counterGoals":0,"starts":12},{"shots":17,"counterShots":2,"counterGoals":0,"starts":12}],"finite":true}. Önceki kontra sayıları farklı pencere nedeniyle doğrudan karşılaştırılamaz. Tam matris bekleniyor. Ana oyun değişmedi.
+
+## V11.60 kullanıcı matrisi — 1000 maç
+Sırasıyla galibiyet/beraberlik/galibiyet; gol; kontra şut; kontra gol; 100 kazanımda kontra şut; açık yakalanma:
+Çok defansif/Defansif 27/19/54;1.55–2.18;1.59–1.40;.21–.24;12.8–10.9;.80–.79
+Çok defansif/Dengeli 33/23/44;1.57–1.89;1.42–1.12;.21–.20;11.7–8.9;.80–.82
+Çok defansif/Ofansif 29/24/47;1.52–2.03;1.76–1.59;.27–.29;13.4–11.7;.76–.87
+Çok defansif/Çok ofansif 41/17/42;1.71–1.83;1.65–1.74;.26–.26;12.7–12.9;.92–1.05
+Defansif/Dengeli 41/21/38;1.66–1.70;1.51–1.70;.19–.23;11.4–13.0;.97–1.03
+Defansif/Ofansif 39/23/38;1.74–1.76;1.64–1.79;.35–.29;12.5–13.3;.89–.76
+Defansif/Çok ofansif 28/19/53;1.62–2.20;1.34–1.50;.21–.28;10.5–11.2;.96–.93
+Dengeli/Ofansif 31/37/32;1.69–1.80;1.45–1.59;.27–.23;11.3–12.4;.93–.89
+Dengeli/Çok ofansif 27/24/49;1.51–2.15;1.57–1.85;.22–.43;12.1–13.7;.98–1.09
+Ofansif/Çok ofansif 36/19/45;1.78–1.85;1.45–1.68;.21–.30;10.8–12.1;1.24–1.05
+Galibiyet %32.5/40.5/35/38.25/47.25. Beraberlik %22.6. Çok ofansif üstünlüğü azaldı; çok defansif/çok ofansif 41/42. Öneri: aynı sürümde tekrar matris veya 1000 maç/eşleşme ile doğrulama; dengeli/çok ofansif farkı için şut/xG/topa sahip olma ve geçiş dışı hücum analizi. Kod değiştirilmedi.

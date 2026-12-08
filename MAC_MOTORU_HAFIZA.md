@@ -71,3 +71,17 @@ Ortalama galibiyet sırasıyla %33.25,35.5,33.25,38.75,51.75; beraberlik %23.0; 
 
 ## V11.59
 Kontra ölçümü: açık oyunda sahiplik değişiminden sonraki 6 simülasyon saniyesinde şut ve gol, duran top hariç. Açık yakalanma: top kaybında topun kale tarafında en fazla 4 rakip saha oyuncusu. Matris ve tek test raporuna eklendi. Ofansif bekler daha erken ve ileri bindiriyor; skor bonusu yok. Duran top restart geçiş sayacını temizliyor. Teknik test: {"goals":[2,0],"stats":[{"shots":13,"counterShots":1,"counterGoals":0,"starts":14,"exposed":0},{"shots":11,"counterShots":0,"counterGoals":0,"starts":14,"exposed":0}],"finite":true}. Tam matris ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.59 kullanıcı matrisi — 1000 maç
+Sırasıyla galibiyet/beraberlik/galibiyet; gol; kontra şut; kontra gol; açık yakalanma:
+Çok defansif/Defansif 35/21/44;1.66–1.90;2.60–2.56;.35–.33;.84–.77
+Çok defansif/Dengeli 26/29/45;1.58–1.98;2.68–2.46;.43–.38;.86–.94
+Çok defansif/Ofansif 34/25/41;1.62–1.86;2.89–3.16;.39–.53;.83–.88
+Çok defansif/Çok ofansif 26/17/57;1.45–2.14;2.44–3.18;.37–.46;.92–1.05
+Defansif/Dengeli 38/23/39;1.62–1.73;2.61–2.27;.29–.43;.79–.83
+Defansif/Ofansif 40/18/42;1.73–1.86;2.67–2.90;.39–.39;.82–.88
+Defansif/Çok ofansif 25/21/54;1.38–2.13;2.34–3.60;.28–.47;.93–.88
+Dengeli/Ofansif 31/17/52;1.39–1.99;2.30–3.21;.28–.60;1.13–.99
+Dengeli/Çok ofansif 28/24/48;1.67–2.09;2.22–3.35;.27–.56;1.13–1.08
+Ofansif/Çok ofansif 31/22/47;1.77–2.15;2.77–3.63;.48–.63;1.20–1.27
+Galibiyet %30.25/36.75/35.75/41.5/51.5. Kontra ölçümü 6 gerçek saniye=108 futbol saniyesi; geniş tanım, top kazanımı başına oran ve daha kısa pencere ile doğrulanmalı. Açık yakalanma farkı sınırlı. Öneri: top kaybı sonrası geçiş davranışı ve ileri pas seçenekleri incelensin, yapay skor bonusu yok. Motor bu kayıt sırasında değiştirilmedi.

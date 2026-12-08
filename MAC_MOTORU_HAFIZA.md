@@ -1,0 +1,56 @@
+# Saha Patronu — Maç motoru geliştirme hafızası
+Son doğrulanan sürüm: V11.58. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.58
+
+## Yeni sohbet başlangıcı
+Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
+
+## Sabit kararlar
+- Bağımsız tarayıcı Canvas demosu, dikey saha, 11'e 11. Delibalta altta, rakip üstte; devrede taraf değiştirme yok. 300 saniye = 90 futbol dakikası.
+- Akıcı hareket, gerçekçi kararlar; istatistik uğruna yapay olay üretme veya akışı bozma. Taç ve faul için özellikle geçerli.
+- Yorgunluk sadece maç içinde; her yeni maç %100 enerji. Kalıcı kondisyon, moral, sakatlık veya yeni oyuncu özelliği ekleme.
+- Ana oyun oyuncu kartlarındaki 16 özellik kullanılacak. Genel güç ve kart nadirliği doğrudan sonuç bonusu olmamalı. Demo şimdilik rating girdisinden +/-7 rastgele özellik üretir (40–99); gerçek kadrolar bağlı değil.
+
+## Mimari
+engine.js: simülasyon, hareket, top fiziği, kararlar, duran toplar, taktik, enerji ve istatistik. render.js: Canvas ve gol/kurtarış görselleri. app.js: arayüz, testler, enerji listesi. test-worker.js: paralel headless simülasyon. index.html: kontroller ve cache-busting sürümleri. Test adımı .05 saniye; maç 6000 adım civarı. Testlerde taktikler ve ratingler dönüşümlü saha taraflarına atanır, sonuçlar asıl takıma geri eşlenir. Ana oyun Cloudflare Workers/D1 ayrı sistemdir.
+
+## Oyuncu özellikleri
+Saha: pace (hız), shot (şut), pass (pas), dribble (çalımlar), defense (savunma), physical (fizik), position (pozisyon), finishing (bitiricilik).
+Kaleci: reflex, position, aerial, oneOnOne, handling, longPass, shortPass, agility. rating(v)=clamp(1+(v-75)/85,.45,1.35). Tüm etkilerin ayrı kontrollü testleri henüz tamamlanmadı.
+
+## Geliştirilen sistemler
+Pas seçimi, kısa/orta/uzun pas, pas koridoru ve baskı, topsuz koşular, ara pas, kanat/merkez hücumu, top kontrolü, çalım ve fiziksel top saklama, top kapma, geçişler, savunma çizgisi ve orta saha desteği, şut kalitesi/mesafesi/xG, blok, karşı karşıya, kafa şutu ve hava topu, kaleci açı kapatma/çıkış/kurtarış/sekme/dağıtım, gol animasyonu, kaleci kurtarış animasyonu. Duran toplar: taç, aut, korner, frikik, direkt frikik, penaltı; baraj 9.15 m, penaltı dizilimi, korner hücum/savunma yerleşimi, duran top geçiş animasyonu. Faul şiddeti, sarı, ikinci sarı, kırmızı, sınırlı avantaj (geri çağırma yok). Ofsayt ve ofsayt taktiği ayrı kavramlar; normal ofsayt sıklığı son testlerde çok düşük, incelenecek.
+Enerji: hareket, pres, tempo, fizik ve oyun anlayışına bağlı tüketim; devrede +7, alt sınır 35; energyFactor=1-(100-energy)*.0035. Maç listesinde oyuncu enerjisi, testte devre ve maç sonu enerji, %65 altı oyuncu sayısı. Yeni maç reset %100.
+
+## Taktikler
+10 formasyon: 4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 3-4-3, 5-3-2, 5-4-1, 4-1-4-1, 4-4-1-1, 4-3-1-2.
+Oyun anlayışı -2 çok defansif, -1 defansif, 0 dengeli, 1 ofansif, 2 çok ofansif. Pas -1 kısa/0 karma/1 uzun. Hücum yönü left/right/wings/center/mix. Markaj zone/man. Müdahale -1 temkinli/0 normal/1 sert. Pres, tempo, çizgi 0–100 (varsayılan 50). Ofsayt taktiği 0/1. Amaç her seçimin doğal avantaj/dezavantajı olması; tek baskın taktik olmaması.
+V11.58 kodunda defansif alan bloğu ekran derinliği 145/200 üst sınırları, çok ofansif geçiş geri dönüş katsayısı .36. Etki büyüklüğü yeni matrisle doğrulanmalı.
+
+## Test sistemi ve son sonuçlar
+100/1000 maç; tek değişken pres/tempo/çizgi 50/90 veya dengeli/çok ofansif; 5 anlayış matrisi 10 eşleşme x100 =1000 maç. Eşit rating ve diğer ayarlar sabit; saha tarafı dengelenir. Devre gol/şut/xG/top kapma/enerji. Pas uzunluk dağılımı, hücum bölgeleri, çizgi, yakın baskı, kartlar, rakip ofsayt. V11.58 ekonomik 1 worker 120ms, dengeli 2 worker 40ms, turbo 4 worker 0ms; her 300 adımda bekleme. Varsayılan dengeli. CPU etkisi cihazda doğrulanmadı.
+V11.51 tek değişken: pres 50/90 galibiyet 41/41, enerji 72.58/66.96; tempo 50/90 galibiyet 40/39, enerji 72.54/62.97; çizgi 50/90 galibiyet 35/49, çizgi 31.1/35.7m. V11.52 dengeli/çok ofansif 35/53 galibiyet. V11.53 çok defansif ciddi gol üretim sorunu (.16–.24), V11.55 sonrası düzeldi. V11.57 matris (ilk/beraberlik/ikinci %; gol):
+Çok defansif/Defansif 36/19/45;1.77–1.98
+Çok defansif/Dengeli 39/24/37;1.91–1.89
+Çok defansif/Ofansif 28/21/51;1.62–2.27
+Çok defansif/Çok ofansif 27/27/46;1.61–2.07
+Defansif/Dengeli 36/15/49;1.74–2.09
+Defansif/Ofansif 30/11/59;1.41–2.25
+Defansif/Çok ofansif 23/18/59;1.36–2.16
+Dengeli/Ofansif 33/23/44;1.70–1.87
+Dengeli/Çok ofansif 31/15/54;1.46–1.97
+Ofansif/Çok ofansif 36/25/39;1.73–1.87
+V11.58 bir teknik maç 2–4, konumlar sonlu; bu denge kanıtı değil.
+Önceki hedefler (katı kota değil): gol 2.5–3, şut 22–28, isabet 8–11, kurtarış 6–9, pas isabeti %80–88, pas 250–350, faul 12–18 (sonradan akış için azaltıldı), ofsayt 2–3, korner 7–10, penaltı .20–.35, sarı 2–4, kırmızı .10–.20, beraberlik %20–30, taç 8–12 (akış öncelikli), çalım 10–15. V11.50 faul 11.62, taç 1.49, ofsayt .16, gol 3.02. Farklı taktikli testler doğrudan sürüm kıyası değildir.
+
+## Sürüm geçmişi özeti
+11.21 özellik eşleme; .23 xG/hava topu; .24 penaltı dizilimi; .25 kaleci müdahale; .26 savunma geri çekilme; .27 korner dizilimi; .35–36 çalım/duel; .37 kurtarış animasyonu; .38 kaleci zekâsı; .39 frikik/şut; .40 faul/kart/avantaj; .41 topsuz koşu; .42 gol animasyonu; .43 sonrası pas/taç ve taktik geliştirmeleri; .47–49 faul, enerji, ofsayt dengeleme; .50 devre ve tek taktik testleri; .51 hızlandırılmış test; .53–57 anlayış matrisi ve dengeleme; .58 CPU modları ve savunma geçişi. Ara sürümlerin tam ayrıntısı Git commit geçmişinden doğrulanmalı.
+
+## Sıradaki işler
+1. V11.58 matris testi ve ekonomik mod CPU kontrolü. Çok ofansif üstünlüğü ve defansif kontra dengesi.
+2. Kontra atak özel istatistikleri ve test duraklatma/iptal kontrolü henüz yok.
+3. Normal ofsayt, taç, şut/gol dağılımını akışı bozmadan doğrula. Aynı ayarlı eşit güç kontrol testi, farklı güç/özellik testleri, formasyon ve tüm taktiklerin karşılaştırması.
+4. Gerçek oyuncu kadrosu, pozisyon uyumu, oyuncu değişikliği, canlı taktik değişikliği, sunucu otoritesi ve ana oyun entegrasyonu ayrı aşamalar; yapılmış kabul etme.
+5. Ana oyun entegrasyonu öncesi kullanıcı onayı, staging ve geri dönüş planı.
+
+## Çalışma kuralı
+GitHub dosyalarını güncel SHA ile değiştir, JS syntax kontrolü ve headless test yap, index ve worker cache sürümlerini eşleştir, gerçek commit ve test durumunu bildir. Kullanıcıya demo linkini ver. Mobil/CPU/görsel test yapılmadıysa açıkça söyle. Bu kayıt geçmiş sohbet özeti, ekran görüntüleri ve mevcut kaynak koddan derlendi; tüm sohbetlerin kelimesi kelimesine arşivi değildir.

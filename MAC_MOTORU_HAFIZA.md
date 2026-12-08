@@ -54,3 +54,17 @@ V11.58 bir teknik maç 2–4, konumlar sonlu; bu denge kanıtı değil.
 
 ## Çalışma kuralı
 GitHub dosyalarını güncel SHA ile değiştir, JS syntax kontrolü ve headless test yap, index ve worker cache sürümlerini eşleştir, gerçek commit ve test durumunu bildir. Kullanıcıya demo linkini ver. Mobil/CPU/görsel test yapılmadıysa açıkça söyle. Bu kayıt geçmiş sohbet özeti, ekran görüntüleri ve mevcut kaynak koddan derlendi; tüm sohbetlerin kelimesi kelimesine arşivi değildir.
+
+## V11.58 kullanıcı testi — 1000 maç, dengeli CPU modu
+Eşleşmeler (ilk/beraberlik/ikinci %, gol):
+- Çok defansif/Defansif 28/27/45; 1.79–2.11
+- Çok defansif/Dengeli 45/24/31; 1.86–1.54
+- Çok defansif/Ofansif 34/27/39; 1.66–1.90
+- Çok defansif/Çok ofansif 26/20/54; 1.59–2.40
+- Defansif/Dengeli 40/22/38; 1.87–1.69
+- Defansif/Ofansif 31/28/41; 1.87–2.13
+- Defansif/Çok ofansif 26/20/54; 1.57–2.54
+- Dengeli/Ofansif 36/20/44; 1.79–1.89
+- Dengeli/Çok ofansif 28/20/52; 1.43–1.99
+- Ofansif/Çok ofansif 31/22/47; 1.54–1.98
+Ortalama galibiyet sırasıyla %33.25,35.5,33.25,38.75,51.75; beraberlik %23.0; gol 3.714. Çok ofansif üstünlüğü sürüyor. Öneri: top kaybı sonrası açık alan ve kontra şut/gol ölçümü; mekanizma doğrulanmadan yeni katsayı değişikliği yapma. CPU yükü ölçülmedi. Bu kayıt sırasında motor değiştirilmedi.

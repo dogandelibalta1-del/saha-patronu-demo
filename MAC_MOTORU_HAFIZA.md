@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Son doğrulanan sürüm: V11.59. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.59
+Son doğrulanan sürüm: V11.60. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.60
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -85,3 +85,6 @@ Dengeli/Ofansif 31/17/52;1.39–1.99;2.30–3.21;.28–.60;1.13–.99
 Dengeli/Çok ofansif 28/24/48;1.67–2.09;2.22–3.35;.27–.56;1.13–1.08
 Ofansif/Çok ofansif 31/22/47;1.77–2.15;2.77–3.63;.48–.63;1.20–1.27
 Galibiyet %30.25/36.75/35.75/41.5/51.5. Kontra ölçümü 6 gerçek saniye=108 futbol saniyesi; geniş tanım, top kazanımı başına oran ve daha kısa pencere ile doğrulanmalı. Açık yakalanma farkı sınırlı. Öneri: top kaybı sonrası geçiş davranışı ve ileri pas seçenekleri incelensin, yapay skor bonusu yok. Motor bu kayıt sırasında değiştirilmedi.
+
+## V11.60
+Kontra ölçüm penceresi 3 simülasyon saniyesi (54 futbol saniyesi), matris 100 top kazanımı başına kontra şut oranı ekli. Defansif ileri koşular formasyonun son sırasına göre, daha uzun destek mesafesi ve açık dikine pas tercihi; ofansif orta saha geri dönüş gecikmesi .36 yerine .24. Skor bonusu yok. Teknik test {"goals":[0,1],"stats":[{"shots":8,"counterShots":0,"counterGoals":0,"starts":12},{"shots":17,"counterShots":2,"counterGoals":0,"starts":12}],"finite":true}. Önceki kontra sayıları farklı pencere nedeniyle doğrudan karşılaştırılamaz. Tam matris bekleniyor. Ana oyun değişmedi.

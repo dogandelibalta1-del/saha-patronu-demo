@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Son doğrulanan sürüm: V11.58. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.58
+Son doğrulanan sürüm: V11.59. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.59
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -68,3 +68,6 @@ Eşleşmeler (ilk/beraberlik/ikinci %, gol):
 - Dengeli/Çok ofansif 28/20/52; 1.43–1.99
 - Ofansif/Çok ofansif 31/22/47; 1.54–1.98
 Ortalama galibiyet sırasıyla %33.25,35.5,33.25,38.75,51.75; beraberlik %23.0; gol 3.714. Çok ofansif üstünlüğü sürüyor. Öneri: top kaybı sonrası açık alan ve kontra şut/gol ölçümü; mekanizma doğrulanmadan yeni katsayı değişikliği yapma. CPU yükü ölçülmedi. Bu kayıt sırasında motor değiştirilmedi.
+
+## V11.59
+Kontra ölçümü: açık oyunda sahiplik değişiminden sonraki 6 simülasyon saniyesinde şut ve gol, duran top hariç. Açık yakalanma: top kaybında topun kale tarafında en fazla 4 rakip saha oyuncusu. Matris ve tek test raporuna eklendi. Ofansif bekler daha erken ve ileri bindiriyor; skor bonusu yok. Duran top restart geçiş sayacını temizliyor. Teknik test: {"goals":[2,0],"stats":[{"shots":13,"counterShots":1,"counterGoals":0,"starts":14,"exposed":0},{"shots":11,"counterShots":0,"counterGoals":0,"starts":14,"exposed":0}],"finite":true}. Tam matris ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi.

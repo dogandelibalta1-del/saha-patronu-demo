@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Son doğrulanan sürüm: V11.60. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.60
+Son doğrulanan sürüm: V11.61. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.61
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -102,3 +102,6 @@ Dengeli/Ofansif 31/37/32;1.69–1.80;1.45–1.59;.27–.23;11.3–12.4;.93–.89
 Dengeli/Çok ofansif 27/24/49;1.51–2.15;1.57–1.85;.22–.43;12.1–13.7;.98–1.09
 Ofansif/Çok ofansif 36/19/45;1.78–1.85;1.45–1.68;.21–.30;10.8–12.1;1.24–1.05
 Galibiyet %32.5/40.5/35/38.25/47.25. Beraberlik %22.6. Çok ofansif üstünlüğü azaldı; çok defansif/çok ofansif 41/42. Öneri: aynı sürümde tekrar matris veya 1000 maç/eşleşme ile doğrulama; dengeli/çok ofansif farkı için şut/xG/topa sahip olma ve geçiş dışı hücum analizi. Kod değiştirilmedi.
+
+## V11.61
+Kullanıcı V11.60 tekrar testi istemedi; mevcut 100 maç/eşleşme matrisi yeterli. Ofansif genel ileri yerleşim 10→7, orta saha ekstra bindirme 18→12, ileri pas zihniyet katsayısı .08→.045; ilk orta saha oyuncusu hücumda geride destek sağlar. Dengeli alan markajında savunma hattı topa göre daha kompakt. Kontra ölçümü değişmedi. Teknik test [{"mind":-2,"goals":[1,2],"shots":[11,14],"finite":true},{"mind":0,"goals":[2,2],"shots":[12,9],"finite":true}]. İstatistiksel denge henüz doğrulanmadı. Ana oyun değişmedi.

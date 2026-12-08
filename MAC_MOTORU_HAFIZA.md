@@ -105,3 +105,17 @@ Galibiyet %32.5/40.5/35/38.25/47.25. Beraberlik %22.6. Çok ofansif üstünlüğ
 
 ## V11.61
 Kullanıcı V11.60 tekrar testi istemedi; mevcut 100 maç/eşleşme matrisi yeterli. Ofansif genel ileri yerleşim 10→7, orta saha ekstra bindirme 18→12, ileri pas zihniyet katsayısı .08→.045; ilk orta saha oyuncusu hücumda geride destek sağlar. Dengeli alan markajında savunma hattı topa göre daha kompakt. Kontra ölçümü değişmedi. Teknik test [{"mind":-2,"goals":[1,2],"shots":[11,14],"finite":true},{"mind":0,"goals":[2,2],"shots":[12,9],"finite":true}]. İstatistiksel denge henüz doğrulanmadı. Ana oyun değişmedi.
+
+## V11.61 kullanıcı matrisi — 1000 maç
+Galibiyet/beraberlik/galibiyet; gol; kontra şut; kontra gol; 100 kazanımda kontra şut; açık yakalanma:
+Çok defansif/Defansif 33/21/46;1.74–1.94;1.56–1.29;.23–.19;12.4–10.2;.73–.80
+Çok defansif/Dengeli 28/20/52;1.40–1.87;1.58–1.45;.16–.25;12.8–11.4;.84–.67
+Çok defansif/Ofansif 36/19/45;1.80–1.98;1.30–1.79;.21–.38;10.1–13.7;.81–.97
+Çok defansif/Çok ofansif 20/24/56;1.42–2.05;1.37–1.75;.26–.20;11.0–12.7;.96–.82
+Defansif/Dengeli 43/22/35;1.85–1.71;1.36–1.17;.22–.18;10.7–9.2;.91–.77
+Defansif/Ofansif 24/22/54;1.35–2.05;1.62–1.53;.24–.26;12.3–11.1;.91–.99
+Defansif/Çok ofansif 37/16/47;1.57–1.88;1.63–1.38;.29–.23;12.3–10.2;.91–1.09
+Dengeli/Ofansif 44/21/35;1.65–1.55;1.33–1.34;.20–.13;10.5–10.9;.66–.79
+Dengeli/Çok ofansif 30/23/47;1.35–1.73;1.19–1.49;.10–.24;9.4–11.5;1.02–.81
+Ofansif/Çok ofansif 37/23/40;1.66–1.71;1.55–1.65;.25–.36;11.4–12.3;.97–1.01
+Galibiyet %29.25/37.5/40.25/42.75/47.5. Beraberlik %21.1. Ortalama gol 3.521. Öneri: çok defansif yerleşimde çıkış pası ve hücum desteği; matris raporuna normal hücum şut/xG ekle. Kullanıcı aynı sürüm tekrar testi istemiyor. Kod değiştirilmedi.

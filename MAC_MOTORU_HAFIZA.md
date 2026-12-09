@@ -188,3 +188,6 @@ Galibiyet 72/24/4; gol 1.46/.10; şut 12.94/.34; pas isabeti 73.1/47.1%; kontrol
 
 ## V11.67
 Uzun pas ek mesafe hatası .09→.025, baskı .045→.018; rakip iniş noktası takibi kalan uçuş süresi, hız ve enerjiyle sınırlı; uzun pas orta saha ikinci top desteği; kısa üçgen ağırlığı .60→.35 ve mesafe artırıldı. Kontrollü top ölçümü korundu. Teknik test [{"goals":[1,0],"stats":[{"passes":132,"complete":108,"shots":16,"pos":65.34999999999843},{"passes":89,"complete":68,"shots":2,"pos":39.69999999999988}],"finite":true},{"goals":[0,2],"stats":[{"passes":101,"complete":74,"shots":2,"pos":47.69999999999943},{"passes":131,"complete":104,"shots":14,"pos":61.84999999999862}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.67.
+
+## V11.67 kullanıcı testi — 50 maç kısa/uzun
+Galibiyet 70/26/4; gol 1.74/.28; şut 12.36/2.74; pas isabeti 82.4/76.3%; kontrollü top 59.6/40.4%; hava topu 8.54/13.54; xG 1.55/.27; pas 131.18/95.42; kısa/orta/uzun 54.3/34.1/11.6 ve 8.4/27.5/64.1; enerji 69.39/71.58. Ortalama gol 2.02. Pas isabeti toparlandı fakat uzun pas hücum üretimi yetersiz. Sonraki adım: uzun pas tercihinin ileri bölgede koşula bağlanması, kazanılan hava topu sonrası destek ve şut kararı incelensin; pas hata katsayıları korunsun. Motor değiştirilmedi.

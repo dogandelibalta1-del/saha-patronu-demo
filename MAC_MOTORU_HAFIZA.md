@@ -142,3 +142,17 @@ Galibiyet 33/28/39.5/42/47.5; 50 maç/eşleşme nedeniyle belirsizlik yüksek. D
 
 ## V11.63
 Kullanıcı kararı: defansif takımları hücum bonusuyla değil az gol yeme avantajıyla dengele. Alan markajında kendi kaleye yakın bölgede pres yapmayan en yakın stoper/bek şut koridorunu kapatır, diğer savunmacılar kompakt kademe, ilk orta saha geriden pas kanalını kapatır. Kaleci/şut/sonuç katsayıları değişmedi. Matrise hücum eden takımın engellenen şutları ve karşı karşıya sayısı eklendi. 50 maç/eşleşme varsayılanı korunuyor. Teknik test [{"mind":-2,"goals":[1,1],"shots":[10,12],"blocked":[2,4],"finite":true},{"mind":-1,"goals":[2,1],"shots":[14,11],"blocked":[2,1],"finite":true}]. Denge ve tarayıcı raporu henüz doğrulanmadı. Ana oyun değişmedi.
+
+## V11.63 kullanıcı matrisi — 500 maç
+Galibiyet/beraberlik/galibiyet; gol; normal şut; normal xG; hücum eden takımın engellenen şutu; karşı karşıya; kontra şut; kontra gol; 100 kazanımda kontra şut; açık yakalanma:
+Çok defansif/Defansif 24/32/44;1.36–1.84;10.92–12.10;1.38–1.64;2.94–3.36;1.30–1.64;1.48–1.78;.16–.20;11.9–13.7;.96–.86
+Çok defansif/Dengeli 32/28/40;1.56–1.56;11.38–12.04;1.43–1.50;2.60–3.00;1.94–1.58;1.48–1.34;.18–.14;11.8–11.0;.86–.90
+Çok defansif/Ofansif 24/24/52;1.58–2.06;10.94–12.76;1.31–1.59;2.24–3.46;2.08–1.36;1.14–1.30;.22–.16;9.3–9.9;.66–.68
+Çok defansif/Çok ofansif 32/40/28;1.54–1.76;10.96–13.08;1.24–1.67;1.94–3.10;2.02–1.60;1.38–1.62;.26–.20;10.6–12.3;.66–.98
+Defansif/Dengeli 32/26/42;1.58–1.74;11.16–11.56;1.35–1.41;2.24–2.64;1.64–1.38;1.06–1.32;.22–.22;8.5–10.3;.70–.60
+Defansif/Ofansif 30/32/38;1.60–1.78;11.12–12.16;1.29–1.41;2.26–2.84;1.62–1.52;1.46–1.50;.38–.20;12.0–12.5;.72–.68
+Defansif/Çok ofansif 30/16/54;1.46–1.96;10.72–12.82;1.20–1.55;1.88–2.88;1.84–1.62;1.52–1.36;.18–.28;12.0–9.9;.62–.76
+Dengeli/Ofansif 26/16/58;1.26–1.78;10.98–11.64;1.22–1.30;2.12–2.68;1.50–1.36;1.44–1.28;.12–.24;11.2–10.3;.68–1.22
+Dengeli/Çok ofansif 40/22/38;1.42–1.48;11.02–11.78;1.10–1.49;2.26–2.76;1.44–1.72;1.22–1.50;.10–.22;9.7–11.6;.84–.70
+Ofansif/Çok ofansif 34/28/38;1.60–1.56;10.94–11.06;1.18–1.23;2.50–2.48;1.58–1.42;1.48–1.14;.28–.12;10.9–8.3;.68–1.08
+Galibiyet %28/34/37/45.5/39.5. Öneri: pres yapan oyuncuların savunma hattını terk etmesi ve kademe kontrolü; xG farkı sürüyor. 50 maç/eşleşme belirsizliği yüksek. Kod değişmedi.

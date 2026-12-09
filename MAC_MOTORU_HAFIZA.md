@@ -239,3 +239,6 @@ Galibiyet 32/28/40; gol .94/1.22; şut 7.98/11.08; xG .92/1.33; açık oyun orta
 
 ## V11.75
 Alan / Adam markajı 50 maç tek değişken testi eklendi (mark zone/man). Motor davranışı değiştirilmedi; önce mevcut markaj dengesi ölçülecek. Ana oyun değişmedi.
+
+## V11.76
+V11.75 50 maç alan/adam: galibiyet 16/26/58, gol .58/1.50, çizgi 27.8/47.5m. Adam markajı yakın bölgeyle sınırlandı, savunmacı takip ağırlığı azaltıldı, kale tarafında duruş, alan savunmasına örtü ve takip eforuna enerji maliyeti eklendi. Sözdizimi kontrolü başarılı; 50 maç testi bekleniyor. Ana oyun değişmedi.

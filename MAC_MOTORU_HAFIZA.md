@@ -227,3 +227,6 @@ Galibiyet 14/24/62; gol .76/1.48; şut 6.96/11.98; xG .92/1.40; açık oyun orta
 
 ## V11.73
 Kanat koşuları erken başlar, ön/arka direk hedefleri ayrı, bir orta saha destek diğerleri güvence, pas uçuşunda hedef oyuncu korunur. Orta hedef mesafesi 145'e döndü. Worker ve app zaten i%2 ile taraf değiştirip sonuçları geri eşliyor. Teknik test [{"goals":[1,3],"stats":[{"shots":8,"crosses":0,"complete":0},{"shots":14,"crosses":6,"complete":4}],"finite":true},{"goals":[2,2],"stats":[{"shots":15,"crosses":1,"complete":0},{"shots":8,"crosses":4,"complete":1}],"finite":true}]. Ana oyun değişmedi.
+
+## V11.73 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 20/36/44; gol .90/1.26; şut 7.86/11.46; xG .91/1.42; açık oyun orta 2.90/3.72, ulaşan 1.40/1.78; açık yakalanma 1.00/1.16; kontra şut 1.14/1.94. V11.73 korunması önerildi; sonraki inceleme kanattan içe kat etme, ceza sahasına giriş ve yerden pas sonrası şut üretimi. 50 maç belirsizliği var. Motor değişmedi.

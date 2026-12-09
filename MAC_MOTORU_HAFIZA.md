@@ -221,3 +221,6 @@ Galibiyet 24/20/56; gol .94/1.70; şut 6.72/12.90; xG .82/1.63; top 52.1/47.9%; 
 
 ## V11.72
 Kanatlar: orta hedefi hız ve tahmini uçuş süresine göre önden hesaplanır; hedef ceza sahasına yaklaşmadan özel orta kararı verilmez; uygun yerden pas havalandırılmaz; geçişte merkez orta saha güvenliği ve açık koridorda hızlı kanat tercihleri. Teknik test [{"goals":[1,0],"stats":[{"shots":8,"crosses":3,"complete":2,"headers":2},{"shots":10,"crosses":6,"complete":2,"headers":0}],"finite":true},{"goals":[2,1],"stats":[{"shots":11,"crosses":1,"complete":1,"headers":1},{"shots":7,"crosses":0,"complete":0,"headers":0}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.72 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 14/24/62; gol .76/1.48; şut 6.96/11.98; xG .92/1.40; açık oyun orta 2.26/3.62, ulaşan .80/1.74; kontra şut 1.26/2.40; açık yakalanma 1.30/.90. Orta zamanlaması fazla kısıtlayıcı olabilir. Sonraki adım: topsuz koşular, ceza sahası doluluğu, orta hedefi ve merkez güvenliği kodunu incele; testte taraf etkisini kontrol et. Henüz motor değişmedi.

@@ -194,3 +194,6 @@ Galibiyet 70/26/4; gol 1.74/.28; şut 12.36/2.74; pas isabeti 82.4/76.3%; kontro
 
 ## V11.68
 Uzun pas tercihi kale mesafesine ve ileri ilerlemeye bağlı; geriye uzun pas cezalandırılır, son bölgede kısa bağlantı ve uygun şut önceliği, orta saha yakın desteği. Pas hata katsayıları korunuyor. Teknik test [{"goals":[1,1],"stats":[{"passes":163,"complete":134,"shots":10,"long":18},{"passes":74,"complete":57,"shots":12,"long":24}],"finite":true},{"goals":[0,2],"stats":[{"passes":86,"complete":63,"shots":5,"long":41},{"passes":145,"complete":119,"shots":13,"long":23}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.68.
+
+## V11.68 kullanıcı testi — 50 maç kısa/uzun
+Galibiyet 52/24/24; gol 1.28/.74; şut 11.18/6.42; pas isabeti 84.7/76.8%; kontrollü top 60.2/39.8%; hava topu 7.60/9.96; xG 1.32/.68; pas 140.04/90.82; kısa/orta/uzun 54.9/33.8/11.2 ve 20.9/43.1/35.9. Ortalama gol 2.02. Uzun pas hücum üretimi toparlandı, galibiyet farkı sürüyor. Öneri: mevcut pas stillerini geçici olarak sabitle, hücum yönü testlerine geç; daha sonra farklı kadro ve formasyonlarla tekrar değerlendir. Motor kodu değişmedi.

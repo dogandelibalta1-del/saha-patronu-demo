@@ -122,3 +122,6 @@ Galibiyet %29.25/37.5/40.25/42.75/47.5. Beraberlik %21.1. Ortalama gol 3.521. Ö
 
 ## V11.62
 Çok defansif takımın açık oyununda orta saha destek konumları topa ve formasyon sırasına göre, forvet ileri çıkışı rakip çizgisine göre, açık dikine pas seçimi iyileştirildi. Ofansif katsayılar değişmedi. Matrise normal hücum şut/xG eklendi (kontra ve setPiece hariç; duran top sonrası devam eden açık oyun dahil). Teknik test [{"mind":-2,"goals":[0,6],"stats":[{"shots":8,"openShots":8,"openXg":0.7205396925451538,"xg":0.7205396925451538,"counterShots":0},{"shots":19,"openShots":19,"openXg":2.899592362786569,"xg":2.899592362786569,"counterShots":0}],"finite":true},{"mind":0,"goals":[2,1],"stats":[{"shots":20,"openShots":15,"openXg":1.521090830323447,"xg":2.4527699116595634,"counterShots":5},{"shots":10,"openShots":10,"openXg":1.044590117731119,"xg":1.044590117731119,"counterShots":0}],"finite":true}]. Tam matris ve tarayıcı raporu doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.62.1
+Kullanıcı isteğiyle matris varsayılanı 50 maç/eşleşme (10 eşleşme, toplam 500 maç). 100 ve 1000 seçenekleri korunuyor. Motor ve simülasyon adımı değişmedi. JS syntax kontrolü başarılı; tarayıcı testi bekleniyor. Demo ?v=11.62.1.

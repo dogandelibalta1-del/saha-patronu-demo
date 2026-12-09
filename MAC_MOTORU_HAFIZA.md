@@ -176,3 +176,6 @@ Galibiyet 33.5/36.5/37/43/39.5; gol 3.538000000000001; beraberlik 24.2. Denge fa
 
 ## V11.65
 Oyun anlayışı sabit bırakıldı; pas stili aşaması. Pas mesafesi tercih katsayısı .32→.46, uzun pas aday mesafesi 310; kısa pas orta saha yakın destek, uzun pas forvetleri rakip çizgisine göre ileri konumlanır. Tek taktik testi 50 maç, kısa/karma, karma/uzun, kısa/uzun seçenekleri; varsayılan kısa/uzun. Teknik test [{"mode":-1,"goals":[1,2],"passes":115,"short":63,"long":13,"finite":true},{"mode":0,"goals":[0,2],"passes":109,"short":34,"long":25,"finite":true},{"mode":1,"goals":[2,2],"passes":98,"short":7,"long":63,"finite":true}]. 50 maçlık karşılaştırma ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.65.
+
+## V11.65 kullanıcı testi — 50 maç kısa/uzun pas
+Galibiyet 38/32/30; gol 1.12/1.02; şut 9.90/8.58; topa sahip olma 39.1/60.9%; pas isabeti 87.2/91.4%; hava topu 5.98/10.60; xG 1.21/1.02; pas 100.28/113.04; kısa/orta/uzun dağılım 53.3/35.6/11.1 ve 6.2/25.5/68.2%; enerji 72.43/73.53. Ortalama gol 2.14, ofsayt .02. Pas stilleri ayrışıyor; uzun pas isabeti ve topa sahip olma ölçümü incelenmeli, kısa destek iyileştirilebilir. 50 maç örneklemi sınırlı. Motor değişmedi.

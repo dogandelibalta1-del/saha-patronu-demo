@@ -156,3 +156,6 @@ Dengeli/Ofansif 26/16/58;1.26–1.78;10.98–11.64;1.22–1.30;2.12–2.68;1.50�
 Dengeli/Çok ofansif 40/22/38;1.42–1.48;11.02–11.78;1.10–1.49;2.26–2.76;1.44–1.72;1.22–1.50;.10–.22;9.7–11.6;.84–.70
 Ofansif/Çok ofansif 34/28/38;1.60–1.56;10.94–11.06;1.18–1.23;2.50–2.48;1.58–1.42;1.48–1.14;.28–.12;10.9–8.3;.68–1.08
 Galibiyet %28/34/37/45.5/39.5. Öneri: pres yapan oyuncuların savunma hattını terk etmesi ve kademe kontrolü; xG farkı sürüyor. 50 maç/eşleşme belirsizliği yüksek. Kod değişmedi.
+
+## V11.64
+Defansif alan markajında kendi kaleye yakın açık oyunda pres seçimi formasyona göre; uzaktaki savunmacının pres önceliği azaltıldı, aynı anda en fazla bir savunma hattı oyuncusu prese seçiliyor. Komşu savunmacı ve ilk orta saha boşalan bölgeye kademe desteği veriyor. Şut/kaleci katsayıları değişmedi. Teknik test [{"mind":-2,"goals":[5,1],"shots":[16,14],"finite":true},{"mind":-1,"goals":[3,2],"shots":[15,12],"finite":true}]. 50 maç/eşleşme testiyle doğrulanacak; ardından diğer taktiklere geçilecek. Ana oyun değişmedi. Demo ?v=11.64.

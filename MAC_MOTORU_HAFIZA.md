@@ -203,3 +203,6 @@ Hücum yönü: tercih edilen kanatta hücumcu ve bek desteği, iki kanatta geni�
 
 ## V11.69 kullanıcı testi — 50 maç sol/sağ
 Galibiyet 32/30/38; gol .96/1.14; şut 9.08/10.18; kontrollü top 50.6/49.4%; pas isabeti 80.2/81.1%; rakip yarı saha sol/merkez/sağ 46.9/43.8/9.3 ve 9.6/45.1/45.3%; enerji 71.26/71.42. Ortalama gol 2.10, orta 12.40. Sol/sağ ayrışması başarılı, şimdilik katsayılar korunsun. Sonraki test kanatlar/merkez 50 maç. Motor değişmedi.
+
+## V11.69 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 14/28/58; gol .60/1.70; şut 5.76/12.34; kontrollü top 54.7/45.3%; pas isabeti 81.8/84.5%; xG .65/1.59; bölge sol/merkez/sağ 33/33.5/33.6 ve 20/59.7/20.4; enerji 72.13/71.78. Ortalama gol 2.30, toplam orta 12.64 (takım bazında orta ölçümü eklenmeli). V11.70 önerisi: kanat hücumunda ceza sahasına koşular, geriye çıkarılan paslar, bindirme ve orta hedefi seçimi; sol/sağ dengesi korunsun. Motor değişmedi.

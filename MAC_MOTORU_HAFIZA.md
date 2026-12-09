@@ -236,3 +236,6 @@ Kanat oyuncusu açık koridor ve boşluk varsa içe kat eder; hız/çalım özel
 
 ## V11.74 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 32/28/40; gol .94/1.22; şut 7.98/11.08; xG .92/1.33; açık oyun orta 3.08/3.40, ulaşan 1.56/1.58; açık yakalanma .74/1.02. Hücum yönü ayarlarını şimdilik koruma önerisi; sonraki test alan/adam markajı. 50 maç kesin denge kanıtı değildir. Motor değiştirilmedi.
+
+## V11.75
+Alan / Adam markajı 50 maç tek değişken testi eklendi (mark zone/man). Motor davranışı değiştirilmedi; önce mevcut markaj dengesi ölçülecek. Ana oyun değişmedi.

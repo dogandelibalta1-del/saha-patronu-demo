@@ -173,3 +173,6 @@ Dengeli/Ofansif 30/22/48;1.60–2.08;10.34–11.86;1.11–1.40;1.94–2.68;1.50�
 Dengeli/Çok ofansif 34/28/38;1.60–1.60;10.82–11.48;1.20–1.29;2.00–2.86;1.48–1.54;1.14–1.72;.22–.30;8.9–13.0;1.08–.86
 Ofansif/Çok ofansif 34/36/30;1.70–1.72;10.56–11.82;1.08–1.46;2.36–2.54;1.54–1.86;1.48–1.48;.30–.20;11.3–10.8;1.04–.90
 Galibiyet 33.5/36.5/37/43/39.5; gol 3.538000000000001; beraberlik 24.2. Denge farkı azaldı, az gol yeme hedefi henüz doğrulanmadı. Kullanıcı tekrar aynı test istemiyor. Sonraki aşama pas stilleri, hücum yönü, markaj ve diğer taktiklerin kontrollü testi. Kod değiştirilmedi.
+
+## V11.65
+Oyun anlayışı sabit bırakıldı; pas stili aşaması. Pas mesafesi tercih katsayısı .32→.46, uzun pas aday mesafesi 310; kısa pas orta saha yakın destek, uzun pas forvetleri rakip çizgisine göre ileri konumlanır. Tek taktik testi 50 maç, kısa/karma, karma/uzun, kısa/uzun seçenekleri; varsayılan kısa/uzun. Teknik test [{"mode":-1,"goals":[1,2],"passes":115,"short":63,"long":13,"finite":true},{"mode":0,"goals":[0,2],"passes":109,"short":34,"long":25,"finite":true},{"mode":1,"goals":[2,2],"passes":98,"short":7,"long":63,"finite":true}]. 50 maçlık karşılaştırma ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.65.

@@ -191,3 +191,6 @@ Uzun pas ek mesafe hatası .09→.025, baskı .045→.018; rakip iniş noktası 
 
 ## V11.67 kullanıcı testi — 50 maç kısa/uzun
 Galibiyet 70/26/4; gol 1.74/.28; şut 12.36/2.74; pas isabeti 82.4/76.3%; kontrollü top 59.6/40.4%; hava topu 8.54/13.54; xG 1.55/.27; pas 131.18/95.42; kısa/orta/uzun 54.3/34.1/11.6 ve 8.4/27.5/64.1; enerji 69.39/71.58. Ortalama gol 2.02. Pas isabeti toparlandı fakat uzun pas hücum üretimi yetersiz. Sonraki adım: uzun pas tercihinin ileri bölgede koşula bağlanması, kazanılan hava topu sonrası destek ve şut kararı incelensin; pas hata katsayıları korunsun. Motor değiştirilmedi.
+
+## V11.68
+Uzun pas tercihi kale mesafesine ve ileri ilerlemeye bağlı; geriye uzun pas cezalandırılır, son bölgede kısa bağlantı ve uygun şut önceliği, orta saha yakın desteği. Pas hata katsayıları korunuyor. Teknik test [{"goals":[1,1],"stats":[{"passes":163,"complete":134,"shots":10,"long":18},{"passes":74,"complete":57,"shots":12,"long":24}],"finite":true},{"goals":[0,2],"stats":[{"passes":86,"complete":63,"shots":5,"long":41},{"passes":145,"complete":119,"shots":13,"long":23}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.68.

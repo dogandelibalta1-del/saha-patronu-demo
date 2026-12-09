@@ -200,3 +200,6 @@ Galibiyet 52/24/24; gol 1.28/.74; şut 11.18/6.42; pas isabeti 84.7/76.8%; kontr
 
 ## V11.69
 Hücum yönü: tercih edilen kanatta hücumcu ve bek desteği, iki kanatta genişlik, merkezde orta saha/forvet yakınlaşması; pas yönü tercihi açık koridor ve kale mesafesine göre. Pas stili katsayıları korundu. Tek taktik 50 maç seçenekleri sol/sağ, kanatlar/merkez, karma/kanatlar. Teknik test [{"pair":["left","right"],"goals":[1,1],"stats":[{"left":32.50000000000029,"center":36.95000000000004,"right":4.899999999999991,"crosses":6,"shots":13},{"left":7.599999999999981,"center":31.95000000000032,"right":28.900000000000276,"crosses":9,"shots":11}],"finite":true},{"pair":["wings","center"],"goals":[1,0],"stats":[{"left":21.45000000000017,"center":27.450000000000255,"right":20.15000000000015,"crosses":9,"shots":3},{"left":15.400000000000084,"center":39.49999999999989,"right":14.750000000000075,"crosses":5,"shots":12}],"finite":true}]. Tarayıcı 50 maç doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.69 kullanıcı testi — 50 maç sol/sağ
+Galibiyet 32/30/38; gol .96/1.14; şut 9.08/10.18; kontrollü top 50.6/49.4%; pas isabeti 80.2/81.1%; rakip yarı saha sol/merkez/sağ 46.9/43.8/9.3 ve 9.6/45.1/45.3%; enerji 71.26/71.42. Ortalama gol 2.10, orta 12.40. Sol/sağ ayrışması başarılı, şimdilik katsayılar korunsun. Sonraki test kanatlar/merkez 50 maç. Motor değişmedi.

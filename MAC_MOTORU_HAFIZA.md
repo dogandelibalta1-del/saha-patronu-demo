@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Son doğrulanan sürüm: V11.61. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.61
+Son doğrulanan sürüm: V11.62. Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=11.62
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -119,3 +119,6 @@ Dengeli/Ofansif 44/21/35;1.65–1.55;1.33–1.34;.20–.13;10.5–10.9;.66–.79
 Dengeli/Çok ofansif 30/23/47;1.35–1.73;1.19–1.49;.10–.24;9.4–11.5;1.02–.81
 Ofansif/Çok ofansif 37/23/40;1.66–1.71;1.55–1.65;.25–.36;11.4–12.3;.97–1.01
 Galibiyet %29.25/37.5/40.25/42.75/47.5. Beraberlik %21.1. Ortalama gol 3.521. Öneri: çok defansif yerleşimde çıkış pası ve hücum desteği; matris raporuna normal hücum şut/xG ekle. Kullanıcı aynı sürüm tekrar testi istemiyor. Kod değiştirilmedi.
+
+## V11.62
+Çok defansif takımın açık oyununda orta saha destek konumları topa ve formasyon sırasına göre, forvet ileri çıkışı rakip çizgisine göre, açık dikine pas seçimi iyileştirildi. Ofansif katsayılar değişmedi. Matrise normal hücum şut/xG eklendi (kontra ve setPiece hariç; duran top sonrası devam eden açık oyun dahil). Teknik test [{"mind":-2,"goals":[0,6],"stats":[{"shots":8,"openShots":8,"openXg":0.7205396925451538,"xg":0.7205396925451538,"counterShots":0},{"shots":19,"openShots":19,"openXg":2.899592362786569,"xg":2.899592362786569,"counterShots":0}],"finite":true},{"mind":0,"goals":[2,1],"stats":[{"shots":20,"openShots":15,"openXg":1.521090830323447,"xg":2.4527699116595634,"counterShots":5},{"shots":10,"openShots":10,"openXg":1.044590117731119,"xg":1.044590117731119,"counterShots":0}],"finite":true}]. Tam matris ve tarayıcı raporu doğrulaması bekleniyor. Ana oyun değişmedi.

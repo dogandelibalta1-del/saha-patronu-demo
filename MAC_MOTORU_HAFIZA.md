@@ -224,3 +224,6 @@ Kanatlar: orta hedefi hız ve tahmini uçuş süresine göre önden hesaplanır;
 
 ## V11.72 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 14/24/62; gol .76/1.48; şut 6.96/11.98; xG .92/1.40; açık oyun orta 2.26/3.62, ulaşan .80/1.74; kontra şut 1.26/2.40; açık yakalanma 1.30/.90. Orta zamanlaması fazla kısıtlayıcı olabilir. Sonraki adım: topsuz koşular, ceza sahası doluluğu, orta hedefi ve merkez güvenliği kodunu incele; testte taraf etkisini kontrol et. Henüz motor değişmedi.
+
+## V11.73
+Kanat koşuları erken başlar, ön/arka direk hedefleri ayrı, bir orta saha destek diğerleri güvence, pas uçuşunda hedef oyuncu korunur. Orta hedef mesafesi 145'e döndü. Worker ve app zaten i%2 ile taraf değiştirip sonuçları geri eşliyor. Teknik test [{"goals":[1,3],"stats":[{"shots":8,"crosses":0,"complete":0},{"shots":14,"crosses":6,"complete":4}],"finite":true},{"goals":[2,2],"stats":[{"shots":15,"crosses":1,"complete":0},{"shots":8,"crosses":4,"complete":1}],"finite":true}]. Ana oyun değişmedi.

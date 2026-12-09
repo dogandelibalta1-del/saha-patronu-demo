@@ -159,3 +159,17 @@ Galibiyet %28/34/37/45.5/39.5. Öneri: pres yapan oyuncuların savunma hattını
 
 ## V11.64
 Defansif alan markajında kendi kaleye yakın açık oyunda pres seçimi formasyona göre; uzaktaki savunmacının pres önceliği azaltıldı, aynı anda en fazla bir savunma hattı oyuncusu prese seçiliyor. Komşu savunmacı ve ilk orta saha boşalan bölgeye kademe desteği veriyor. Şut/kaleci katsayıları değişmedi. Teknik test [{"mind":-2,"goals":[5,1],"shots":[16,14],"finite":true},{"mind":-1,"goals":[3,2],"shots":[15,12],"finite":true}]. 50 maç/eşleşme testiyle doğrulanacak; ardından diğer taktiklere geçilecek. Ana oyun değişmedi. Demo ?v=11.64.
+
+## V11.64 kullanıcı matrisi — 500 maç
+Galibiyet/beraberlik/galibiyet; gol; normal şut; normal xG; engellenen hücum şutu; karşı karşıya; kontra şut; kontra gol; 100 kazanımda kontra şut; açık yakalanma:
+Çok defansif/Defansif 36/22/42;1.74–1.90;11.70–12.06;1.48–1.65;2.78–2.76;1.22–1.42;1.14–1.30;.18–.22;9.4–10.3;.76–.66
+Çok defansif/Dengeli 32/30/38;1.88–1.90;11.26–12.52;1.35–1.50;2.66–2.58;1.48–1.16;1.26–1.14;.22–.16;10.6–9.3;.66–.80
+Çok defansif/Ofansif 38/16/46;1.86–1.92;10.54–12.76;1.40–1.61;2.12–3.34;2.06–1.46;1.26–1.44;.20–.32;10.2–11.4;.90–.62
+Çok defansif/Çok ofansif 28/30/42;1.62–1.76;10.12–12.76;1.15–1.59;1.94–3.02;1.80–1.32;1.44–1.62;.32–.28;11.4–11.8;.82–.94
+Defansif/Dengeli 40/14/46;1.42–1.52;10.76–12.10;1.30–1.39;2.34–2.76;1.66–1.34;1.74–1.46;.28–.16;13.6–11.0;.92–.90
+Defansif/Ofansif 36/20/44;1.96–2.14;10.98–12.70;1.42–1.56;2.34–3.02;2.06–1.18;1.30–1.30;.28–.26;10.8–10.4;.88–.80
+Defansif/Çok ofansif 28/24/48;1.66–1.80;10.62–12.82;1.13–1.60;2.38–2.70;1.84–1.62;1.60–1.50;.24–.18;12.8–10.9;1.00–1.02
+Dengeli/Ofansif 30/22/48;1.60–2.08;10.34–11.86;1.11–1.40;1.94–2.68;1.50–1.54;1.54–1.58;.16–.30;12.5–12.3;.78–.96
+Dengeli/Çok ofansif 34/28/38;1.60–1.60;10.82–11.48;1.20–1.29;2.00–2.86;1.48–1.54;1.14–1.72;.22–.30;8.9–13.0;1.08–.86
+Ofansif/Çok ofansif 34/36/30;1.70–1.72;10.56–11.82;1.08–1.46;2.36–2.54;1.54–1.86;1.48–1.48;.30–.20;11.3–10.8;1.04–.90
+Galibiyet 33.5/36.5/37/43/39.5; gol 3.538000000000001; beraberlik 24.2. Denge farkı azaldı, az gol yeme hedefi henüz doğrulanmadı. Kullanıcı tekrar aynı test istemiyor. Sonraki aşama pas stilleri, hücum yönü, markaj ve diğer taktiklerin kontrollü testi. Kod değiştirilmedi.

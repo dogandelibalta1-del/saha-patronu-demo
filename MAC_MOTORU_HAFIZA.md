@@ -218,3 +218,6 @@ Kanatlar: son bölgede içeri pas, açık koridorda yerden pas, ters bek geride 
 
 ## V11.71 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 24/20/56; gol .94/1.70; şut 6.72/12.90; xG .82/1.63; top 52.1/47.9%; açık oyun orta 3.98/3.28, ulaşan 1.66/1.86, direkt kafa .40/.40; kontra şut .92/2.40; açık yakalanma 1.20/.88. İyileşme var, denge yetersiz. Öneri V11.72: orta hedefinin koşu ve varış zamanını hesaba katmak, yerden içeri pas, top kaybında merkez güvenliği; yapay gol bonusu yok. Motor değişmedi.
+
+## V11.72
+Kanatlar: orta hedefi hız ve tahmini uçuş süresine göre önden hesaplanır; hedef ceza sahasına yaklaşmadan özel orta kararı verilmez; uygun yerden pas havalandırılmaz; geçişte merkez orta saha güvenliği ve açık koridorda hızlı kanat tercihleri. Teknik test [{"goals":[1,0],"stats":[{"shots":8,"crosses":3,"complete":2,"headers":2},{"shots":10,"crosses":6,"complete":2,"headers":0}],"finite":true},{"goals":[2,1],"stats":[{"shots":11,"crosses":1,"complete":1,"headers":1},{"shots":7,"crosses":0,"complete":0,"headers":0}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi.

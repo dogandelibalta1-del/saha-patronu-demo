@@ -125,3 +125,17 @@ Galibiyet %29.25/37.5/40.25/42.75/47.5. Beraberlik %21.1. Ortalama gol 3.521. Ö
 
 ## V11.62.1
 Kullanıcı isteğiyle matris varsayılanı 50 maç/eşleşme (10 eşleşme, toplam 500 maç). 100 ve 1000 seçenekleri korunuyor. Motor ve simülasyon adımı değişmedi. JS syntax kontrolü başarılı; tarayıcı testi bekleniyor. Demo ?v=11.62.1.
+
+## V11.62.1 kullanıcı matrisi — 500 maç
+Galibiyet/beraberlik/galibiyet; gol; normal şut; normal xG; kontra şut; kontra gol; 100 kazanımda kontra şut; açık yakalanma:
+Çok defansif/Defansif 44/16/40;1.98–1.92;12.16–11.80;1.58–1.54;1.60–1.32;.24–.34;13.2–10.8;.74–.74
+Çok defansif/Dengeli 28/28/44;1.60–1.82;11.12–11.88;1.38–1.45;1.28–1.16;.22–.30;10.7–9.1;.62–.84
+Çok defansif/Ofansif 30/20/50;1.40–1.82;9.88–13.20;1.15–1.75;1.50–2.04;.14–.36;11.4–14.4;.90–.80
+Çok defansif/Çok ofansif 30/6/64;1.36–1.92;10.64–12.80;1.24–1.66;1.18–1.72;.22–.30;9.0–12.2;.84–.78
+Defansif/Dengeli 26/30/44;1.36–1.76;11.38–11.76;1.30–1.58;1.56–1.10;.16–.10;12.6–8.8;.72–.86
+Defansif/Ofansif 24/28/48;1.64–1.98;11.12–12.74;1.31–1.60;1.12–1.20;.16–.22;9.2–9.7;.72–.70
+Defansif/Çok ofansif 22/34/44;1.48–1.82;10.56–12.30;1.20–1.58;1.14–1.44;.10–.18;8.5–10.2;.96–1.16
+Dengeli/Ofansif 38/28/34;2.06–1.80;11.22–11.50;1.31–1.30;1.34–1.10;.24–.16;11.1–9.1;.92–1.20
+Dengeli/Çok ofansif 32/28/40;1.38–1.48;10.88–11.28;1.15–1.26;1.38–1.32;.24–.18;10.8–10.5;.90–1.10
+Ofansif/Çok ofansif 36/22/42;1.56–1.68;10.24–11.58;1.18–1.37;1.30–1.76;.26–.34;9.5–13.2;.92–.86
+Galibiyet 33/28/39.5/42/47.5; 50 maç/eşleşme nedeniyle belirsizlik yüksek. Defansif takımların normal hücum üretimi düşük; sonraki adım pas bağlantıları ve şut seçimi, ardından diğer taktik testleri. Kod değişmedi.

@@ -245,3 +245,6 @@ V11.75 50 maç alan/adam: galibiyet 16/26/58, gol .58/1.50, çizgi 27.8/47.5m. A
 
 ## V11.76 kullanıcı testi — 50 maç alan/adam
 Galibiyet 28/24/48, gol .88/1.18, şut 7.66/10.44, çizgi 31.3/33.2m, kontra şut .96/2.26, açık yakalanma 1.24/.66, enerji 72.07/70.16. Çizgi farkı büyük ölçüde düzeldi. Sonraki öneri alan markajında geçiş örtüsü ve pas kanalı kontrolü; skor müdahalesi yok. 50 maç kesin denge kanıtı değil. Motor değiştirilmedi.
+
+## V11.77
+Alan markajına pres yapan savunmacının boşluğunu örtme, yakın orta saha ile pas kanalı ekranı ve geçişte sınırlı geri çekilme eklendi. Adam markajı ve skor hesapları değişmedi. Sözdizimi kontrolü başarılı, 50 maç testi bekleniyor. Ana oyun değişmedi.

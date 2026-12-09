@@ -185,3 +185,6 @@ Kısa pas için iki yakın orta saha üçgen desteği, uzun hava toplarında en 
 
 ## V11.66 kullanıcı testi — 50 maç kısa/uzun
 Galibiyet 72/24/4; gol 1.46/.10; şut 12.94/.34; pas isabeti 73.1/47.1%; kontrollü top 66.2/33.8%; xG 1.70/.03; pas 159.34/77.74; kısa/orta/uzun 54.8/33.5/11.6 ve 10.1/29.7/60.1; hava topu 5.60/8.18; ortalama gol 1.56. V11.66 aşırı düzeltme; iniş noktasına savunmacı hareketi ve mesafe/baskı hatası ayrı incelenmeli, kısa destek daha ölçülü olmalı. Kontrollü top ölçümü korunsun. Kod henüz değişmedi.
+
+## V11.67
+Uzun pas ek mesafe hatası .09→.025, baskı .045→.018; rakip iniş noktası takibi kalan uçuş süresi, hız ve enerjiyle sınırlı; uzun pas orta saha ikinci top desteği; kısa üçgen ağırlığı .60→.35 ve mesafe artırıldı. Kontrollü top ölçümü korundu. Teknik test [{"goals":[1,0],"stats":[{"passes":132,"complete":108,"shots":16,"pos":65.34999999999843},{"passes":89,"complete":68,"shots":2,"pos":39.69999999999988}],"finite":true},{"goals":[0,2],"stats":[{"passes":101,"complete":74,"shots":2,"pos":47.69999999999943},{"passes":131,"complete":104,"shots":14,"pos":61.84999999999862}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi. Demo ?v=11.67.

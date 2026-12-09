@@ -212,3 +212,6 @@ Kanatlar taktiğinde son bölgede geniş pas tercihi azalır, forvetler ceza sah
 
 ## V11.70 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 10/22/68; gol .66/1.52; şut 5.96/12.54; xG .69/1.55; top 53.5/46.5%; orta 7.28/5.66; kontra şut .88/2.44; açık yakalanma 1.36/.72. V11.70 yetersiz. Sonraki öneri: son bölgede içeri pas tercihindeki genişlik bonusunu azalt, orta sonrası ikinci top desteği, bek bindirmelerinde geride güvence, açık oyun orta başarı ve şut dönüşümü ölçümü. Henüz motor değişmedi.
+
+## V11.71
+Kanatlar: son bölgede içeri pas, açık koridorda yerden pas, ters bek geride güvence, merkez ikinci top desteği. Açık oyun orta, hava topu ulaşan orta ve direkt kafa şutu sayaçları; dolaylı şut dönüşümü henüz ölçülmüyor. Teknik test [{"goals":[2,2],"stats":[{"shots":6,"crosses":6,"complete":2,"headers":1},{"shots":12,"crosses":3,"complete":1,"headers":0}],"finite":true},{"goals":[3,1],"stats":[{"shots":14,"crosses":7,"complete":3,"headers":1},{"shots":11,"crosses":5,"complete":2,"headers":0}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi.

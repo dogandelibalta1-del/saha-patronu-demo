@@ -230,3 +230,6 @@ Kanat koşuları erken başlar, ön/arka direk hedefleri ayrı, bir orta saha de
 
 ## V11.73 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 20/36/44; gol .90/1.26; şut 7.86/11.46; xG .91/1.42; açık oyun orta 2.90/3.72, ulaşan 1.40/1.78; açık yakalanma 1.00/1.16; kontra şut 1.14/1.94. V11.73 korunması önerildi; sonraki inceleme kanattan içe kat etme, ceza sahasına giriş ve yerden pas sonrası şut üretimi. 50 maç belirsizliği var. Motor değişmedi.
+
+## V11.74
+Kanat oyuncusu açık koridor ve boşluk varsa içe kat eder; hız/çalım özellikleriyle taşıma kararı, bire birde güvenli iç yön tercihi. Mevcut şut ve pas kararları korunur. Teknik test [{"goals":[1,1],"shots":[13,10],"finite":true},{"goals":[0,3],"shots":[9,8],"finite":true}]. Ana oyun değişmedi.

@@ -209,3 +209,6 @@ Galibiyet 14/28/58; gol .60/1.70; şut 5.76/12.34; kontrollü top 54.7/45.3%; pa
 
 ## V11.70
 Kanatlar taktiğinde son bölgede geniş pas tercihi azalır, forvetler ceza sahasına ve arka direğe koşar, merkez orta saha ve bek desteği, orta hedefi ve geriye pas seçimi iyileştirildi. Takım bazında orta raporu eklendi. Sol/sağ ve merkez katsayıları korundu. Teknik test [{"goals":[1,0],"stats":[{"shots":7,"crosses":10,"xg":0.6654132227848137},{"shots":8,"crosses":6,"xg":1.2051507675574116}],"finite":true},{"goals":[3,0],"stats":[{"shots":14,"crosses":4,"xg":1.166676828833649},{"shots":8,"crosses":7,"xg":1.496678560561966}],"finite":true}]. 50 maç kanatlar/merkez doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.70 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 10/22/68; gol .66/1.52; şut 5.96/12.54; xG .69/1.55; top 53.5/46.5%; orta 7.28/5.66; kontra şut .88/2.44; açık yakalanma 1.36/.72. V11.70 yetersiz. Sonraki öneri: son bölgede içeri pas tercihindeki genişlik bonusunu azalt, orta sonrası ikinci top desteği, bek bindirmelerinde geride güvence, açık oyun orta başarı ve şut dönüşümü ölçümü. Henüz motor değişmedi.

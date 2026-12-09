@@ -233,3 +233,6 @@ Galibiyet 20/36/44; gol .90/1.26; şut 7.86/11.46; xG .91/1.42; açık oyun orta
 
 ## V11.74
 Kanat oyuncusu açık koridor ve boşluk varsa içe kat eder; hız/çalım özellikleriyle taşıma kararı, bire birde güvenli iç yön tercihi. Mevcut şut ve pas kararları korunur. Teknik test [{"goals":[1,1],"shots":[13,10],"finite":true},{"goals":[0,3],"shots":[9,8],"finite":true}]. Ana oyun değişmedi.
+
+## V11.74 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 32/28/40; gol .94/1.22; şut 7.98/11.08; xG .92/1.33; açık oyun orta 3.08/3.40, ulaşan 1.56/1.58; açık yakalanma .74/1.02. Hücum yönü ayarlarını şimdilik koruma önerisi; sonraki test alan/adam markajı. 50 maç kesin denge kanıtı değildir. Motor değiştirilmedi.

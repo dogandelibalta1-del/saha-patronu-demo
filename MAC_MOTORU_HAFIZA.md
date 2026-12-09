@@ -139,3 +139,6 @@ Dengeli/Ofansif 38/28/34;2.06–1.80;11.22–11.50;1.31–1.30;1.34–1.10;.24�
 Dengeli/Çok ofansif 32/28/40;1.38–1.48;10.88–11.28;1.15–1.26;1.38–1.32;.24–.18;10.8–10.5;.90–1.10
 Ofansif/Çok ofansif 36/22/42;1.56–1.68;10.24–11.58;1.18–1.37;1.30–1.76;.26–.34;9.5–13.2;.92–.86
 Galibiyet 33/28/39.5/42/47.5; 50 maç/eşleşme nedeniyle belirsizlik yüksek. Defansif takımların normal hücum üretimi düşük; sonraki adım pas bağlantıları ve şut seçimi, ardından diğer taktik testleri. Kod değişmedi.
+
+## V11.63
+Kullanıcı kararı: defansif takımları hücum bonusuyla değil az gol yeme avantajıyla dengele. Alan markajında kendi kaleye yakın bölgede pres yapmayan en yakın stoper/bek şut koridorunu kapatır, diğer savunmacılar kompakt kademe, ilk orta saha geriden pas kanalını kapatır. Kaleci/şut/sonuç katsayıları değişmedi. Matrise hücum eden takımın engellenen şutları ve karşı karşıya sayısı eklendi. 50 maç/eşleşme varsayılanı korunuyor. Teknik test [{"mind":-2,"goals":[1,1],"shots":[10,12],"blocked":[2,4],"finite":true},{"mind":-1,"goals":[2,1],"shots":[14,11],"blocked":[2,1],"finite":true}]. Denge ve tarayıcı raporu henüz doğrulanmadı. Ana oyun değişmedi.

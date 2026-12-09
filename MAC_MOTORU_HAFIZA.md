@@ -215,3 +215,6 @@ Galibiyet 10/22/68; gol .66/1.52; şut 5.96/12.54; xG .69/1.55; top 53.5/46.5%; 
 
 ## V11.71
 Kanatlar: son bölgede içeri pas, açık koridorda yerden pas, ters bek geride güvence, merkez ikinci top desteği. Açık oyun orta, hava topu ulaşan orta ve direkt kafa şutu sayaçları; dolaylı şut dönüşümü henüz ölçülmüyor. Teknik test [{"goals":[2,2],"stats":[{"shots":6,"crosses":6,"complete":2,"headers":1},{"shots":12,"crosses":3,"complete":1,"headers":0}],"finite":true},{"goals":[3,1],"stats":[{"shots":14,"crosses":7,"complete":3,"headers":1},{"shots":11,"crosses":5,"complete":2,"headers":0}],"finite":true}]. 50 maç doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.71 kullanıcı testi — 50 maç kanatlar/merkez
+Galibiyet 24/20/56; gol .94/1.70; şut 6.72/12.90; xG .82/1.63; top 52.1/47.9%; açık oyun orta 3.98/3.28, ulaşan 1.66/1.86, direkt kafa .40/.40; kontra şut .92/2.40; açık yakalanma 1.20/.88. İyileşme var, denge yetersiz. Öneri V11.72: orta hedefinin koşu ve varış zamanını hesaba katmak, yerden içeri pas, top kaybında merkez güvenliği; yapay gol bonusu yok. Motor değişmedi.

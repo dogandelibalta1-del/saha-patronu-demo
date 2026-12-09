@@ -206,3 +206,6 @@ Galibiyet 32/30/38; gol .96/1.14; şut 9.08/10.18; kontrollü top 50.6/49.4%; pa
 
 ## V11.69 kullanıcı testi — 50 maç kanatlar/merkez
 Galibiyet 14/28/58; gol .60/1.70; şut 5.76/12.34; kontrollü top 54.7/45.3%; pas isabeti 81.8/84.5%; xG .65/1.59; bölge sol/merkez/sağ 33/33.5/33.6 ve 20/59.7/20.4; enerji 72.13/71.78. Ortalama gol 2.30, toplam orta 12.64 (takım bazında orta ölçümü eklenmeli). V11.70 önerisi: kanat hücumunda ceza sahasına koşular, geriye çıkarılan paslar, bindirme ve orta hedefi seçimi; sol/sağ dengesi korunsun. Motor değişmedi.
+
+## V11.70
+Kanatlar taktiğinde son bölgede geniş pas tercihi azalır, forvetler ceza sahasına ve arka direğe koşar, merkez orta saha ve bek desteği, orta hedefi ve geriye pas seçimi iyileştirildi. Takım bazında orta raporu eklendi. Sol/sağ ve merkez katsayıları korundu. Teknik test [{"goals":[1,0],"stats":[{"shots":7,"crosses":10,"xg":0.6654132227848137},{"shots":8,"crosses":6,"xg":1.2051507675574116}],"finite":true},{"goals":[3,0],"stats":[{"shots":14,"crosses":4,"xg":1.166676828833649},{"shots":8,"crosses":7,"xg":1.496678560561966}],"finite":true}]. 50 maç kanatlar/merkez doğrulaması bekleniyor. Ana oyun değişmedi.

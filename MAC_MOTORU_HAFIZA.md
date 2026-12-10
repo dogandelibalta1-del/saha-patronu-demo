@@ -265,3 +265,6 @@ Galibiyet 44/24/32; gol 1.12/1.02; şut 9.32/9.88; pas 121.12/133.18; isabet 82.
 
 ## V11.82
 Defans çizgisi: mevcut çizgi etkisine ek olarak açık oyunda topsuz savunma hattı ve yakın orta saha desteği çizgi ayarına bağlandı; kaleye yakın rakipte ileri çıkma azaltıldı. 50 referans değişmedi. Duran toplar ve presçiler hariç. Teknik test: [{"flip":0,"goals":[1,2],"stats":[{"shots":7,"oneOnOne":1},{"shots":14,"oneOnOne":1}],"finite":true},{"flip":1,"goals":[3,1],"stats":[{"shots":14,"oneOnOne":2},{"shots":4,"oneOnOne":0}],"finite":true}]. 50/90 çizgi testi seçili, kullanıcı testi bekleniyor. Ana oyun değişmedi.
+
+## V11.83
+Yüksek rakip çizgisine karşı forvetlerin ofsayt sınırına yaklaşması, hız ve boş alana göre ara pas tercihi geliştirildi. Skor müdahalesi yok. Teknik test: [{"flip":0,"goals":[3,5],"shots":[12,11],"finite":true},{"flip":1,"goals":[1,0],"shots":[8,8],"finite":true}]. 50 maç çizgi testi bekleniyor.

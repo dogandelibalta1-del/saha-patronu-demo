@@ -271,3 +271,6 @@ Yüksek rakip çizgisine karşı forvetlerin ofsayt sınırına yaklaşması, h�
 
 ## V11.88.1
 V11.88 ofsayt koordinasyonu sonrası 50/90 çizgi testi (ofsayt her iki tarafta kapalı): galibiyet 12/18/70, gol .48/1.58, şut 5.82/11.92. Yüksek çizgi üstünlüğü çözülmedi. Eksik ofsayt kapalı/açık tek değişken testi menüye eklendi ve varsayılan seçildi; 50 maç, offside 0/1. Motor davranışı değişmedi. Ana oyun değişmedi.
+
+## V11.88.1 kullanıcı testi — ofsayt kapalı/açık, 50 maç
+Galibiyet 34/26/40; gol .92/.94; şut 9.54/8.38; rakibi ofsayta düşürme .12/.02 (6/1 olay); açık yakalanma .78/.92; çizgi 32.8/32.4m; enerji 71.82/71.87. Tuzak etkinliği doğrulanmadı, galibiyet dengesi tek başına yeterli değil. Sonraki öneri koordineli zamanlama, pas anındaki gerçek konum ve tuzak denemesi/başarı ölçümü; yapay ofsayt yok. Motor değiştirilmedi.

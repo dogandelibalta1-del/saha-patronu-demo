@@ -262,3 +262,6 @@ Tempo: mevcut karar süresi ve enerji tüketimi korundu. Açık oyunda kaleci d�
 
 ## V11.81 kullanıcı testi — tempo 50/90, 50 maç
 Galibiyet 44/24/32; gol 1.12/1.02; şut 9.32/9.88; pas 121.12/133.18; isabet 82.7/83.9%; xG 1.04/.97; top kapma 1.60/2.32; kontra şut 1.06/1.70; faul 4.22/6.06; enerji 70.89/61.24%; %65 altı oyuncu .66/7.76. Devre enerji 81.4/76.3. Tempo farkı mevcut; pas hata artışı doğrulanmadı, yüksek tempo enerji maliyeti sert. Geçici sabitleme önerisi, sonraki aşama defans çizgisi 50/90. Motor kodu değiştirilmedi.
+
+## V11.82
+Defans çizgisi: mevcut çizgi etkisine ek olarak açık oyunda topsuz savunma hattı ve yakın orta saha desteği çizgi ayarına bağlandı; kaleye yakın rakipte ileri çıkma azaltıldı. 50 referans değişmedi. Duran toplar ve presçiler hariç. Teknik test: [{"flip":0,"goals":[1,2],"stats":[{"shots":7,"oneOnOne":1},{"shots":14,"oneOnOne":1}],"finite":true},{"flip":1,"goals":[3,1],"stats":[{"shots":14,"oneOnOne":2},{"shots":4,"oneOnOne":0}],"finite":true}]. 50/90 çizgi testi seçili, kullanıcı testi bekleniyor. Ana oyun değişmedi.

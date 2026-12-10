@@ -268,3 +268,6 @@ Defans çizgisi: mevcut çizgi etkisine ek olarak açık oyunda topsuz savunma h
 
 ## V11.83
 Yüksek rakip çizgisine karşı forvetlerin ofsayt sınırına yaklaşması, hız ve boş alana göre ara pas tercihi geliştirildi. Skor müdahalesi yok. Teknik test: [{"flip":0,"goals":[3,5],"shots":[12,11],"finite":true},{"flip":1,"goals":[1,0],"shots":[8,8],"finite":true}]. 50 maç çizgi testi bekleniyor.
+
+## V11.88.1
+V11.88 ofsayt koordinasyonu sonrası 50/90 çizgi testi (ofsayt her iki tarafta kapalı): galibiyet 12/18/70, gol .48/1.58, şut 5.82/11.92. Yüksek çizgi üstünlüğü çözülmedi. Eksik ofsayt kapalı/açık tek değişken testi menüye eklendi ve varsayılan seçildi; 50 maç, offside 0/1. Motor davranışı değişmedi. Ana oyun değişmedi.

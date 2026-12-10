@@ -304,3 +304,17 @@ Galibiyet 38/32/30; gol .96/.84; şut 8.38/8.48; xG .81/.80; rakip ofsayt .24/.3
 
 ## V11.93
 Ofsayt V11.92 geçici sabitlendi. 10 formasyonun her biri 4-3-3'e karşı, kontrol 4-3-3/4-3-3 dahil 50 maç; toplam 500. Eşit başlangıç ratingi, diğer ayarlar varsayılan, 25/25 taraf değişimi. Rapor gol, galibiyet, beraberlik, şut, xG, top, pas isabeti, top kapma, orta, karşı karşıya, kontra, açık yakalanma, enerji ve merkez top süresi. Motor davranışı değişmedi. Teknik maçlar: [{"formation":"5-4-1","goals":[0,1],"shots":[5,6],"finite":true,"elapsed":300},{"formation":"3-4-3","goals":[0,2],"shots":[6,15],"finite":true,"elapsed":300},{"formation":"4-2-3-1","goals":[0,4],"shots":[4,14],"finite":true,"elapsed":300}]. Sahte maç verisi ile test akışı 10 eşleşme, 500 maç ve ayar geri yükleme doğrulandı; gerçek toplu tarayıcı testi bekleniyor. Ana oyun değişmedi.
+
+## V11.93 kullanıcı testi — 500 maç diziliş kıyaslaması
+Her eşleşme 50 maç, güç 75, diğer taktikler aynı, 25/25 taraf. Satırlar diziliş: G/B/M %, gol ve şut (diziliş / 4-3-3), topa sahip olma (diziliş).
+4-3-3: 32/24/44, 1.16/1.34, 9.38/9.44, %49.5.
+4-4-2: 2/22/76, .20/1.82, 2.98/12.92, %64.2.
+4-2-3-1: 6/14/80, .38/1.80, 4.16/12.20, %65.6.
+3-5-2: 6/20/74, .18/1.64, 2.96/11.08, %64.9.
+3-4-3: 2/24/74, .18/1.50, 4.40/9.44, %62.2.
+5-3-2: 4/26/70, .16/1.28, 2.66/11.20, %64.2.
+5-4-1: 10/34/56, .18/1.02, 4.20/7.82, %68.2.
+4-1-4-1: 6/30/64, .16/1.14, 5.22/8.42, %65.4.
+4-4-1-1: 10/28/62, .36/1.08, 4.92/9.74, %67.1.
+4-3-1-2: 4/16/80, .30/1.74, 3.20/11.66, %61.4.
+4-3-3 diğer dokuz formasyona karşı 318/450 galibiyet (%70.67). Kod incelemesinde hareket blokları hâlâ 4-3-3 sabit indeksleri (i>=8 forvet, i>=5 orta saha, i<=4 savunma, i=9 santrfor, i=8/10 kanat) kullanıyor. Örneğin 5-4-1'de i=5 savunmacı iken orta saha, i=9 orta saha iken santrfor gibi hareket edebiliyor. V11.94 öneri: formasyon satırlarından dinamik rol, hat ve genişlik türet; sabit indeksli hareketleri, pas/orta seçimlerini ve duran top rol seçimlerini aşamalı düzelt; 4-3-3 referansını mümkün olduğunca koru, yapay güç bonusu yok. Motor davranışı bu aşamada değiştirilmedi. Ana oyun değişmedi.

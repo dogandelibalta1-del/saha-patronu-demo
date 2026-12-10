@@ -274,3 +274,6 @@ V11.88 ofsayt koordinasyonu sonrası 50/90 çizgi testi (ofsayt her iki tarafta 
 
 ## V11.88.1 kullanıcı testi — ofsayt kapalı/açık, 50 maç
 Galibiyet 34/26/40; gol .92/.94; şut 9.54/8.38; rakibi ofsayta düşürme .12/.02 (6/1 olay); açık yakalanma .78/.92; çizgi 32.8/32.4m; enerji 71.82/71.87. Tuzak etkinliği doğrulanmadı, galibiyet dengesi tek başına yeterli değil. Sonraki öneri koordineli zamanlama, pas anındaki gerçek konum ve tuzak denemesi/başarı ölçümü; yapay ofsayt yok. Motor değiştirilmedi.
+
+## V11.89
+Ofsayt tuzağı ortak hedef çizgisi ve .55 sn hareket penceresi, pozisyon alma ile tetik zamanı, uygun rakip koşusu ve hat düzeni koşulları. Gerçek pas anı konumu ile ofsayt kararı korunur. Deneme, pencere içi pas ve başlangıç çizgisine göre yeni oluşan, düdükle sonuçlanan ofsayt ayrı ölçülür. V11.88.1 kapalı/açık test korunur. Teknik maçlar: [{"goals":[1,0],"stats":[{"attempt":7,"pass":6,"success":0,"off":0},{"attempt":0,"pass":0,"success":0,"off":0}],"finite":true},{"goals":[1,0],"stats":[{"attempt":0,"pass":0,"success":0,"off":0},{"attempt":6,"pass":5,"success":0,"off":0}],"finite":true}]. 50 maç denge testi ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi.

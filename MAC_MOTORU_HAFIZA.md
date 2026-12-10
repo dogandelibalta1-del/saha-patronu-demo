@@ -259,3 +259,6 @@ Galibiyet 40/32/28; gol 1.30/1.16; şut 8.18/9.86; xG 1.01/1.10; top 51.5/48.5%;
 
 ## V11.81
 Tempo: mevcut karar süresi ve enerji tüketimi korundu. Açık oyunda kaleci dışı paslarda tempo ve baskıya bağlı küçük isabet riski, kısa yerden paslarda top hızı, açık koridorlarda ileri pas tercihi ve orta saha desteği tempoya bağlandı. Normal 50 referans katsayıları değişmedi; duran top/şut, pres ve müdahale katsayıları korunuyor. Tempo 50/90 seçili, 50 maç. Teknik test [{"flip":0,"goals":[0,2],"stats":[{"passes":122,"complete":94,"energy":69.2116127529204,"shots":9},{"passes":137,"complete":114,"energy":61.52043244239608,"shots":9}],"finite":true},{"flip":1,"goals":[0,0],"stats":[{"passes":128,"complete":108,"energy":60.61735336257833,"shots":8},{"passes":134,"complete":116,"energy":70.44403745272696,"shots":7}],"finite":true}]. Tarayıcı ve denge testi bekleniyor. Ana oyun değişmedi.
+
+## V11.81 kullanıcı testi — tempo 50/90, 50 maç
+Galibiyet 44/24/32; gol 1.12/1.02; şut 9.32/9.88; pas 121.12/133.18; isabet 82.7/83.9%; xG 1.04/.97; top kapma 1.60/2.32; kontra şut 1.06/1.70; faul 4.22/6.06; enerji 70.89/61.24%; %65 altı oyuncu .66/7.76. Devre enerji 81.4/76.3. Tempo farkı mevcut; pas hata artışı doğrulanmadı, yüksek tempo enerji maliyeti sert. Geçici sabitleme önerisi, sonraki aşama defans çizgisi 50/90. Motor kodu değiştirilmedi.

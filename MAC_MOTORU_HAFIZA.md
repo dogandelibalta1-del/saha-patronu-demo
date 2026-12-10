@@ -280,3 +280,6 @@ Ofsayt tuzağı ortak hedef çizgisi ve .55 sn hareket penceresi, pozisyon alma 
 
 ## V11.89 kullanıcı testi — 50 maç, ofsayt kapalı/açık
 Galibiyet 36/30/34; gol 1.20/1.02; şut 9.26/9.20; rakip ofsayt .04/.08 (2/4 olay); açık yakalanma .78/.88; çizgi 32.0/32.5 m; enerji 71.48/71.39. Ekranda yeni tuzak deneme/pas/başarı satırı görünmüyor. GitHub index/app/worker sürüm referansları 11.89 ve app rapor satırı doğrulandı; yayımlanmış tarayıcı kodu doğrulanmadı. Önce önbellek/yayın sürümü kontrolü; sonuç kesin tuzak etkinliği kanıtı değil. Motor değiştirilmedi.
+
+## V11.89 ikinci kullanıcı testi — 50 maç, ofsayt kapalı/açık
+Yeni rapor satırı tarayıcıda göründü. Galibiyet 38/30/32; gol 1.04/1.00; şut 8.24/9.00; xG .85/1.03; rakip ofsayt .02/.14 (1/7 olay); açık yakalanma .84/.96; çizgi 32.4/32.4m; enerji 71.45/71.31. Açık takım 437 tuzak denemesi, 352 pencere içi pas, 1 kredili ofsayt (%0.23 deneme başına), kapalı takım 0. Öneri: tetiklemeyi gerçek ileri koşu ve ileri pas fırsatıyla sınırla; pas kararında kısa algı/karar gecikmesi, pozisyon ve pas becerisi; ofsayt hükmü gerçek pas anındaki konumdan değişmeden verilsin. 50 maç rastlantısal belirsizlik içerir; motor değiştirilmedi.

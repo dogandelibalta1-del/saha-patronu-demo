@@ -248,3 +248,8 @@ Galibiyet 28/24/48, gol .88/1.18, şut 7.66/10.44, çizgi 31.3/33.2m, kontra şu
 
 ## V11.77
 Alan markajına pres yapan savunmacının boşluğunu örtme, yakın orta saha ile pas kanalı ekranı ve geçişte sınırlı geri çekilme eklendi. Adam markajı ve skor hesapları değişmedi. Sözdizimi kontrolü başarılı, 50 maç testi bekleniyor. Ana oyun değişmedi.
+
+## V11.78–11.79 sonuç ve karar
+Alan/adam 50 maç: galibiyet 30/34/36, gol .78/.96, enerji 71.46/69.31. Markaj geçici olarak sabitlendi. V11.79 temkinli/sert 50 maç: galibiyet 34/24/42, gol 1.16/1.16, top kapma 2.12/2.86, faul 3.22/7.58, sarı .56/1.62, kırmızı 0/.18; müdahale ayarları korunacak.
+## V11.80
+Pres seçimi formasyona, uzaklığa, enerjiye ve pres yüküne bağlı. Düşük pres uzaktan kovalamayı sınırlar; yüksek pres ikinci/üçüncü oyuncu pas kanallarını kapatır, yüksek efor enerji maliyetini artırır ve yoruldukça pres hızı azalır. Skor ve müdahale sertliği katsayıları değişmedi. Pres 50/90 seçili, 50 maç. Teknik test [{"flip":0,"goals":[4,2],"stats":[{"tackles":3,"energy":71.21776723620451,"exposed":0,"shots":9},{"tackles":3,"energy":63.341955099909306,"exposed":0,"shots":11}],"finite":true},{"flip":1,"goals":[1,3],"stats":[{"tackles":6,"energy":62.85533563869766,"exposed":0,"shots":10},{"tackles":4,"energy":71.54035049431975,"exposed":2,"shots":7}],"finite":true}]. Tarayıcı testi ve taktik dengesi bekleniyor. Ana oyun değişmedi.

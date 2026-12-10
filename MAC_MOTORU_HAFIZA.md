@@ -321,3 +321,17 @@ Her eşleşme 50 maç, güç 75, diğer taktikler aynı, 25/25 taraf. Satırlar 
 
 ## V11.94
 Formasyon satırlarından dinamik rol tablosu: savunma/orta saha/forvet, merkez/kanat ve hat sırası. Ana hareket blokları, başlama vuruşu, pas adayları, uzun kaleci topu ve bazı duran top/kanat davranışları gerçek rollere bağlandı. 2 kişilik hatların genişliği daraltıldı. 4-3-3 dışı sabit başlangıç konumu karışımı kaldırıldı; 4-3-3 temel hareket formülleri büyük ölçüde korundu. Teknik maçlar: [{"formation":"4-3-3","counts":[4,3,3],"kick":9,"goals":[0,0],"shots":[6,7],"finite":true,"elapsed":300},{"formation":"4-4-2","counts":[4,4,2],"kick":9,"goals":[1,0],"shots":[12,6],"finite":true,"elapsed":300},{"formation":"4-2-3-1","counts":[4,5,1],"kick":10,"goals":[2,0],"shots":[9,10],"finite":true,"elapsed":300},{"formation":"3-5-2","counts":[3,5,2],"kick":9,"goals":[0,1],"shots":[11,10],"finite":true,"elapsed":300},{"formation":"3-4-3","counts":[3,4,3],"kick":9,"goals":[2,2],"shots":[12,10],"finite":true,"elapsed":300},{"formation":"5-3-2","counts":[5,3,2],"kick":9,"goals":[2,0],"shots":[15,8],"finite":true,"elapsed":300},{"formation":"5-4-1","counts":[5,4,1],"kick":10,"goals":[0,2],"shots":[11,8],"finite":true,"elapsed":300},{"formation":"4-1-4-1","counts":[4,5,1],"kick":10,"goals":[1,2],"shots":[15,12],"finite":true,"elapsed":300},{"formation":"4-4-1-1","counts":[4,5,1],"kick":10,"goals":[0,0],"shots":[2,4],"finite":true,"elapsed":300},{"formation":"4-3-1-2","counts":[4,4,2],"kick":9,"goals":[2,0],"shots":[11,4],"finite":true,"elapsed":300}]. 10×50 kullanıcı testi bekleniyor; tüm taktiklerin dengesi doğrulanmadı. Ana oyun değişmedi.
+
+## V11.94 kullanıcı testi — 500 maç, diziliş/4-3-3
+Her eşleşme 50, güç 75, diğer taktikler aynı, 25/25 taraf. G/B/M %, gol, şut, xG, topa sahip olma (ilk/ikinci):
+4-3-3: 50/24/26; 1.44/1.06; 9.98/8.86; 1.12/.90; 50.4/49.6.
+4-4-2: 44/24/32; 1.06/.82; 9.06/8.74; .83/.89; 49/51.
+4-2-3-1: 38/30/32; .90/.88; 9.14/7.22; .97/.69; 49.8/50.2.
+3-5-2: 34/32/34; 1.18/1.20; 10.86/8.74; 1.23/.99; 50.4/49.6.
+3-4-3: 28/26/46; 1.30/1.66; 10.10/10.16; 1.21/1.25; 50.9/49.1.
+5-3-2: 72/22/6; 1.60/.40; 10.64/6.10; 1.03/.63; 47.6/52.4.
+5-4-1: 46/34/20; .90/.54; 9.52/6.28; 1.08/.66; 51.7/48.3.
+4-1-4-1: 48/30/22; 1.66/.86; 12.26/7.58; 1.42/.77; 45.8/54.2.
+4-4-1-1: 24/40/36; .40/.58; 4.90/6.10; .51/.65; 58.9/41.1.
+4-3-1-2: 38/40/22; 1.26/.78; 11.36/7.02; 1.16/.72; 45.8/54.2.
+4-3-3 diğer 9 dizilişe karşı 125/450 galibiyet (%27.78), rakipler 186/450 (%41.33), beraberlik 139/450 (%30.89). Önceki %70.67 4-3-3 galibiyet avantajı kalktı. 5-3-2 36/50 galibiyet, xG farkı .40 iken gol farkı 1.20; şut ve xG avantajı var ama bitiricilik/kurtarış varyansı da etkili olabilir. 4-4-1-1 düşük şut, .44 açık oyun orta, .40 kontra şut, %81.5 merkez top süresi. 3-4-3 ve 3-5-2 açık yakalanma 1.70/1.72. Kontrol eşleşmesinde %50/%26 galibiyet farkı örneklem belirsizliği gösterir. V11.95 öneri: 5-3-2 bek/kanat dengesi ve 4-4-1-1 ikinci forvet bağlantı rolünü incele; 3'lü savunma kanat örtüsünü kontrol et. Önce dar kapsamlı rol düzeltmesi, yapay skor/güç bonusu yok, 50 maçlık hedefli testler. Motor değiştirilmedi; ana oyun değişmedi.

@@ -277,3 +277,6 @@ Galibiyet 34/26/40; gol .92/.94; şut 9.54/8.38; rakibi ofsayta düşürme .12/.
 
 ## V11.89
 Ofsayt tuzağı ortak hedef çizgisi ve .55 sn hareket penceresi, pozisyon alma ile tetik zamanı, uygun rakip koşusu ve hat düzeni koşulları. Gerçek pas anı konumu ile ofsayt kararı korunur. Deneme, pencere içi pas ve başlangıç çizgisine göre yeni oluşan, düdükle sonuçlanan ofsayt ayrı ölçülür. V11.88.1 kapalı/açık test korunur. Teknik maçlar: [{"goals":[1,0],"stats":[{"attempt":7,"pass":6,"success":0,"off":0},{"attempt":0,"pass":0,"success":0,"off":0}],"finite":true},{"goals":[1,0],"stats":[{"attempt":0,"pass":0,"success":0,"off":0},{"attempt":6,"pass":5,"success":0,"off":0}],"finite":true}]. 50 maç denge testi ve tarayıcı doğrulaması bekleniyor. Ana oyun değişmedi.
+
+## V11.89 kullanıcı testi — 50 maç, ofsayt kapalı/açık
+Galibiyet 36/30/34; gol 1.20/1.02; şut 9.26/9.20; rakip ofsayt .04/.08 (2/4 olay); açık yakalanma .78/.88; çizgi 32.0/32.5 m; enerji 71.48/71.39. Ekranda yeni tuzak deneme/pas/başarı satırı görünmüyor. GitHub index/app/worker sürüm referansları 11.89 ve app rapor satırı doğrulandı; yayımlanmış tarayıcı kodu doğrulanmadı. Önce önbellek/yayın sürümü kontrolü; sonuç kesin tuzak etkinliği kanıtı değil. Motor değiştirilmedi.

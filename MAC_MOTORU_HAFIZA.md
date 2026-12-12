@@ -1402,3 +1402,6 @@ Pas koridoru eşiği 13→8, 4-3-3 ve 4-4-2, iki taraf, 75/75, çizgi 50, 16 eş
 
 ## V12.33 — Kısa pas testindeki 99 tuzak girişimi
 Aynı 16 tuzak açık maç tekrarlandı. Çizgi 50/90 için tuzak sırasında 38/37 pas, seçilen koşucuya 9/10 pas. Bu 19 pasın 17’sinde koşucu pas anında çizginin gerisindeydi, ikisinde yalnızca 0,06 ve 0,02 m ilerideydi. Tuzağa yazılan ofsayt 0. Yalnızca testte ölçüm eklendi.
+
+## V12.33 — Ofsayt karar eşiği
+Aynı 16 kısa pas maçı tekrarlandı. İki sınır pozisyonunda alıcı rakip yarı sahada ve topun önünde. Pas anında çizgiyi 1,64 ve 5,78 cm geçti. İkisi de motorun 0,5 saha birimi (9,05 cm) toleransında, ofsayt kararı çıkmadı.

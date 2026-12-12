@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (10 diziliş ve 5 hedefli eşleşme tarandı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 havadan pas savunması denendi, aday beklemede; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1017,3 +1017,26 @@ Ek eşleşmelerde karşı karşıya, penaltı ve kırmızı çiftleri, ardından
 ('3-4-3', '4-3-1-2') [6, 9, 1, 0, 1, 0] [1.44, -2.41, -1.43, -0.99]
 ```
 3-4-3 özellikle 5-3-2 karşısında iki turda da şut üretiminde geride; ek turda karşı karşıya 3/26. 4-3-1-2 ek turda üç rakibe karşı pozitif xG farkında; genel üstünlük kararı için erken. 90+40 maç, JS sözdizimi, süre, koordinat, skor/isabet/şut, xG, pas, son enerji ve eşleşme kontrolleri geçti. Tarayıcı ve mobil test yapılmadı. Sırada 3-4-3 / 5-3-2 karşı karşıyalarının başlangıcı, savunma yerleşimi ve forvet bağlantısı, 4-3-1-2 üretim kontrolü; düşük çizgi ve önceki açık konular korunuyor. Yalnız günlük değişti.
+
+## V12.31 — 3-4-3 kanat pası ve merkez savunması (12 Aralık)
+b95caf2, Node 24.24, spatialMatch(i,settings,[75,75],seed,true,true), i=0/1; varsayılan ayarlar, seed 274013/468791/815179/943091. 3-4-3 ve 4-3-1-2 × 5-3-2 ve 4-4-2 toplam 32 tekrar. Geçici şut/pas ölçümü ve konumsal izleme açıkken eski 32 maçın bütün ortak istatistikleri ve skorları birebir eşleşti.
+5-3-2'nin 3-4-3'e karşı 26 oneOnOne kaydının 18'i yerleşik, 8'i kontra. 18'inde en az bir stoper kale çizgisine boyuna daha yakın, dar şut koridoru dışında. Bu sayaç her zaman son savunmacının geçildiği anlamına gelmez. Şutörün son hedef olduğu, sahiplik değişimi veya sahipsiz top görülmeyen 23 pas izi (tamamı ≤2 motor sn), 18'i kanattan (merkezden yuvarlanmış yatay uzaklık ≥17 m), 14 orta saha→forvet, 12 havadan ve kanattan. Pas çıkarken hedefin en yakın stoperi ort.10,34 m, orta sahası 13,96 m, 5 m içinde stoper yok. 4-4-2'nin 20 kaydında 16 iz, 13 kanat, 13 havadan, stoper 9,95 ve orta saha 13,05 m. Tüm paslar için risk oranı değil.
+3-4-3 vs 5-3-2 kanat forveti hedefe ulaşan pas/yakın teslim (kale merkezine <145 motor birimi) 307/2, merkez 183/19. 4-4-2 karşısında 316/5 ve 182/44. 4-3-1-2 aynı rakiplere karşı şut 73/61 ve 80/51, xG 7,54/6,15 ve 11,05/5,26. Ayrı hücum incelemesi gerekli.
+Yerel aday: yalnız mevcut spatialCoverEnabled 3-4-3 alan markajı merkez korumasında !flight.loft koşulu çıkarıldı. İki rakip ve taraflar aynı. diag/air eski tohumlar kontrol/aday, fresh/changed yeni 132187,323659,538709,741217 kontrol/aday. Her blok 16 maç, ilk satır 3-4-3 ikinci rakip: gol, şut, xG, karşı karşıya, isabet, kafa, ortadan kafa, penaltı, kırmızı. Seed listelerinde rakip karşı karşıya ve xG değişimi.
+```
+diag
+14 113 14.228 9 43 2 2 3 1
+16 170 22.975 46 95 7 7 2 1
+air
+12 95 10.601 10 38 2 2 1 1
+20 161 18.83 21 84 14 14 2 0
+seedwise opp one and xa [(274013, 0, 0.53), (468791, -3, -0.54), (815179, -7, -2.85), (943091, -15, -1.28)]
+fresh
+11 94 10.652 4 43 1 1 1 1
+32 158 21.504 45 92 6 6 3 1
+changed
+9 93 10.537 8 41 3 2 1 0
+23 166 18.692 15 81 9 9 3 0
+seedwise opp one and xa [(132187, -9, 0.25), (323659, -7, -0.97), (538709, -10, -1.61), (741217, -4, -0.49)]
+```
+Toplam 32+16+16+16=80 çalıştırma. Eşleşmiş 32 kontrol ve 32 aday: rakip karşı karşıya 91→36, xG 44,479→37,522 fakat kafa 13→23, şut 328→327; kendi xG 24,880→21,138. Yeni grupta 5-3-2 xG 9,83→10,29. Aday beklemede, sonraki adım kanat ortalarında kafa vuruşu ve stoper eşleşmesini incelemek, 3-4-3 forvet bağlantısını ayrı ele almak. JS syntax, süre, koordinat, şut/gol/isabet, pas, enerji, xG kontrolleri geçti. Yalnız günlük değişti, mobil ve tarayıcı testi yapılmadı.

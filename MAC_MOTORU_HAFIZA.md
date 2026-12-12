@@ -1387,3 +1387,6 @@ Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; 
 
 ## V12.33 — Ofsayt tuzağı (12 Aralık)
 Pas koridoru eşiği 13→8, 4-3-3 ve 4-4-2, iki taraf, 75/75, çizgi 50, 16 eşleşmiş çift (seed 912351 + 7919×0..3). Girişim 88→97, başarı 2→4 (gruplarda 0→1 ve 2→3), rakip karşı karşıya 15→15, xG 16,93→16,79. Başarı sayısı düşük, aday uygulanmadı. Sonraki kontrol yüksek çizgi.
+
+## V12.33 — Yüksek çizgide ofsayt tuzağı
+Önceki 16 eşleşmede tuzak kuran takımın çizgisi 90, rakibinki 50. Eşik 13→8 ile girişim 87→97, başarılı tuzak 1→0, rakip karşı karşıya 17→11, rakip xG 8,33→8,02. Çizgi 50 ve 90 sonuçları tutarsız olduğu için mevcut eşik 13 korundu.

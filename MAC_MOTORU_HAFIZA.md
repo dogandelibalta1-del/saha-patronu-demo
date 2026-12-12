@@ -1378,3 +1378,6 @@ Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; 
 
 ## V12.33 — Merkez orta saha desteği (12 Aralık)
 16 eşlenmiş maçta kanat savunmasında top tarafındaki pres dışı merkez oyuncusu stoper hattının 40 birim önüne yaklaştı. Rakip karşı karşıya 32→28, kontra şutu 18→23, xG 18,52→19,30. 5-3-2 karşısında kontra şutu 6→13. Aday alınmadı.
+
+## V12.33 — Düşük çizgide kademeli geri çekilme (12 Aralık)
+Çizgi 20, karma/uzun, 32 eşleşmiş çift. Genel çizgi kaymasını kontra başlangıcında 3 sn içinde artırınca ilk 5 sn rakip şutları 127→97. İki grupta da 4-3-3 rakip xG düştü (toplam 35,39→28,18), 4-4-2 arttı (26,77→31,05). Genel değişiklik alınmadı.

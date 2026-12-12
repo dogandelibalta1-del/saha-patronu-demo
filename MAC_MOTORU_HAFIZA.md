@@ -1384,3 +1384,6 @@ Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; 
 
 ## V12.33 — 4-4-2 merkez orta saha (12 Aralık)
 Çizgi 20, önceki 16 koşulda kademeli çekilme sadece merkez orta sahada denendi. Stok→aday rakip kontra şutu 33→25, duran top başlangıcı dışı xG 24,12→24,13. Karşı karşıya karma 9→2, uzun 4→10. Tutarsız, uygulanmadı.
+
+## V12.33 — Ofsayt tuzağı (12 Aralık)
+Pas koridoru eşiği 13→8, 4-3-3 ve 4-4-2, iki taraf, 75/75, çizgi 50, 16 eşleşmiş çift (seed 912351 + 7919×0..3). Girişim 88→97, başarı 2→4 (gruplarda 0→1 ve 2→3), rakip karşı karşıya 15→15, xG 16,93→16,79. Başarı sayısı düşük, aday uygulanmadı. Sonraki kontrol yüksek çizgi.

@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 stoper hedefi denendi, kanat koşusu incelemesi açık; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 ters kanat ve destek denemeleri tamamlandı, adaylar alınmadı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1065,3 +1065,41 @@ targetv 4-3-1-2 8 8 49 5.872 7 38 4 17 89 11.822 10 19 2 12 6 2 1 4 0
 ```
 İlk grupta mevcut→airx 13→23 kafa, savunmacısız 12→6, savunma katılımlı 1→17. Boş kalan oyuncu artışı gözlenmedi. Hava mücadelesine ulaşan orta adedi arttı. targetx kafa 12; yeni örnekte ise 3→7, kendi xG 20,29→16,51 ve 4-3-1-2 rakip xG 8,75→11,82. Adaylar alınmadı.
 Düzeltilmiş 24 basev tekrarında hold<=0, duran top/korner/uçuş/sahipsiz top hariç kontrollü 3-4-3 sahipliği 25241 adım, kanat forveti ceza alanı içi 382 oyuncu-adım. 49 gözlenen giriş (kontrol tekrar başladığında içeride olan da sayılır, kesintisiz koşu sayısı değil). Açık orta çıkışında en az bir kanat forveti ceza alanında 6/139 (5-3-2 2/52, 4-4-2 0/38, 4-3-1-2 4/49). 24 tekrarın skor, istatistik ve olayları aynı. Toplam 96+48+24 çalıştırma, tekrarlar bağımsız değil. JS syntax, süre, koordinat, skor/şut/isabet, xG, pas ve son enerji sınır kontrolleri geçti. Sonraki: ters kanat koşusunun zamanlaması, orta hedefi ve geri dönüş riski, savunmada orta öncesi paylaşım. Yalnız günlük güncellendi; tarayıcı/mobil test yapılmadı.
+
+## V12.31 — 3-4-3 ters kanat koşusu ve ikinci top desteği (12 Aralık)
+e90c1d2; Node 24.24, spatialMatch(i,settings,[75,75],seed,true,true), i=0/1, her iki saha yönü, varsayılan ayarlar. 3-4-3 vs 5-3-2, 4-4-2, 4-3-1-2. İlk grup seed 201577 387403 613289 980069, ctrl önceki 24 wing maçıyla istatistik ve olay bazında birebir. runfar: açık oyunda geniş bölgede top sahibi veya pas varışı (merkezden >68, kale çizgisine <245 motor birimi), ters kanat forveti hedefi merkezden 32 ters tarafa ve kaleden 62 öne, ofsayt çizgisi ve top dikkate alındı. Aktif kombinasyon koşusu korunur. shape ek olarak santrforu merkeze yakın ve top tarafındaki merkez orta sahayı ceza yayı civarına yöneltti. test eki yeni seed 157007 430693 701219 895133. Skor, hız ve yetenek katsayısı değişmedi.
+Mod rakip maç; 3-4-3 gol/şut/xG/açık orta/ortadan kafa/ofsayt; rakip gol/şut/xG/kontra şut/kontra gol/karşı karşıya; açık orta çıkarken ceza alanında herhangi kanat forveti, ters kanat forveti, ters tarafta kutuda merkezden <85 ve ofsaytta olmayan ters kanat, ters kanada hedeflenen orta (kutu şartı yok), kutuda santrfor, ceza yayı çevresinde orta saha (merkezden <110 derinlik 92–155). Son iki sayı yerleşim göstergesidir, ikinci top kazanımı değildir.
+```
+ctrl all 24 17 172 20.288 139 6 3 45 265 34.008 33 3 52 6 3 1 4 20 47
+ctrl 5-3-2 8 2 48 5.167 52 1 1 16 92 11.614 12 1 21 2 0 0 2 6 17
+ctrl 4-4-2 8 8 63 7.132 38 0 1 17 95 13.645 10 0 27 0 0 0 1 2 9
+ctrl 4-3-1-2 8 7 61 7.988 49 5 1 12 78 8.749 11 2 4 4 3 1 1 12 21
+runfar all 24 26 164 22.995 123 5 1 28 259 34.968 46 6 58 25 21 17 23 29 51
+runfar 5-3-2 8 7 44 7.159 36 0 0 12 95 14.468 20 4 29 6 5 5 8 9 16
+runfar 4-4-2 8 12 71 8.879 51 4 1 5 89 11.081 17 0 17 11 8 4 5 12 20
+runfar 4-3-1-2 8 7 49 6.957 36 1 0 11 75 9.42 9 2 12 8 8 8 10 8 15
+shape all 24 18 148 17.358 150 5 2 43 261 33.829 45 4 45 25 24 23 23 38 67
+shape 5-3-2 8 6 47 5.19 50 1 0 12 86 11.294 12 1 13 9 9 8 11 16 25
+shape 4-4-2 8 4 53 6.705 52 1 0 16 90 11.834 21 1 22 7 6 6 10 12 21
+shape 4-3-1-2 8 8 48 5.463 48 3 2 15 85 10.701 12 2 10 9 9 9 2 10 21
+ctrltest all 24 24 176 23.109 148 7 3 30 256 34.605 33 4 49 6 2 1 2 23 60
+ctrltest 5-3-2 8 8 56 7.246 44 2 1 10 90 13.576 12 1 22 0 0 0 0 6 14
+ctrltest 4-4-2 8 9 58 7.832 54 1 1 9 90 12.05 13 1 18 1 0 0 1 5 19
+ctrltest 4-3-1-2 8 7 62 8.031 50 4 1 11 76 8.98 8 2 9 5 2 1 1 12 27
+runfartest all 24 24 168 20.502 139 7 0 44 256 35.257 42 6 59 19 17 17 25 21 49
+runfartest 5-3-2 8 2 47 5.071 51 2 0 22 94 14.841 14 3 26 10 8 8 9 10 15
+runfartest 4-4-2 8 9 59 6.996 45 1 0 11 88 11.028 18 1 18 4 4 4 10 8 19
+runfartest 4-3-1-2 8 13 62 8.435 43 4 0 11 74 9.388 10 2 15 5 5 5 6 3 15
+```
+Seed bazında runfar−ctrl: kendi xG, rakip xG, rakip kontra şutu ve hazır ters kanat farkı.
+```
+201577 -2.19 1.48 3 3
+387403 2.54 0.07 13 5
+613289 1.59 -0.33 -1 4
+980069 0.77 -0.26 -2 4
+157007 0.06 0.37 -6 3
+430693 -0.87 -0.18 1 5
+701219 -3.72 -1.11 8 6
+895133 1.92 1.56 6 2
+```
+48 eşleşmiş maç çifti: ters kanat kutuda 5/287→38/262, hazır 2→34, fakat ortadan kafa 13→12, kendi xG 43,397→43,497; kontra şutu 66→88, kontra gol 7→12. İlk grupta shape 45 kontra şutu ve 17,36 xG ile iyileştirmedi. Adaylar demoya alınmadı. Sonraki adım: koşuyu yalnız top güvenceye alındığında ve arkada yeterli destek varken başlatıp orta uçuşunda hedef takibi ve kayıp sonrası dönüşü ölçmek. 72+48 çalışma, eşleşmeler, JS syntax, süre, koordinat, gol/şut/isabet, pas, xG, son enerji sınırları geçti. Yalnız günlük değişti, mobil/tarayıcı testi yapılmadı.

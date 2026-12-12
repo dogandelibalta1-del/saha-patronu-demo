@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (düşük çizgi geçiş testi tamamlandı, ek geri çekilme adayı reddedildi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (20/35/50 şut baskısı ölçüldü, yakın savunmacı adayı reddedildi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -901,3 +901,34 @@ all201 22 25 109 210 11.48 28.26 30 159 20.83 3 484 421 325 8 7 260 62 27.72 35.
 4-4-2201 13 16 60 105 5.99 13.47 20 72 8.44 2 208 171 125 6 5 131 35 28.84 36.83 83.8
 ```
 Karma rakip şut 203→175 xGA 27,85→22,20; uzun 203→210 xGA 27,78→28,26. Tek başına tutarlı çözüm yok, aday alınmadı. 64+4+32=100 çalışma; JS sözdizimi, süre, koordinat, şut, gol, pas, xG ve enerji sınırları geçti. Mobil/tarayıcı testi yapılmadı. Sırada çizgi 20/35/50 için kayıp sonrası rakip şut mesafesi, şutör baskısı ve orta saha-savunma boşluğu, ardından diziliş dengesi. Sadece günlük güncellendi.
+
+## V12.31 — Savunma çizgisi 20/35/50, şutör mesafesi ve hatlar (12 Aralık)
+1e863bb, Node 24.24, spatialMatch(i,settings,[75,75],seed,false,true), testing=true. Seed 195721/354829/672173, i=0/1 tarafları ters. İki takım aynı formasyon 4-3-3 veya 4-4-2. İlk takım çizgi 20/35/50 ve pas karma/uzun, rakip varsayılan. 72 tam maç, çizgi başına 24, aynı ayardaki ters etiketler bağımsız değil. 195721 çizgi20 uzun pas 4 tekrar ölçümsüz birebir aynı skor ve iki takımın tüm stats alanları.
+Ölçüm: restartKind olmayan şutlar (kontra dahil), vuruş anında metreye çevrilmiş gerçek konumlar. Hat farkı aktif orta saha ve savunma rol gruplarının ortalama y farkının mutlak değeri. Kayıp takibi önceki tanımla aynı; hızlı şut penceresi 5 motor saniyesi. Sütunlar: grup, rakip tüm şut ve xG, incelenen rakip şut ve xG, kayıp, hızlı şut, rakip sahipliğinde/kayıpta/şutta hat farkı, şutta en yakın kaleci dışı rakip ve en yakın savunma rolü mesafesi, kaleye uzaklık, en yakın saha oyuncusu >3 m olan şut, kaleye <16,5 m şut. pas0 karma pas1 uzun.
+```
+20 326 48.61 305 43.14 393 106 20.58 21.88 13.93 5.61 7.44 19.89 273 73
+35 260 34.35 230 30.76 336 58 18.64 22.13 11.71 4.56 5.5 19.3 187 62
+4-3-3/20 156 25.85 144 23.0 207 50 20.04 20.36 13.7 5.81 7.45 19.06 129 43
+4-3-3/35 121 17.45 110 15.51 182 23 18.33 21.03 11.44 4.41 5.25 18.72 90 33
+4-3-3/50 131 16.97 103 13.42 177 30 17.57 20.91 11.54 4.35 4.62 19.52 77 24
+4-4-2/20 170 22.77 161 20.14 186 56 21.1 23.57 14.14 5.43 7.44 20.63 144 30
+4-4-2/35 139 16.9 120 15.25 154 35 18.96 23.42 11.95 4.7 5.73 19.83 97 29
+4-4-2/50 101 11.37 84 9.53 185 23 18.43 25.33 12.42 4.15 4.78 20.29 73 20
+50 232 28.34 187 22.95 362 53 18.02 23.17 11.93 4.26 4.69 19.86 150 44
+pas0/20 156 23.05 144 19.53 184 56 21.02 22.67 13.99 5.57 7.38 20.06 130 31
+pas0/35 118 15.55 109 14.01 151 20 19.02 23.21 12.21 4.63 5.88 20.06 95 22
+pas0/50 101 12.84 82 10.0 160 18 18.27 24.12 12.04 4.28 4.79 19.72 67 18
+pas1/20 170 25.56 161 23.61 209 50 20.19 21.18 13.88 5.64 7.5 19.74 143 42
+pas1/35 142 18.8 121 16.75 185 38 18.28 21.24 11.25 4.51 5.16 18.62 92 40
+pas1/50 131 15.5 105 12.96 202 35 17.78 22.43 11.85 4.24 4.61 19.98 83 26
+```
+20 ve 50 arasında şut mesafeleri yakın, savunma rolü uzaklığı 7,44 ve 4,69 m. Hat farkı kayıp anında 20'de daha küçük, şutta daha büyük. Bu gözlem tek başına nedensellik kanıtlamaz.
+Yerel aday: çizgi20'de genel çizgi kayması sadece pres dışı savunmacılarda top sahibine uzaklığa göre azaltıldı (uçuş/boş top hariç, clamp((dist-35)/55,0,1)), diğer kayma korundu. Aynı 24 koşul.
+```
+20 318 45.64 301 43.79 362 102 20.67 22.17 13.28 5.76 7.48 19.65 278 74
+4-3-3/20 154 23.83 144 23.11 191 50 20.02 20.15 12.87 5.81 7.61 18.93 131 41
+4-4-2/20 164 21.81 157 20.68 171 52 21.33 24.43 13.66 5.71 7.36 20.32 147 33
+pas0/20 150 21.58 142 20.18 160 41 20.81 23.1 13.1 5.73 7.59 19.74 132 32
+pas1/20 168 24.06 159 23.62 202 61 20.54 21.43 13.44 5.78 7.38 19.58 146 42
+```
+Aday reddedildi. Tüm şut 326→318 ve xGA 48,61→45,64 ancak incelenen şut xGA 43,14→43,79 ve en yakın savunma rolü 7,44→7,48 m. Uzun pas hızlı şut 50→61. JS syntax, süre, koordinat, şut/gol/isabet, xG, pas ve son enerji sınır kontrolleri geçti. 72+4+24 çalışma, motor ve ana oyun değişmedi. Tarayıcı/mobil denenmedi. Sırada diziliş dengesi, düşük çizgi için ayrıca şut öncesi baskı görevi ve alan paylaşımı incelenecek.

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {inspectKickoff,toDemoTactics} from './kickoff.mjs';
+
+const players=Array.from({length:18},(_,i)=>{
+  const position=i===0||i===11?'GK':'CM';
+  const keys=position==='GK'?
+    ['reflexes','positioning','aerial','oneOnOne','handling','longPassing','shortPassing','agility']:
+    ['speed','shooting','passing','dribbling','defending','physical','positioning','finishing'];
+  return {id:100+i,shirtNumber:90-i,position,attributes:Object.fromEntries(keys.map((k,j)=>[k,30+j*9]))};
+});
+const lineup={formation:'4-3-3',starters:players.slice(0,11).map(p=>p.id),substitutes:players.slice(11).map(p=>p.id)};
+const team={teamId:7,lineup,players};
+const before=structuredClone(team);
+const sample=inspectKickoff(team);
+assert.deepEqual(team,before);
+assert.deepEqual(sample.issues,[]);
+assert.deepEqual(sample.starters[0].a,{reflex:30,position:39,aerial:48,oneOnOne:57,handling:66,longPass:75,shortPass:84,agility:93});
+assert.deepEqual(sample.starters[1].a,{pace:30,shot:39,pass:48,dribble:57,defense:66,physical:75,position:84,finishing:93});
+assert.equal(sample.bench[0].playerId,111);
+assert.equal(sample.bench[0].shirt,79);
+assert.deepEqual(toDemoTactics('3-4-3',{mentality:'veryDefensive',passing:'long',attack:'mixed',press:0,tempo:100,line:45,marking:'man',tackling:'hard',offside:true}),
+ {formation:'3-4-3',mind:'-2',passing:'1',direction:'mix',press:'0',tempo:'100',line:'45',mark:'man',tackle:'1',offside:'1'});
+function mutate(fn){const t=structuredClone(team);fn(t);return inspectKickoff(t)}
+assert.deepEqual(mutate(t=>{t.lineup.starters[7]=0;t.lineup.substitutes=[]}).issues,['incomplete-eleven']);
+assert.deepEqual(mutate(t=>t.players[0].shirtNumber=null).issues,['missing-shirt:100']);
+assert.deepEqual(mutate(t=>t.lineup.starters.reverse()).issues,['keeper-slot']);
+for(const fn of [t=>t.lineup.substitutes[0]=100,t=>t.players[1].shirtNumber=90,t=>delete t.players[0].attributes.aerial,t=>t.lineup.tactics={press:110},t=>t.lineup.formation='invalid',t=>t.lineup.starters[8]=999])assert.throws(()=>mutate(fn));
+console.log('Kickoff checks passed');

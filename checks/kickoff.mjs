@@ -1,0 +1,61 @@
+// Offline preflight only. No network, writes or simulation of official results.
+const field = {speed:'pace',shooting:'shot',passing:'pass',dribbling:'dribble',
+  defending:'defense',physical:'physical',positioning:'position',finishing:'finishing'};
+const keeper = {reflexes:'reflex',positioning:'position',aerial:'aerial',oneOnOne:'oneOnOne',
+  handling:'handling',longPassing:'longPass',shortPassing:'shortPass',agility:'agility'};
+const formations = ['4-3-3','4-4-2','4-2-3-1','3-5-2','3-4-3','5-3-2','5-4-1','4-1-4-1','4-4-1-1','4-3-1-2'];
+const positions = new Set(['GK','LB','CB','RB','CDM','CM','CAM','LW','RW','ST']);
+function check(ok, msg) { if (!ok) throw Error(msg); }
+function choice(value, options, codes) {
+  const i=options.indexOf(value);
+  check(i>=0,'Geçersiz taktik');
+  return codes[i];
+}
+export function toDemoTactics(formation,t={}) {
+  check(formations.includes(formation),'Geçersiz diziliş');
+  const {mentality='balanced',passing='mixed',attack='mixed',marking='zonal',
+    tackling='normal',offside=false,press=50,tempo=50,line=50}=t;
+  check(typeof offside==='boolean' && [press,tempo,line].every(n=>Number.isInteger(n)&&n>=0&&n<=100),'Geçersiz taktik değeri');
+  const directions=['left','right','wings','center','mixed'];
+  return {formation,
+    mind:choice(mentality,['veryDefensive','defensive','balanced','attacking','veryAttacking'],['-2','-1','0','1','2']),
+    passing:choice(passing,['short','mixed','long'],['-1','0','1']),
+    direction:choice(attack,directions,['left','right','wings','center','mix']),
+    mark:choice(marking,['zonal','man'],['zone','man']),
+    tackle:choice(tackling,['cautious','normal','hard'],['-1','0','1']),
+    offside:offside?'1':'0',press:String(press),tempo:String(tempo),line:String(line)};
+}
+
+// Kickoff only. Retain IDs, empty slots and missing numbers without inventing replacements.
+export function inspectKickoff(team) {
+  const {players,lineup}=team;
+  const {starters,substitutes}=lineup;
+  check(Array.isArray(starters)&&starters.length===11&&Array.isArray(substitutes)&&substitutes.length<=7,'Kadro boyutu');
+  const roster=new Map(players.map(p=>[p.id,p]));
+  check(roster.size===players.length,'Tekrarlanan kadro kimliği');
+  const ids=new Set(),numbers=new Set(),issues=[];
+  function convert(id) {
+    if(id===0)return null;
+    const p=roster.get(id);
+    check(Number.isSafeInteger(id)&&id>0&&p&&!ids.has(id),'Geçersiz oyuncu kimliği');
+    ids.add(id);
+    check(positions.has(p.position),'Geçersiz mevki');
+    const isKeeper=p.position==='GK',a={};
+    for(const [key,dest] of Object.entries(isKeeper?keeper:field)){
+      const value=p.attributes?.[key];
+      check(Number.isFinite(value)&&value>=0&&value<=99,'Eksik veya geçersiz özellik '+key);
+      a[dest]=value;
+    }
+    const shirt=p.shirtNumber??null;
+    if(shirt===null)issues.push('missing-shirt:'+id);
+    else{
+      check(Number.isInteger(shirt)&&shirt>=1&&shirt<=99&&!numbers.has(shirt),'Geçersiz forma numarası');
+      numbers.add(shirt);
+    }
+    return {playerId:id,shirt,keeper:isKeeper,position:p.position,a};
+  }
+  const xi=starters.map(convert),bench=substitutes.map(convert).filter(Boolean);
+  if(xi.some(p=>!p))issues.push('incomplete-eleven');
+  if(!xi[0]?.keeper||xi.slice(1).some(p=>p?.keeper))issues.push('keeper-slot');
+  return {teamId:team.teamId,tactics:toDemoTactics(lineup.formation,lineup.tactics),starters:xi,bench,issues};
+}

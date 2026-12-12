@@ -1399,3 +1399,6 @@ Pas koridoru eşiği 13→8, 4-3-3 ve 4-4-2, iki taraf, 75/75, çizgi 50, 16 eş
 
 ## V12.33 — Kısa pasa karşı ofsayt tuzağı
 Önceki 16 eşleşmede rakip kısa pas oynadı (32 maç). Kapalı→açık: çizgi 50’de rakip karşı karşıya 12→6, toplam xG 9,40→6,69, tuzak başarısı 0/55. Çizgi 90’da karşı karşıya 11→15, xG 5,87→5,15, başarı 0/44. Çizgi başına sekiz eşleşme.
+
+## V12.33 — Kısa pas testindeki 99 tuzak girişimi
+Aynı 16 tuzak açık maç tekrarlandı. Çizgi 50/90 için tuzak sırasında 38/37 pas, seçilen koşucuya 9/10 pas. Bu 19 pasın 17’sinde koşucu pas anında çizginin gerisindeydi, ikisinde yalnızca 0,06 ve 0,02 m ilerideydi. Tuzağa yazılan ofsayt 0. Yalnızca testte ölçüm eklendi.

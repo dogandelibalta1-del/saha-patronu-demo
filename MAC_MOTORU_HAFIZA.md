@@ -1369,3 +1369,6 @@ B 4-3-3 8 13 78 9.324 11 71 9.692 15 5 3 42 2 0 44 10 22 8.01
 ```
 Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; >7 m 399/564→309/541. Rakip xG 126,27→111,46, şut 970→921, karşı karşıya 237→190, gol 135→122, kendi gol 106→106. Rakip kontra şut 127→143 ve kontra gol 20→25. 5-3-2 karşı karşıya 66→70, 4-3-1-2 kontra şut 30→46. Son 32 çiftte kendi gol 46→35. Varsayılan motor değişmedi. Sırada 4-3-1-2 karşısında genişten merkeze geçişte ve top kaybında rollerin dönüşü, 5-3-2 iki forvet arası koşular. Düşük çizgi, ofsayt tuzağı, kanat ve tempo denge konuları korunuyor.
 96 kontrol + 32 ilk aday + 64 ikinci + 96 son aday. İkinci ve son adayda ayrıca toplam 4 taktik/oyuncu değişimi maç kontrolü. checks/wing-cover.cjs ile seed 219041 ek 16 tekrar raporlardaki tüm metriklerde eşleşti. Node sözdizimi, süre, konum, skor, isabet, şut, pas, enerji, xG kontrolleri geçti. Tarayıcı/mobil testi yapılmadı. Yalnız demo test betiği ve günlük değişti.
+
+## V12.33 — Merkez stoper (12 Aralık)
+5-3-2 ve 4-3-1-2 karşısında 16 yeni maç, önceki eşlenmiş kontrolle kıyaslandı. Merkez stoperi ek markajdan çıkarınca rakip karşı karşıya 32→26, kontra şutu 18→32, xG 18,52→19,30. Aday reddedildi, motor değişmedi.

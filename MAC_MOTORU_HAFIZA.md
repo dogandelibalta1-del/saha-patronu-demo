@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 orta takibi dört rakipte sınandı, aday kabul edilmedi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (4-3-1-2 ve 4-4-2 karşılaştırıldı, sırada canlı taktik testi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1249,3 +1249,25 @@ all chase 48 44 338 190 45.156 270 124 15 8 1 85 505 65.03 107 70 14 727 226 9 2
 identical 0
 ```
 Toplam şut isabeti %50→%56,2. Penaltı sayısı 5→8, kontra ve duran top dışı openXg 30,71→30,18 (251→245 şut). Rakip isabet 258→272, kaleci kurtarış 190→187. Yenen gol 68→85 ancak xGA 66,62→65,03; kalıcı etki çıkarılamaz. 4-3-1-2 karşısında rakip şut 105→132, kontra şut 12→21, xGA 10,79→13,35. Orta takibi dört rakipte de izlenen kayıpları artırdı ve ortadan kafa 16→15. Aday kabul edilmedi. Bu turu kapat, sonraki öncelik 4-3-1-2 üretimi ve 3-4-3 karşısındaki merkez bağlantıları; sonra canlı taktik ve değişiklik testleri. JS syntax, süre, konum, skor/isabet/şut, pas, enerji, xG, eşleşme, orta takip ve karşı karşıya toplamları geçti. Yalnız günlük güncellendi, tarayıcı/mobil testi yok. Ana oyun değişmedi.
+
+## V12.31 — 4-3-1-2 forvet arkası ve 4-4-2 karşılaştırması (12 Aralık)
+b6c9f57, engine.js uzak kaynak ile birebir. Node 24.24, testing=true, spatialMatch(i,settings,[75,75],seed,false,true), i=0/1 iki saha. Dört başlangıç 141233/361213/605177/873239, rakipler 3-4-3, 4-3-3, 5-3-2, 4-2-3-1, varsayılan taktikler. Her diziliş için 32 maç. Aynı başlangıç koşullarında farklı hareketler rastgele akışı ayrıştırır. Forvet arkası 4-3-1-2'de motor dizini 8.
+Geçici ölçümde ilk iki çalıştırmada şut sırasında son pas kaydı erken sıfırlandı. Düzeltilen ölçümde yeni pas başlatılırken sıfırlandı, şutta korundu. İlk iki turdaki son pas verileri kullanılmadı. Üç tur 64'er maçta standart istatistikler ve skorlar birebir, ayrıca 141233 ile 3-4-3'e karşı ölçümsüz 4 tekrar aynı. Tekil test 64, tekrarlar ayrı örnek değil. JS sözdizimi, süre, koordinat, şut/isabet/gol, pas, xG, enerji ve eşleşme kontrolleri geçti.
+Sütunlar diziliş, rakip, maç, galibiyet, beraberlik, çiftler halinde kendi/rakip gol, şut, xG, karşı karşıya, penaltı, kırmızı. Sonra duran top ve korner düzeni dışı şut, xG, forvet şutu, orta saha→forvet pas denemesi, hedefe ulaşan, teslimden sonraki 2 motor saniyesinde şuta giden; forvet arkası pas denemesi, isabet, aldığı pas, forvete isabet, şut, şut xG, pası sonrası şut ve xG. Paslar kaleci hariç doğrudan hedefe ulaşanlar üzerinden. Son satırlar başlangıç bazında xG farkı ve takım isabet, openXg, openShots, izlenen pas sonrası şut.
+```
+4-3-1-2 all 32 13 9 32 26 311 226 37.345 24.26 42 14 8 2 3 2 240 27.268 145 887 757 76 467 430 501 374 79 9.981 54 5.742
+4-3-1-2 3-4-3 8 2 5 7 5 82 42 10.179 4.652 16 1 3 0 1 0 61 7.151 39 187 159 24 91 84 96 73 17 2.064 14 1.675
+4-3-1-2 4-3-3 8 4 2 10 8 87 62 11.858 6.759 14 4 3 0 0 1 73 8.965 45 214 186 23 108 101 119 87 26 3.77 19 1.983
+4-3-1-2 5-3-2 8 3 0 7 10 80 70 7.182 7.246 5 8 0 1 0 0 56 5.409 33 241 216 18 146 133 158 122 17 1.714 13 1.321
+4-3-1-2 4-2-3-1 8 4 2 8 3 62 52 8.126 5.603 7 1 2 1 2 1 50 5.742 28 245 196 11 122 112 128 92 19 2.434 8 0.763
+4-4-2 all 32 16 7 43 28 282 261 35.732 28.941 48 25 6 2 1 3 216 27.357 166 899 749 105 0 0 0 0 0 0 0 0
+4-4-2 3-4-3 8 6 1 14 4 78 59 11.747 6.199 21 3 4 1 0 0 59 7.711 50 209 179 31 0 0 0 0 0 0 0 0
+4-4-2 4-3-3 8 3 2 8 9 74 64 9.876 7.736 12 8 1 0 0 1 56 7.889 37 219 178 23 0 0 0 0 0 0 0 0
+4-4-2 5-3-2 8 4 1 15 11 76 74 9.088 7.468 9 9 1 0 1 2 63 7.651 46 212 176 30 0 0 0 0 0 0 0 0
+4-4-2 4-2-3-1 8 3 3 6 4 54 64 5.021 7.538 6 5 0 1 0 0 38 4.106 33 259 216 21 0 0 0 0 0 0 0 0
+4-3-1-2 by seed 1.939 3.367 3.837 3.942
+onTarget,openXg,openShots,diagfed 125 20.455 179 188
+4-4-2 by seed -0.818 -0.138 6.839 0.908
+onTarget,openXg,openShots,diagfed 129 23.386 188 184
+```
+4-3-1-2 forvet arkası 374/757 orta saha→forvet isabetinin kaynağı, 79 şut ve 54 doğrudan şut öncesi pas. Takım 311 şut ancak 125 isabet, 4-4-2 ise 282 şut ve 129 isabet. Daha fazla şut üstün bitiricilik göstermiyor. 4-3-1-2 tüm başlangıçlarda pozitif xG farkı, 5-3-2 eşleşmesinde yaklaşık denk xG. Farkın büyük kısmı rakibe daha az şut ve xG vermekten geliyor. Sınırlı örneklem, dizilişe özgü güç değişikliği yapılmadı. Sırada canlı taktik değişimi (mevcut arayüz, anlık uygulanma, skor/süre/enerji ve konum sürekliliği), sonra oyuncu değişiklikleri. Yalnız günlük değişti. Mobil/tarayıcı testi yapılmadı, ana oyun değişmedi.

@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (birleşik taktik ve düşük çizgi/uzun pas ön kontrolü tamamlandı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (düşük çizgi geçiş testi tamamlandı, ek geri çekilme adayı reddedildi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -871,3 +871,33 @@ Ek kontrol: aynı seed ve taraflar, dengeli rakibe karşı 8 grup × 6 tam maç.
 ```
 Son 6 tekrar ana test 1-4 ile tüm istatistiklerde aynı. Varsayılan eşleşmesi aynı seed ile ters etiketlendiği için simetrik. 90+48 çalıştırma; tekrarlar bağımsız örnek değil. Konum, süre, gol/isabet/şut, xG, pas ve son enerji kontrolleri geçti. JS sözdizimi geçti.
 Kısa merkez 17 galibiyet ve +16,84 xG farkı, ofansif pres son enerji %53,65, sert adam markajı 5 kırmızı, kanatlar sadece 83 açık orta. Defansif üçlü her rakibe karşı negatif xG farkı. Çizgi20+uzun tek başına -8,05, üçlü -8,65. Küçük örneklem; kesin üstünlük veya neden kanıtlanmadı. Sıradaki: çizgi20/50 × uzun/karma, yeni seed ve başka dizilişte kayıp sonrası ikinci toplar, geri çekilme ve rakip şutları. Ardından diziliş dengesi, canlı taktik, oyuncu değişikliği, genel test, onayla entegrasyon. Önceki açık konular sürüyor. Yalnız günlük değişti. Tarayıcı/mobil doğrulaması yapılmadı.
+
+## V12.31 — Çizgi ve pas etkileşimi, ikinci top ve geçiş (12 Aralık)
+4727c27, Node 24.24, spatialMatch(i,settings,[75,75],seed,false,true), testing=true. Seed 138293,267491,413327,948719; i=0/1 ters saha, örnekler eşleşmiş. İki takım aynı diziliş (4-3-3 veya 4-4-2), rakip varsayılan, ilk takım çizgi 50/20 ve karma/uzun; 64 maç. Varsayılanlar eşitken aynı maçı ters etiketler. 138293 düşük/uzun dört maç ek ölçüm olmadan tekrarlanıp tüm takım istatistikleri ve skorlar birebir doğrulandı.
+Geçici step gözlemi: duran top ve beklemede zinciri kes. Son kontrollü sahibi değişen açık oyun kaybı; geri kazanma/duruş öncesi 5 motor saniyesi içindeki rakip şutları say (bir kayıpta birden fazla olabilir). Uzun pas sonrası ilk kontrollü sahiplik ve özellikle loose aşamasından geçen alt kümesi. Derinlik kaleye boyuna metre, savunma 1–4. Satır anahtarı diziliş/all + çizgi + pas(0 karma,1 uzun). Sütunlar gol, yenen, şut, rakip şut, xG, xGA, rakip kontra şutu, rakip açık şut ve açık xG, rakip penaltı, uzun pas, izlenen uzun pas ve kazanılan, loose sonrası takip ve kazanılan, kayıp, hızlı rakip şutu, rakip kontrolünde ve kayıpta savunma derinliği, pas %.
+```
+4-3-3500 5 5 69 69 8.95 8.95 5 47 5.07 3 198 173 148 3 2 114 10 33.22 38.95 84.2
+all500 10 10 138 138 16.1 16.1 17 93 9.65 4 361 300 236 6 2 226 24 33.1 40.48 84.9
+4-3-3501 6 9 44 81 4.78 7.78 7 55 5.8 0 316 283 212 1 0 154 13 31.46 38.18 77.6
+all501 12 19 111 144 10.88 14.64 17 96 9.62 1 494 427 313 1 0 283 28 31.79 38.83 80.6
+4-3-3200 11 17 57 107 6.01 15.29 18 83 11.31 2 182 161 123 3 1 125 32 25.8 36.12 84.7
+all200 20 35 117 203 12.82 27.85 30 160 21.08 4 337 285 215 9 4 232 63 26.77 37.34 85.8
+4-3-3201 6 19 56 105 5.08 15.1 16 83 11.7 0 272 242 188 3 1 157 38 26.5 34.63 77.6
+all201 17 31 108 203 9.83 27.78 31 160 21.57 1 474 414 302 5 1 284 66 26.6 35.56 81.3
+4-4-2500 5 5 69 69 7.15 7.15 12 46 4.58 1 163 127 88 3 0 112 14 32.99 42.04 85.7
+4-4-2501 6 10 67 63 6.1 6.86 10 41 3.82 1 178 144 101 0 0 129 15 32.11 39.61 83.6
+4-4-2200 9 18 60 96 6.82 12.56 12 77 9.77 2 155 124 92 6 3 107 31 27.84 38.77 86.9
+4-4-2201 11 12 52 98 4.74 12.67 15 77 9.87 1 202 172 114 2 0 127 28 26.71 36.71 84.7
+replay OK
+```
+Her iki pas türünde ve dizilişte çizgi20 rakip şutlarını artırdı. Karma 138→203, uzun 144→203. Kayıp sayısı yakınken hızlı şut karma 24→63 uzun 28→66. Uzun pas kayıpları artırıyor, fakat önceki örneklemde şüphelenilen iki ayarın birlikte özel bir savunma cezası doğrulanmadı. Loose sonrası örnek çok az.
+Yerel A/B: genel çizgi kayması (.65) korunup sadece ikinci bias negatifse sıfırlandı (pres dışı savunma ve ilk iki orta sahaya ek geri çekilme). 32 düşük çizgi maçı aynı koşullarda tekrarlandı.
+```
+4-3-3200 3 13 67 87 8.58 11.15 8 79 10.02 0 192 166 131 3 1 114 20 29.22 40.23 83.7
+all200 9 34 126 175 14.33 22.2 18 149 17.59 3 349 280 210 7 2 213 42 29.02 39.29 85.3
+4-3-3201 9 9 49 105 5.5 14.79 10 87 12.39 1 276 250 200 2 2 129 27 26.63 34.72 79.1
+all201 22 25 109 210 11.48 28.26 30 159 20.83 3 484 421 325 8 7 260 62 27.72 35.78 81.6
+4-4-2200 6 21 59 88 5.75 11.06 10 70 7.57 3 157 114 79 4 1 99 22 28.81 38.21 86.8
+4-4-2201 13 16 60 105 5.99 13.47 20 72 8.44 2 208 171 125 6 5 131 35 28.84 36.83 83.8
+```
+Karma rakip şut 203→175 xGA 27,85→22,20; uzun 203→210 xGA 27,78→28,26. Tek başına tutarlı çözüm yok, aday alınmadı. 64+4+32=100 çalışma; JS sözdizimi, süre, koordinat, şut, gol, pas, xG ve enerji sınırları geçti. Mobil/tarayıcı testi yapılmadı. Sırada çizgi 20/35/50 için kayıp sonrası rakip şut mesafesi, şutör baskısı ve orta saha-savunma boşluğu, ardından diziliş dengesi. Sadece günlük güncellendi.

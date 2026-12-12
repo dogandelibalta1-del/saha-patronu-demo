@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (beş hücum yönü ön taraması tamamlandı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (birleşik taktik ve düşük çizgi/uzun pas ön kontrolü tamamlandı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -811,3 +811,63 @@ Ham özet her seed için [sol,merkez,sağ hedef pası; ilk gol/rakip gol; ilk ş
 628317: left [50,46,12;1/3;20/20;2.9103/1.9111;6], right [3,56,69;3/1;17/19;2.1784/1.6923;8], wings [29,44,44;3/2;11/18;1.9034/2.1565;4], center [28,73,24;5/4;16/16;2.8012/1.5359;8], mix [27,83,30;2/5;23/15;2.8531/2.1728;13].
 917263: left [64,65,9;5/1;18/19;3.0178/1.8454;10], right [6,51,65;3/1;18/14;3.3441/1.0994;8], wings [23,56,43;3/3;18/19;3.7125/1.8168;6], center [35,86,26;2/1;19/19;1.9213/2.0506;13], mix [46,59,42;1/5;13/21;1.7220/2.9202;11].
 Birleşik ilk takım hedef sol/merkez/sağ: left178/168/24 (48.1/45.4/6.5%), right12/166/195 (3.2/44.5/52.3%), wings90/150/123 (24.8/41.3/33.9%), center93/232/70 (23.5/58.7/17.7%), mix120/214/111 (27.0/48.1/24.9%). Sol seçiminde 6/6 maç sol>sağ, sağ seçiminde 6/6 sağ>sol, iki fiziksel yönde de doğru; merkez seçiminde her maç merkez iki ayrı kanattan fazla. İki kanat toplam kanat oranı58.7%, karma51.9%, merkez41.3%. Açık orta26/23/14/28/43, toplam orta42/37/26/41/58. İki kanat genişliği çalışıyor ancak orta üretimi artmadı; taktik kalibrasyonu açık. İlk takım gol8/11/9/15/6, şut58/52/44/61/53, xG8.0914/7.3332/7.0047/7.9252/6.3611, rakip gol7/3/8/7/12. Küçük örneklem, tek güç ve diziliş; yön mekanizması geçici onay, üstün taktik veya simetrik galibiyet garantisi yok. Katsayılar korunur. Sonraki öncelik birleşik taktik risk/ödül denetimi, daha sonra canlı maç taktik değişikliği/oyuncu değişikliği/yorgunluk ve entegrasyon; yüksek çizgi, tempo hücum avantajı, ofsayt tuzağı, diziliş dengesi ve iki kanat üretimi açık. Yalnız günlük güncellendi; engine/app/index/worker ve ana oyun değişmedi.
+
+
+## V12.31 — Birleşik taktikler ve savunma ayarları (12 Aralık)
+11b7647, Node 24.24, testing=true, spatialMatch(i,settings,[75,75],seed,false,true), i=0,1 sonuçları takım sırasına döndürüldü. İki taraf 4-3-3, seed 381541/576821/834107, her eşleşme 6 maç. 15 eşleşme 90 tam maç. Ortak seed için saha tarafları ters. Farklı kararlar rastgele sayı akışını değiştirebilir.
+Varsayılanlardan farklar: 0 ofansif mind 1 pres/tempo 85, 1 defansif mind -1 çizgi 20 uzun pas, 2 kısa pas merkez (top kontrolü ayrıca ayarlanmadı), 3 iki kanat tempo 85, 4 varsayılan, 5 adam markajı sert müdahale.
+Tek hane: profil G B gol yenen şut xG rakip-xG faul sarı kırmızı açık-orta ort.son-enerji ort.topa-sahip-olma% pas-isabet%. Çift hane: iki profil, goller ve ilk profil xG farkı. s satırı profil ve seed bazında xG farkı.
+```
+0 12 9 35 26 315 40.104 29.949 220 62 2 133 53.65 43.5 83.28
+01 10 6 7.51
+02 6 10 -0.66
+03 8 5 3.42
+04 7 2 -0.15
+05 4 3 0.04
+0s381541 6.45
+0s576821 1.53
+0s834107 2.17
+1 5 6 25 62 199 25.57 73.522 116 23 0 147 68.98 49.04 79.11
+12 6 11 -8.5
+13 5 16 -14.14
+14 5 13 -8.65
+15 3 12 -9.14
+1s381541 -19.55
+1s576821 -11.75
+1s834107 -16.65
+2 17 3 51 32 310 46.77 29.927 178 39 3 107 71.97 55.5 86.77
+23 10 3 1.15
+24 9 12 1.99
+25 11 5 4.54
+2s381541 8.43
+2s576821 3.48
+2s834107 4.93
+3 13 6 32 35 267 39.237 31.46 153 37 1 83 62.61 46.84 83.08
+34 3 6 -0.0
+35 5 6 -1.8
+3s381541 1.18
+3s576821 3.76
+3s834107 2.84
+4 11 6 35 36 278 34.949 32.037 165 34 2 126 71.49 52.08 84.24
+45 2 12 -3.9
+4s381541 2.46
+4s576821 1.56
+4s834107 -1.11
+5 14 6 38 25 298 38.911 28.645 220 57 5 156 70.03 53.04 84.03
+5s381541 1.03
+5s576821 1.41
+5s834107 7.83
+```
+Ek kontrol: aynı seed ve taraflar, dengeli rakibe karşı 8 grup × 6 tam maç. Sırasıyla varsayılan, sadece defansif, sadece çizgi20, sadece uzun, defansif+çizgi20, defansif+uzun, çizgi20+uzun, üçü birlikte. Sütun çiftleri gol, şut, xG ve kontra şutu (test/rakip).
+```
+0 3 3 42 42 4.87 4.87 2 2
+1 5 10 49 57 6.252 7.45 10 4
+2 5 5 56 58 6.652 8.821 7 5
+3 5 5 43 54 4.799 6.138 7 3
+4 8 7 53 75 7.169 12.204 4 5
+5 8 15 42 64 5.033 10.004 7 3
+6 5 13 43 75 5.48 13.53 6 7
+7 5 13 38 88 4.787 13.438 5 13
+```
+Son 6 tekrar ana test 1-4 ile tüm istatistiklerde aynı. Varsayılan eşleşmesi aynı seed ile ters etiketlendiği için simetrik. 90+48 çalıştırma; tekrarlar bağımsız örnek değil. Konum, süre, gol/isabet/şut, xG, pas ve son enerji kontrolleri geçti. JS sözdizimi geçti.
+Kısa merkez 17 galibiyet ve +16,84 xG farkı, ofansif pres son enerji %53,65, sert adam markajı 5 kırmızı, kanatlar sadece 83 açık orta. Defansif üçlü her rakibe karşı negatif xG farkı. Çizgi20+uzun tek başına -8,05, üçlü -8,65. Küçük örneklem; kesin üstünlük veya neden kanıtlanmadı. Sıradaki: çizgi20/50 × uzun/karma, yeni seed ve başka dizilişte kayıp sonrası ikinci toplar, geri çekilme ve rakip şutları. Ardından diziliş dengesi, canlı taktik, oyuncu değişikliği, genel test, onayla entegrasyon. Önceki açık konular sürüyor. Yalnız günlük değişti. Tarayıcı/mobil doğrulaması yapılmadı.

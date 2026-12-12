@@ -1381,3 +1381,6 @@ Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; 
 
 ## V12.33 — Düşük çizgide kademeli geri çekilme (12 Aralık)
 Çizgi 20, karma/uzun, 32 eşleşmiş çift. Genel çizgi kaymasını kontra başlangıcında 3 sn içinde artırınca ilk 5 sn rakip şutları 127→97. İki grupta da 4-3-3 rakip xG düştü (toplam 35,39→28,18), 4-4-2 arttı (26,77→31,05). Genel değişiklik alınmadı.
+
+## V12.33 — 4-4-2 merkez orta saha (12 Aralık)
+Çizgi 20, önceki 16 koşulda kademeli çekilme sadece merkez orta sahada denendi. Stok→aday rakip kontra şutu 33→25, duran top başlangıcı dışı xG 24,12→24,13. Karşı karşıya karma 9→2, uzun 4→10. Tutarsız, uygulanmadı.

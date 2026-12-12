@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (20/35/50 şut baskısı ölçüldü, yakın savunmacı adayı reddedildi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (10 diziliş ve 5 hedefli eşleşme tarandı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -932,3 +932,88 @@ pas0/20 150 21.58 142 20.18 160 41 20.81 23.1 13.1 5.73 7.59 19.74 132 32
 pas1/20 168 24.06 159 23.62 202 61 20.54 21.43 13.44 5.78 7.38 19.58 146 42
 ```
 Aday reddedildi. Tüm şut 326→318 ve xGA 48,61→45,64 ancak incelenen şut xGA 43,14→43,79 ve en yakın savunma rolü 7,44→7,48 m. Uzun pas hızlı şut 50→61. JS syntax, süre, koordinat, şut/gol/isabet, xG, pas ve son enerji sınır kontrolleri geçti. 72+4+24 çalışma, motor ve ana oyun değişmedi. Tarayıcı/mobil denenmedi. Sırada diziliş dengesi, düşük çizgi için ayrıca şut öncesi baskı görevi ve alan paylaşımı incelenecek.
+
+## V12.31 — 10 diziliş karşılaştırması (12 Aralık)
+035268e, Node 24.24, testing=true, spatialMatch(i,settings,[75,75],seed,false,true), varsayılan taktikler, yalnız diziliş değişti. i=0/1 aynı seed, ters taraf ve sonuçlar doğru takıma geri eşlendi. İlk tur formationRows sırasıyla a<b her çift (sıfır tabanlı sıra k, seed=901273+7919*k), 45 çift, 90 maç, her diziliş 9 rakip, 9+9 saha. Her ikilinin tek başlangıç tohumu var; aynı tohumda kararlarla rastgele sayı akışı ayrışabilir.
+Diziliş satırları: G B M, ikili toplamlar (kendi/rakip) gol, şut, xG, karşı karşıya, penaltı, kırmızı; xG farkı toplam ve iki fiziksel taraf. pairs satırları ilk takım için G B M, gol, şut, xG çiftleri ve xG farkı.
+```
+4-3-1-2 12 4 2 26 9 185 143 23.427 17.456 25 16 5 1 1 0 5.971 2.21 3.77
+4-2-3-1 6 5 7 19 16 153 150 19.14 15.648 19 6 2 1 0 0 3.492 1.49 2.01
+4-4-2 10 5 3 28 17 173 151 21.594 20.038 30 27 3 4 0 1 1.557 0.88 0.68
+4-4-1-1 4 5 9 12 18 132 153 17.316 17.012 18 12 1 1 0 0 0.304 -1.12 1.43
+5-3-2 5 5 8 16 22 165 143 18.15 18.708 27 12 1 6 0 0 -0.559 0.56 -1.12
+5-4-1 8 4 6 18 17 123 141 14.754 15.36 11 9 2 0 1 1 -0.606 -1.4 0.79
+3-5-2 6 8 4 30 24 172 168 20.715 21.545 30 40 2 1 0 2 -0.83 -0.71 -0.12
+4-1-4-1 4 5 9 10 25 164 160 19.536 21.22 20 41 2 5 1 0 -1.684 -0.1 -1.58
+4-3-3 7 4 7 23 21 148 151 16.706 19.484 18 22 1 3 0 1 -2.778 -0.83 -1.94
+3-4-3 3 5 10 11 24 126 181 17.01 21.876 23 36 3 0 2 0 -4.866 -4.46 -0.41
+pairs
+3-4-3 5-3-2 1 0 1 2 2 9 32 1.234 4.076 -2.842
+3-5-2 4-1-4-1 2 0 0 5 1 34 17 4.443 2.011 2.431
+4-1-4-1 4-3-1-2 0 1 1 1 4 19 23 2.225 4.576 -2.351
+4-3-3 4-3-1-2 1 0 1 2 2 11 26 0.81 2.544 -1.733
+3-5-2 5-4-1 1 1 0 4 1 23 9 2.444 0.811 1.633
+4-2-3-1 5-3-2 1 0 1 3 2 18 19 3.284 1.715 1.568
+4-1-4-1 4-4-1-1 0 2 0 0 0 21 7 2.333 0.845 1.488
+5-3-2 4-3-1-2 0 0 2 0 3 18 26 2.073 3.467 -1.394
+4-3-3 5-3-2 0 1 1 1 2 12 17 0.941 2.332 -1.391
+4-4-2 4-1-4-1 1 0 1 4 1 22 16 3.018 1.627 1.391
+3-5-2 5-3-2 0 2 0 3 3 15 21 1.452 2.742 -1.29
+3-5-2 3-4-3 1 1 0 5 3 19 15 2.013 3.248 -1.236
+3-4-3 4-1-4-1 0 1 1 1 2 13 21 1.792 3.019 -1.226
+4-4-1-1 4-3-1-2 0 1 1 1 2 22 18 3.594 2.388 1.207
+5-3-2 5-4-1 0 1 1 2 3 12 20 1.095 2.205 -1.11
+3-5-2 4-3-1-2 0 1 1 3 5 12 26 1.83 2.873 -1.042
+3-4-3 5-4-1 0 0 2 1 4 11 19 1.316 2.291 -0.975
+4-4-2 5-3-2 2 0 0 3 0 13 15 2.385 1.453 0.931
+4-3-3 4-1-4-1 1 0 1 3 2 21 20 2.097 3.011 -0.914
+4-3-3 4-4-2 1 1 0 7 5 25 20 3.719 2.831 0.887
+4-2-3-1 3-4-3 1 1 0 4 0 23 19 2.785 1.987 0.798
+4-2-3-1 4-3-1-2 0 0 2 0 2 15 14 2.144 1.372 0.772
+4-4-2 3-5-2 1 1 0 3 2 23 17 2.637 1.883 0.754
+5-3-2 4-1-4-1 1 0 1 3 3 17 18 1.534 2.278 -0.744
+5-4-1 4-3-1-2 0 0 2 0 3 13 16 1.031 1.738 -0.707
+4-4-2 4-2-3-1 1 1 0 4 2 17 17 1.529 2.194 -0.665
+5-4-1 4-4-1-1 1 0 1 2 2 15 15 1.573 2.099 -0.526
+4-4-2 4-4-1-1 2 0 0 4 1 22 14 2.438 1.925 0.513
+4-3-3 4-4-1-1 2 0 0 4 1 13 12 1.541 1.035 0.506
+3-4-3 4-3-1-2 0 1 1 1 3 14 19 1.491 1.952 -0.461
+3-5-2 4-4-1-1 1 0 1 2 2 20 19 2.442 2.868 -0.426
+3-4-3 4-4-1-1 1 0 1 1 1 12 14 1.091 1.446 -0.355
+5-3-2 4-4-1-1 1 1 0 2 1 14 12 1.129 1.463 -0.334
+4-3-3 3-4-3 1 0 1 1 1 14 15 1.806 2.122 -0.316
+4-3-3 3-5-2 0 1 1 3 5 21 15 2.675 2.381 0.294
+4-4-2 4-3-1-2 1 0 1 1 2 19 17 2.257 2.518 -0.262
+4-4-2 3-4-3 1 1 0 2 1 20 18 2.488 2.727 -0.24
+4-3-3 5-4-1 0 1 1 0 1 14 13 1.381 1.608 -0.227
+4-2-3-1 3-5-2 1 1 0 3 1 17 17 1.68 1.827 -0.147
+4-2-3-1 4-1-4-1 1 1 0 1 0 13 18 1.485 1.629 -0.144
+4-3-3 4-2-3-1 1 0 1 2 2 17 13 1.735 1.62 0.116
+4-2-3-1 5-4-1 1 0 1 3 2 19 12 1.871 1.813 0.059
+4-2-3-1 4-4-1-1 0 1 1 1 3 18 17 2.076 2.04 0.036
+5-4-1 4-1-4-1 2 0 0 4 0 10 14 1.43 1.402 0.028
+4-4-2 5-4-1 1 1 0 2 1 17 12 2.012 1.991 0.022
+```
+İlk turda penaltı veya kırmızı içeren maçları dışarıda bırakan betimsel kontrol: 3-4-3 kalan 14 maçta şut 93/141 xG farkı -5,75; 4-3-1-2 kalan 12 maçta şut 116/89 xG farkı +2,12. Bu seçim sonuçları etkileyebilir.
+Ek kontrol ayrı tutuldu: seed 274013,468791,815179,943091; her tohum için beş eşleşme çift taraf, 40 maç. Aşağıda aynı sütunlar.
+```
+4-3-1-2 11 6 7 26 17 231 155 27.763 17.193 22 21 3 2 2 1 10.57 3.96 6.61
+5-3-2 9 1 6 19 16 151 117 17.903 12.683 35 6 0 2 0 1 5.22 2.45 2.77
+4-4-2 5 4 7 10 18 131 149 16.475 20.139 26 16 3 4 1 2 -3.663 -1.01 -2.66
+3-4-3 7 5 12 18 22 156 248 20.018 32.145 15 55 4 2 2 1 -12.127 -5.73 -6.4
+pairs
+3-4-3 5-3-2 2 0 6 5 11 44 90 5.14 11.755 -6.615
+4-3-1-2 4-4-2 4 2 2 9 5 80 51 11.05 5.255 5.795
+3-4-3 4-3-1-2 2 3 3 4 6 43 78 5.789 9.17 -3.38
+3-4-3 4-4-2 3 2 3 9 5 69 80 9.089 11.22 -2.132
+4-3-1-2 5-3-2 4 1 3 11 8 73 61 7.544 6.148 1.396
+```
+Ek eşleşmelerde karşı karşıya, penaltı ve kırmızı çiftleri, ardından seed sırasıyla ikişer maçlık xG farkı:
+```
+('3-4-3', '5-3-2') [3, 26, 1, 0, 1, 0] [-0.06, -2.08, -3.28, -1.19]
+('3-4-3', '4-4-2') [6, 20, 2, 2, 0, 1] [-0.77, -0.01, -0.5, -0.86]
+('4-3-1-2', '5-3-2') [3, 9, 1, 0, 0, 0] [0.0, 0.87, 0.3, 0.22]
+('4-3-1-2', '4-4-2') [10, 6, 2, 1, 2, 0] [3.01, 1.29, 0.45, 1.04]
+('3-4-3', '4-3-1-2') [6, 9, 1, 0, 1, 0] [1.44, -2.41, -1.43, -0.99]
+```
+3-4-3 özellikle 5-3-2 karşısında iki turda da şut üretiminde geride; ek turda karşı karşıya 3/26. 4-3-1-2 ek turda üç rakibe karşı pozitif xG farkında; genel üstünlük kararı için erken. 90+40 maç, JS sözdizimi, süre, koordinat, skor/isabet/şut, xG, pas, son enerji ve eşleşme kontrolleri geçti. Tarayıcı ve mobil test yapılmadı. Sırada 3-4-3 / 5-3-2 karşı karşıyalarının başlangıcı, savunma yerleşimi ve forvet bağlantısı, 4-3-1-2 üretim kontrolü; düşük çizgi ve önceki açık konular korunuyor. Yalnız günlük değişti.

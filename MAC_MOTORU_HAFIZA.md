@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (4-3-1-2 ve 4-4-2 karşılaştırıldı, sırada canlı taktik testi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.32 (canlı diziliş değişiminde temel pozisyonlar yenilendi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.32
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1271,3 +1271,8 @@ onTarget,openXg,openShots,diagfed 125 20.455 179 188
 onTarget,openXg,openShots,diagfed 129 23.386 188 184
 ```
 4-3-1-2 forvet arkası 374/757 orta saha→forvet isabetinin kaynağı, 79 şut ve 54 doğrudan şut öncesi pas. Takım 311 şut ancak 125 isabet, 4-4-2 ise 282 şut ve 129 isabet. Daha fazla şut üstün bitiricilik göstermiyor. 4-3-1-2 tüm başlangıçlarda pozitif xG farkı, 5-3-2 eşleşmesinde yaklaşık denk xG. Farkın büyük kısmı rakibe daha az şut ve xG vermekten geliyor. Sınırlı örneklem, dizilişe özgü güç değişikliği yapılmadı. Sırada canlı taktik değişimi (mevcut arayüz, anlık uygulanma, skor/süre/enerji ve konum sürekliliği), sonra oyuncu değişiklikleri. Yalnız günlük değişti. Mobil/tarayıcı testi yapılmadı, ana oyun değişmedi.
+
+## V12.32 — Canlı taktik ve diziliş değişikliği (12 Aralık)
+V12.31 arayüzünde 20. saniyede 4-3-3 → 5-3-2 denemesinde 2–10 indeksli dokuz oyuncunun bx/by temel konumu önceki dizilişte kaldı. Roller değişiyor ama bazı hareket ve yeniden başlama konumları eskiydi.
+engine.js applyLiveTactic, index.html iki takım için 20 ayarı bağlar. Dizilişte temel konumları yönlerine göre günceller. Fiziksel konum, hız, rol indeksi ve maç durumu korunur. Sonraki hareket kararı yenilenir. Diziliş değişiminde veya tuzak kapandığında o takımın etkin tuzağı iptal edilir. Pas anında kaydedilen ofsaytlar korunur. Formasyon slotuna aynı oyuncu indeksi atanır, mevki optimizasyonu yapılmaz. index/app/worker cache 12.32.
+Node 24.24, sahte DOM, gerçek HTML olayları ve motor, seed 41/77/131/151, .05 adımlı 4 tam maç. İki takımda 10 formasyon ve diğer 9 ayar, duraklatma, pas uçuşu, duran top, devre sonrası, yeniden başlama ve kırmızı kartlı oyuncu durumunu koruma kontrolleri geçti. Değişim anında fiziksel durum, skor, süre, istatistik, enerji korundu. Skorlar 3-0,1-3,2-1,1-2. JS syntax geçti. İlk testte pasın içindeki oyuncu referanslarının temel koordinatları ve santrayı yapanın merkez yerleşimi için kontrol düzeltildi. Yerel Chromium yürütülebilir dosyası eksik; tarayıcı, mobil ve Pages doğrulaması açık. Ana oyun değişmedi. Sırada canlı oyuncu değişiklikleri, enerji ve değişiklik kısıtları.

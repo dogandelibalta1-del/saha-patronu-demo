@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 koşu ve orta takibi ayrıldı, mevcut motor korundu; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 orta takibi dört rakipte sınandı, aday kabul edilmedi; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1225,3 +1225,27 @@ Run duo 2 7 2 7
 chase duo 25 12 0 4
 ```
 Takibe koşu eklenince 16 başlangıçtan 12’sinde rakip karşı karşıya arttı, toplam 63→88. Stoktan sadece koşuya geçişte kontralarda 6→17 fakat diğer açık oyunda 59→58. Yalnız takip xG 28,31→30,65 ve rakip xG 45,08→39,00, ancak gol 34→23, hazır ters kanat sadece 2. Hat farkı ve pas hedefi-stoper mesafesi ortalamaları tek başına nedeni açıklamıyor. Yalnız takip yeni seed ve farklı rakiplerle, özellikle şut bitirme ve top kaybı ile birlikte doğrulanmalı. Syntax, süre, koordinat, gol/isabet/şut, enerji, pas, xG, eşleşme ve olay toplamları geçti. Ref ve duo geçmiş kayıtlarla, Run tekrarları ilk çalıştırmayla tüm takım istatistikleri ve skorlarda aynı. Yalnız günlük değişti. Mobil veya tarayıcı testi yapılmadı.
+
+## V12.31 — 3-4-3 yalnız orta takibi, dört rakipte bağımsız kontrol (12 Aralık)
+c64d7c7, engine.js SHA aynı. Node 24.24 spatialMatch(i,settings,[75,75],seed,true,true), i 0/1 ters saha, 125821 294337 407633 569021 782141 937229 yeni tohumları, varsayılan taktik, 4-3-3 / 4-4-2 / 5-3-2 / 4-3-1-2. Her mod 48 maç, rakip başına 12; 96 tam çalıştırma. stock V12.31 hareket hedefleri; chase önceki yalnız orta takibi, uygunluk penceresi aynı 1,5 sn, erken koşu ve özel geri dönüş yok. Ölçüm aynı, takip edilen açık ortayı ve o anda takip edenin topun asıl hedefi olmasını uçuş başına bir kez sayıyor. Stokta bu iki sayaç kapalı; asıl hedef zaten motorun olağan pas takibini yapar.
+Satırlar: rakip, mod, maç, 3-4-3 gol/şut/isabet/xG/açık orta/takımın kazandığı açık orta/ortadan kafa/penaltı/kırmızı, rakip gol/şut/xG/karşı karşıya/kontra şut/kontra gol, açık oyunda izlenen kontrol kaybı, takipli orta ve asıl hedef olduğu alt küme, ortalama şut mesafesi (m), şut başına xG. Kayıp ölçümü son kontrollü 3-4-3 sahipliğinden sonra rakibe geçen kontrol; duran top/bekleme/korner diziliminde iz kesilir. Tohum satırları chase−stock kendi gol/xG, rakip gol/xG/kontra şut. identical iki takımın tüm kayıtlı istatistikleri eşit olan çift sayısı.
+```
+all stock 48 42 320 160 40.326 280 134 16 5 1 68 476 66.623 111 68 10 688 0 0 20.9 0.126
+all chase 48 44 338 190 45.156 270 124 15 8 1 85 505 65.03 107 70 14 727 226 9 20.33 0.1336
+4-3-3 stock 12 13 101 56 14.085 62 37 4 2 0 21 111 17.489 34 11 3 170 0 0 20.67 0.1395
+4-3-3 chase 12 19 114 67 16.937 66 40 5 4 0 21 115 16.447 32 15 2 173 56 5 19.87 0.1486
+4-4-2 stock 12 15 80 41 10.43 65 33 5 1 1 15 125 20.169 33 20 1 168 0 0 20.36 0.1304
+4-4-2 chase 12 11 88 50 11.302 66 36 5 1 1 19 136 18.319 30 22 3 178 54 2 20.28 0.1284
+5-3-2 stock 12 6 62 28 6.475 72 23 2 0 0 20 135 18.173 34 25 4 179 0 0 21.33 0.1044
+5-3-2 chase 12 7 59 32 6.928 72 20 0 1 0 23 122 16.916 29 12 4 191 59 1 20.38 0.1174
+4-3-1-2 stock 12 8 77 35 9.337 81 41 5 2 0 12 105 10.791 10 12 2 171 0 0 21.4 0.1213
+4-3-1-2 chase 12 7 77 41 9.99 66 28 5 2 0 22 132 13.348 16 21 5 185 57 1 21.01 0.1297
+125821 -7 -0.695 7 0.232 -2
+294337 2 1.527 0 0.837 3
+407633 1 1.593 0 -3.328 -11
+569021 1 1.515 8 0.284 7
+782141 8 -0.149 1 0.244 4
+937229 -3 1.039 1 0.137 1
+identical 0
+```
+Toplam şut isabeti %50→%56,2. Penaltı sayısı 5→8, kontra ve duran top dışı openXg 30,71→30,18 (251→245 şut). Rakip isabet 258→272, kaleci kurtarış 190→187. Yenen gol 68→85 ancak xGA 66,62→65,03; kalıcı etki çıkarılamaz. 4-3-1-2 karşısında rakip şut 105→132, kontra şut 12→21, xGA 10,79→13,35. Orta takibi dört rakipte de izlenen kayıpları artırdı ve ortadan kafa 16→15. Aday kabul edilmedi. Bu turu kapat, sonraki öncelik 4-3-1-2 üretimi ve 3-4-3 karşısındaki merkez bağlantıları; sonra canlı taktik ve değişiklik testleri. JS syntax, süre, konum, skor/isabet/şut, pas, enerji, xG, eşleşme, orta takip ve karşı karşıya toplamları geçti. Yalnız günlük güncellendi, tarayıcı/mobil testi yok. Ana oyun değişmedi.

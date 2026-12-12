@@ -1372,3 +1372,6 @@ Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; 
 
 ## V12.33 — Merkez stoper (12 Aralık)
 5-3-2 ve 4-3-1-2 karşısında 16 yeni maç, önceki eşlenmiş kontrolle kıyaslandı. Merkez stoperi ek markajdan çıkarınca rakip karşı karşıya 32→26, kontra şutu 18→32, xG 18,52→19,30. Aday reddedildi, motor değişmedi.
+
+## V12.33 — Top tarafındaki stoper (12 Aralık)
+16 eşlenmiş maçta ek alan markajında top tarafındaki stoperin hedefi merkezden en az 36 birim uzakta tutuldu. Stok→aday karşı karşıya 32→36, kontra şutu 18→24. Sınırsız aday 36/26. Özellikle 5-3-2 karşısında kötüleşti. Motor değişmedi.

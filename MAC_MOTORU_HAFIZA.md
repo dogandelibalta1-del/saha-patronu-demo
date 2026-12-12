@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 ters kanat ve destek denemeleri tamamlandı, adaylar alınmadı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 kontrollü koşu ve dönüş sınandı, adaylar alınmadı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1103,3 +1103,62 @@ Seed bazında runfar−ctrl: kendi xG, rakip xG, rakip kontra şutu ve hazır te
 895133 1.92 1.56 6 2
 ```
 48 eşleşmiş maç çifti: ters kanat kutuda 5/287→38/262, hazır 2→34, fakat ortadan kafa 13→12, kendi xG 43,397→43,497; kontra şutu 66→88, kontra gol 7→12. İlk grupta shape 45 kontra şutu ve 17,36 xG ile iyileştirmedi. Adaylar demoya alınmadı. Sonraki adım: koşuyu yalnız top güvenceye alındığında ve arkada yeterli destek varken başlatıp orta uçuşunda hedef takibi ve kayıp sonrası dönüşü ölçmek. 72+48 çalışma, eşleşmeler, JS syntax, süre, koordinat, gol/şut/isabet, pas, xG, son enerji sınırları geçti. Yalnız günlük değişti, mobil/tarayıcı testi yapılmadı.
+
+## V12.31 — 3-4-3 kontrollü ters kanat koşusu ve top kaybında dönüş (12 Aralık)
+ad9284f. Demo engine.js yerel kaynak ile birebir. Önceki ctrl ve runfar çıktıları tekrar kullanıldı (her biri 48). İki yeni aday aynı koşullarda 48'er tam maç. Node 24.24, spatialMatch(i,settings,[75,75],seed,true,true), i=0/1, 3-4-3 vs 5-3-2, 4-4-2, 4-3-1-2, varsayılan taktik. Aynı 8 başlangıç, bağımsız yeni tohum yok.
+safe: Top sahibi rakip kale çizgisinden <240, yatay merkezden >72 birim, phase≥0,10 ve düelloda değilken; topun en az 45 birim arkasında en az beş saha oyuncusu, üç stoper ve en az bir merkez orta saha şartı. Ters kanat ofsayt çizgisini gözeterek arka direk bölgesine koşuyor. Son tetikten itibaren 1,5 sn içinde açık ortada hedefse iniş noktasını, değilse uzak taraftaki destek alanını takip ediyor. Bu sürede top rakibe geçerse pres dışındaki koşucuya 2 sn geri dönüş hedefi verildi. Hız ve sonuç bonusu yok.
+prep: safe üzerine sadece kanada giden pas sırasında ön konumlanma eklendi. İniş yerinin en az 45 birim gerisinde beş saha oyuncusu varsa ters kanat merkeze yaklaşıyor ve kaleye en az 94 birim mesafede hedef alıyor. Arka direk koşusu için aynı kontrol şartları geçerli.
+Sütunlar: mod rakip maç; kendi gol/şut/xG/açık orta/ortadan kafa/ofsayt/açık yakalanma; rakip gol/şut/xG/kontra başlangıcı/kontra şutu/kontra gol/karşı karşıya; orta çıkışında ters kanat ceza alanında/hazır/hedef. Hazır = ters tarafta ceza alanında, merkezden <85 ve ofsaytta değil. events = koşu, orta takibi adımları, dönüş tetikleri, dönüş adımları. Seed satırı ctrl farkı kendi xG, rakip xG, kontra şutu, hazır.
+```
+ctrl all 48 41 348 43.396 287 13 6 66 75 521 68.614 790 66 7 101 5 2 6
+ctrl 5-3-2 16 10 104 12.413 96 3 2 24 26 182 25.189 293 24 2 43 0 0 2
+ctrl 4-4-2 16 17 121 14.964 92 1 2 24 26 185 25.695 253 23 1 45 0 0 2
+ctrl 4-3-1-2 16 14 123 16.019 99 9 2 18 23 154 17.729 244 19 4 13 5 2 2
+runfar all 48 50 332 43.497 262 12 1 62 72 515 70.225 828 88 12 117 38 34 48
+runfar 5-3-2 16 9 91 12.23 87 2 0 23 34 189 29.309 297 34 7 55 13 13 17
+runfar 4-4-2 16 21 130 15.875 96 5 1 22 16 177 22.108 269 35 1 35 12 8 15
+runfar 4-3-1-2 16 20 111 15.392 79 5 0 17 22 149 18.807 262 19 4 27 13 13 16
+safe all 48 30 302 36.628 274 18 2 69 75 511 65.622 822 78 12 84 8 4 17
+safe 5-3-2 16 5 85 8.634 98 7 1 29 28 168 24.571 283 27 3 36 2 1 5
+safe 4-4-2 16 9 117 14.733 99 6 0 25 29 187 23.498 277 30 5 35 3 1 5
+safe 4-3-1-2 16 16 100 13.261 77 5 1 15 18 156 17.553 262 21 4 13 3 2 7
+events 8617 3461 234 8049
+157007 0.17 -1.98 -2 2
+201577 -2.59 0.83 4 -1
+387403 -0.13 0.89 9 0
+430693 -0.3 0.35 -1 -1
+613289 -0.54 -2.48 0 0
+701219 -5.45 -1.62 4 1
+895133 1.75 2.01 -3 1
+980069 0.33 -0.99 1 0
+prep all 48 45 328 41.418 307 22 2 65 60 478 58.89 763 63 8 95 17 14 26
+prep 5-3-2 16 10 90 11.15 110 5 0 27 15 148 18.363 268 18 3 35 5 4 13
+prep 4-4-2 16 20 131 16.501 94 9 1 24 22 175 21.418 245 23 2 41 8 7 10
+prep 4-3-1-2 16 15 107 13.767 103 8 1 14 23 155 19.11 250 22 3 19 4 3 3
+events 8817 3638 238 8111
+157007 -0.27 -1.68 0 4
+201577 -3.47 1.77 4 -1
+387403 1.0 -2.16 9 2
+430693 -0.45 -0.87 2 0
+613289 2.73 -1.95 -3 1
+701219 -4.72 -2.36 -4 1
+895133 1.56 0.09 -5 3
+980069 1.64 -2.56 -6 2
+```
+Ayrı kontrol: 112919 502153 647147 966731, aynı protokol. 24 yeni ctrl ve 24 prepnew.
+```
+ctrl all 24 16 165 18.829 144 8 2 33 35 260 33.388 420 44 6 52 2 1 5
+ctrl 5-3-2 8 3 58 6.18 58 2 1 14 15 86 12.196 141 12 3 24 1 0 2
+ctrl 4-4-2 8 8 59 6.446 50 4 1 11 13 81 9.265 144 18 2 11 0 0 2
+ctrl 4-3-1-2 8 5 48 6.203 36 2 0 8 7 93 11.927 135 14 1 17 1 1 1
+prepnew all 24 16 161 18.793 144 5 0 31 50 273 37.218 414 36 7 65 8 7 15
+prepnew 5-3-2 8 5 46 4.081 50 1 0 13 21 93 13.359 141 13 4 19 3 3 7
+prepnew 4-4-2 8 3 57 7.289 54 3 0 13 21 101 14.26 128 12 3 29 3 2 7
+prepnew 4-3-1-2 8 8 58 7.423 40 1 0 5 8 79 9.599 145 11 0 17 2 2 1
+events 4278 1918 129 4262
+112919 0.16 -0.07 2 0
+502153 0.5 -1.77 -4 0
+647147 1.11 2.01 -1 3
+966731 -1.81 3.66 -5 3
+```
+İlk 48 koşulda safe hazır 4, xG 36,63, rakip kontra 78; prep hazır 14, xG 41,42, rakip kontra 63. Yeni 24 koşulda ctrl→prep hazır 1→7, rakip kontra 44→36 ama rakip xG 33,39→37,22, karşı karşıya 52→65, yenen gol 35→50. Özellikle 4-4-2 karşı karşıya 11→29. Kendi xG 18,83→18,79. 72 çift birlikte hazır 3/431→21/451 ancak üretim artışı doğrulanmadı. İki aday da beklemede, demo değişmedi. Sırada 4-4-2 karşısında kayıp sonrası ve yerleşik savunma anlarını ayırıp erken konumlanma ile dönüşü ayrı sınamak. 144 yeni motor çalıştırması. Ölçüm sayaçları çıkarılmış koşu bloğunda iki yön ve iki kanat için 24 izole kontrol geçti (eksik destek, erken faz, hedef, orta, dönüş süresi ve bitiş). JS syntax, süre, koordinat, gol/şut/isabet, pas, xG, son enerji sınırları geçti. Mobil/tarayıcı testi yapılmadı. Ana oyun değişmedi.

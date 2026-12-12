@@ -1393,3 +1393,6 @@ Pas koridoru eşiği 13→8, 4-3-3 ve 4-4-2, iki taraf, 75/75, çizgi 50, 16 eş
 
 ## V12.33 — Ofsayt tuzağı kapalı/açık
 32 maç, eşik 13, 75/75, 4-3-3 ve 4-4-2, taraflar dönüşümlü, seed 763021 ve 770940. Her çizgide sekiz eşleşme. Kapalı→açık rakip karşı karşıya ve toplam xG: çizgi 50’de 15→4 ve 8,90→5,56; çizgi 90’da 13→4 ve 6,07→2,69. Açıkken 36+38 girişimde 1+1 tuzak başarısı. Küçük örneklem.
+
+## V12.33 — Uzun pasa karşı ofsayt tuzağı
+Önceki açık/kapalı testin aynı 16 eşleşmesinde rakip uzun pas oynadı (32 maç). Kapalı→açık: çizgi 50’de rakip karşı karşıya 7→12, xG 7,11→7,31, tuzak başarısı 0/31. Çizgi 90’da karşı karşıya 3→4, xG 3,04→2,95, başarı 2/24. Her çizgide sekiz eşleşme.

@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 havadan pas savunması denendi, aday beklemede; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 stoper hedefi denendi, kanat koşusu incelemesi açık; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1040,3 +1040,28 @@ changed
 seedwise opp one and xa [(132187, -9, 0.25), (323659, -7, -0.97), (538709, -10, -1.61), (741217, -4, -0.49)]
 ```
 Toplam 32+16+16+16=80 çalıştırma. Eşleşmiş 32 kontrol ve 32 aday: rakip karşı karşıya 91→36, xG 44,479→37,522 fakat kafa 13→23, şut 328→327; kendi xG 24,880→21,138. Yeni grupta 5-3-2 xG 9,83→10,29. Aday beklemede, sonraki adım kanat ortalarında kafa vuruşu ve stoper eşleşmesini incelemek, 3-4-3 forvet bağlantısını ayrı ele almak. JS syntax, süre, koordinat, şut/gol/isabet, pas, enerji, xG kontrolleri geçti. Yalnız günlük değişti, mobil ve tarayıcı testi yapılmadı.
+
+## V12.31 — 3-4-3 açık oyun ortalarında stoper hedefi (12 Aralık)
+b0fed1c; Node 24.24 spatialMatch(i,settings,[75,75],seed,true,true), i=0/1, ters taraflar, varsayılan ayarlar. İlk grup önceki 8 seed (274013,468791,815179,943091,132187,323659,538709,741217), 3-4-3 vs 5-3-2 ve 4-4-2. basex mevcut, airx önceki havadan pas adayı, targetx aynı adayda yalnız flight.openCross için stoper hedefindeki kaleye doğru 18 birim ofseti sıfırla. 32'şer maç, ilk iki modun 64 eski skor, takım istatistiği ve olay kaydı birebir aynı. Yeni grupta seed 201577,387403,613289,980069, rakiplere 4-3-1-2 eklendi, basev mevcut ve targetv yeni aday 24'er maç.
+Mod rakip maç; iki takım için sırasıyla gol, şut, xG, karşı karşıya, açık orta, tüm kafa şutları; ardından rakip açık ortalarında hava mücadelesi aşamasına ulaşan, savunan saha oyuncusu 25 birim içinde olmayan, kafa şutu, savunmacısız kafa, alandaki toplam stoper sayısı, kendi orta çıkışlarında kutudaki kanat forveti toplamı. İlk zaman sayacında hold negatifken örnekler atlandığı için son iki sütun çıkarıldı.
+```
+basex all 32 25 207 24.881 13 191 3 48 328 44.479 91 147 13 102 82 13 12 16 11
+basex 5-3-2 16 9 80 9.611 4 86 0 24 166 21.588 44 86 7 58 48 7 7 7 3
+basex 4-4-2 16 16 127 15.269 9 105 3 24 162 22.89 47 61 6 44 34 6 5 9 8
+airx all 32 21 188 21.138 18 193 5 43 327 37.522 36 165 23 137 37 23 6 99 5
+airx 5-3-2 16 9 83 8.803 6 89 2 31 170 20.606 18 86 11 69 25 11 4 44 2
+airx 4-4-2 16 12 105 12.335 12 104 3 12 157 16.916 18 79 12 68 12 12 2 55 3
+targetx all 32 32 205 26.803 22 190 7 34 264 28.822 35 165 12 61 29 12 7 30 6
+targetx 5-3-2 16 17 90 11.316 5 93 2 17 124 13.924 17 87 6 32 16 6 4 15 5
+targetx 4-4-2 16 15 115 15.487 17 97 5 17 140 14.898 18 78 6 29 13 6 3 15 1
+basev all 24 17 172 20.288 22 139 9 45 265 34.008 52 84 3 53 39 3 2 13 7
+basev 5-3-2 8 2 48 5.167 3 52 2 16 92 11.614 21 39 1 23 16 1 0 8 2
+basev 4-4-2 8 8 63 7.132 7 38 1 17 95 13.645 27 31 2 20 17 2 2 2 0
+basev 4-3-1-2 8 7 61 7.988 12 49 6 12 78 8.749 4 14 0 10 6 0 0 3 5
+targetv all 24 15 153 16.512 14 142 9 49 245 32.477 36 93 7 43 20 7 2 21 5
+targetv 5-3-2 8 3 51 4.646 3 54 0 17 81 11.689 16 42 4 21 11 4 1 10 4
+targetv 4-4-2 8 4 53 5.993 4 50 5 15 75 8.966 10 32 1 10 3 1 0 7 1
+targetv 4-3-1-2 8 8 49 5.872 7 38 4 17 89 11.822 10 19 2 12 6 2 1 4 0
+```
+İlk grupta mevcut→airx 13→23 kafa, savunmacısız 12→6, savunma katılımlı 1→17. Boş kalan oyuncu artışı gözlenmedi. Hava mücadelesine ulaşan orta adedi arttı. targetx kafa 12; yeni örnekte ise 3→7, kendi xG 20,29→16,51 ve 4-3-1-2 rakip xG 8,75→11,82. Adaylar alınmadı.
+Düzeltilmiş 24 basev tekrarında hold<=0, duran top/korner/uçuş/sahipsiz top hariç kontrollü 3-4-3 sahipliği 25241 adım, kanat forveti ceza alanı içi 382 oyuncu-adım. 49 gözlenen giriş (kontrol tekrar başladığında içeride olan da sayılır, kesintisiz koşu sayısı değil). Açık orta çıkışında en az bir kanat forveti ceza alanında 6/139 (5-3-2 2/52, 4-4-2 0/38, 4-3-1-2 4/49). 24 tekrarın skor, istatistik ve olayları aynı. Toplam 96+48+24 çalıştırma, tekrarlar bağımsız değil. JS syntax, süre, koordinat, skor/şut/isabet, xG, pas ve son enerji sınır kontrolleri geçti. Sonraki: ters kanat koşusunun zamanlaması, orta hedefi ve geri dönüş riski, savunmada orta öncesi paylaşım. Yalnız günlük güncellendi; tarayıcı/mobil test yapılmadı.

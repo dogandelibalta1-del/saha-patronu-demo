@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 erken konumlanma ve dönüş ayrı sınandı, mevcut motor korundu; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 koşu ve orta takibi ayrıldı, mevcut motor korundu; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1200,3 +1200,28 @@ late 60 52 36 28 33
 both 75 63 47 34 40
 ```
 Geri dönüş eklenince plain→late 62→58 ve yeni 26→20; early→both ilk 63→70 ve yeni 24→20. Tek neden dönüş denemez. Plain bile stoktan 19 fazla karşı karşıya veriyor. Stok→both 69→90 farkı kontra +8, diğer açık oyun +16, kalan -3. Yeni grupta hazır ters kanat tüm modlarda 0. Kalıcı değişiklik yok. Sırada plain içindeki koşu ile orta takibini ayırmak, özellikle genişten gelen son paslarda stoper mesafesi ve 3-4-3 top kaybı öncesi konumları değerlendirmek. Sözdizimi, eşleşme, süre, koordinat, isabet/şut/gol, xG, pas, enerji ve karşı karşıya olay toplamları kontrol edildi. Tarayıcı/mobil testi yapılmadı. Ana oyun değişmedi.
+
+## V12.31 — 3-4-3 ters kanat koşusu ve orta takibi ayrı ölçüm (12 Aralık)
+de87eba. Engine.js SHA öncekiyle aynı. Node 24.24 spatialMatch(i,settings,[75,75],seed,true,true), i 0/1, iki saha, varsayılan ayarlar, 3-4-3 vs 4-4-2. Önceki 16 seed: 112919,502153,647147,966731,157007,201577,387403,430693,613289,701219,895133,980069,163193,315131,582013,851267.
+ref stok davranış, Run yalnız kontrollü koşu, chase yalnız açık orta takibi, duo ikisi. Erken konumlanma ve özel geri dönüş tümünde kapalı. Chase için de koşu uygunluk anı kaydedilir, orta öncesi hareket hedefi değişmez. Koşu şartları önceki safe ile aynı. Her mod 32 maç, aynı tohumla davranışlar değişince rastgele akış ayrışabilir. İlk ölçümde ref/Run için orta çıkış sayacı da kapanmıştı. ref için aynı skor ve takım istatistikleriyle eşleşen önceki sayaçlar, Run için düzeltilmiş tekrar kullanıldı. 160 çalıştırma, karşılaştırmada 128 sonuç, 32 tekrar ek örnek sayılmadı.
+Mod, maç, kendi gol/xG, rakip gol/xG/şut/kontra şutu/kontra gol/karşı karşıya, hazır ters kanat, rakip karşı karşıya kontra/diğer açık/duran top veya korner.
+shape: açık oyun kontrol değişimi sayısı, son kontrollü örnekte top gerisindeki saha oyuncusu ort., savunma-orta saha hat farkı m, stoperlerin yatay açıklığı m, kontroller arası süre sn, 4-4-2 genişten (merkezden ≥17 m) kale çizgisine ≤25 m ve merkezden ≤20,16 m hedefe çıkan pas sayısı ve hedefin en yakın stoper mesafesi m; ayrıca kontra dışı açık oyun karşı karşıyalarından önceki ≤2 sn içinde izlenen geniş çıkışlı pas sayısı ve hedefin en yakın stoper mesafesi m (son grupta yatay başlangıç yuvarlanır, hedef bölge sınırı yok). Ölçümler pasın çıkışında. Duran top, bekleme veya korner dizilimi kontrol takibini keser. attack: açık orta, ortadan kafa, ceza alanında ters kanat, ters kanada hedeflenen orta, takip adımı. Son satırlarda ikinci eksi ilk rakip karşı karşıya farkı ile 16 tohumda artış/eşit/azalış.
+```
+ref 32 34 28.314 52 45.077 355 46 6 69 0 6 59 4
+shape 451 6.14 25.27 34.97 0.64 183 8.95 32 9.82
+attack 177 7 1 7 0
+Run 32 23 24.516 60 51.718 351 50 8 86 2 17 58 11
+shape 458 5.88 25.32 34.93 0.66 206 8.74 41 10.4
+attack 208 13 6 7 0
+chase 32 23 30.649 40 39.003 319 38 1 63 2 6 55 2
+shape 435 6.04 25.36 35.35 0.65 182 8.83 34 10.84
+attack 208 6 5 9 2566
+duo 32 17 24.306 55 49.1 340 43 5 88 3 11 67 10
+shape 426 5.79 25.89 35.37 0.66 184 8.66 42 9.87
+attack 205 13 4 11 2628
+ref Run 17 8 2 6
+ref chase -6 5 4 7
+Run duo 2 7 2 7
+chase duo 25 12 0 4
+```
+Takibe koşu eklenince 16 başlangıçtan 12’sinde rakip karşı karşıya arttı, toplam 63→88. Stoktan sadece koşuya geçişte kontralarda 6→17 fakat diğer açık oyunda 59→58. Yalnız takip xG 28,31→30,65 ve rakip xG 45,08→39,00, ancak gol 34→23, hazır ters kanat sadece 2. Hat farkı ve pas hedefi-stoper mesafesi ortalamaları tek başına nedeni açıklamıyor. Yalnız takip yeni seed ve farklı rakiplerle, özellikle şut bitirme ve top kaybı ile birlikte doğrulanmalı. Syntax, süre, koordinat, gol/isabet/şut, enerji, pas, xG, eşleşme ve olay toplamları geçti. Ref ve duo geçmiş kayıtlarla, Run tekrarları ilk çalıştırmayla tüm takım istatistikleri ve skorlarda aynı. Yalnız günlük değişti. Mobil veya tarayıcı testi yapılmadı.

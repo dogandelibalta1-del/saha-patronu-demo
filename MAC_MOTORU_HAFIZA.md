@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.33 (canlı maç genel testi ve çevrimdışı kadro kontrolü). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.33
+Güncel demo kod sürümü: V12.33 (3-4-3 stoper paylaşımı denendi, varsayılan motor korundu). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.33
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1286,3 +1286,86 @@ Node 24.24 sahte DOM, syntax, seed 41/77/131/151. İlk uygulamada yedek üretimi
 Demo e24f7d6, ana oyun salt okunur e8f2ecc98118cf42fd9f3aef336e1ec0f8537894. Demo sürümü ve oynanış aynı. Node 24.24, sahte DOM. 20 maç, 10 diziliş, 65/75/85 seviye, .05 s, 300 s, her maç iki takımda ikişer taktik değişimi ve beşer oyuncu değişikliği (kaleci dahil). 200/200 uygulandı, 0 bekleyen, 8 kırmızı, 316 şut, 56 gol. Yeniden çalıştırılan 20 maçın raporları aynı (ek örnek değil). Süre, skor, enerji, sonlu konum, şut/isabet, pas, xG, numara tekilliği ve sıra kontrol edildi. Komutlar: node checks/live-match.cjs ve node checks/kickoff.test.mjs.
 checks/kickoff.mjs sadece yerel başlangıç verisi ön kontrolü. Ana worker/world-seed, position-fit, live-session, live-actions, tactics ve lineups alanları incelendi. Gerçek kadro veya sunucu bağlantısı yok. 10 SLOTS dizilişi ve ana attributes fonksiyonuyla üretilen örnekler, 8 saha + 8 kaleci alanı ve taktik dönüşümü denendi. Eksik on bir, eksik numara ve kaleci slotu raporlanır. Geçersiz kimlik/tekrar, geçersiz forma, eksik özellik ve taktikler test edildi.
 Açık: Ana oyunun oyuncu kimliği kalıcı, forma numarası boş olabilir. Demo forma numarası kullanıyor. Ana oyun eksik kadro, pozisyon uyumu, ihraç, hükmen sonuç ve rol atamalarını yönetiyor. Ana canlı komut dakika 1–89 arasında doğrudan uygulanıyor, demo ilk duraklamada. Diziliş geçişinde ana oyun otomatik yeniden sıralıyor, demo slotu koruyor. Resmî saatin, skorun ve ödüllerin tek yetkilisi sunucu kalmalı. Sırada yalıtılmış kadro/kimlik ile uçtan uca deneme ve mobil tarayıcı kontrolü. Yerel Chromium yok. Ana oyuna bağlantı için kullanıcı onayı gerekiyor.
+
+## V12.33 — 3-4-3 kanat savunması ve stoper paylaşımı (12 Aralık)
+831c8c1, Node 24.24, testing=true spatialMatch(i,settings,[75,75],seed,false,true), i=0/1 ters yön. 3-4-3 vs 5-3-2, 4-4-2, 4-3-1-2, 4-3-3. İlk 4 seed 219041,342498,610391,733848, ek 4 seed 104057,227514,745113,868570. Varsayılan taktik. Karşılaştırmalar aynı başlangıçları kullanır, davranış değişince rastgele akış ayrışabilir.
+Denenen davranış: top sahibi kanattayken (merkezden >85, kale çizgisine <235 motor birimi) 3-4-3 alan markajında pres yapmayan stoperleri merkeze yaklaşan en derin iki farklı rakibe mesafe ve başlangıç koridoruna göre ata. Hedefi kale yönünde 14 birim ve içe %12 kaydır, ağırlık .62×pozisyon etkisi. Kaleci, duran top, uçuş, sahipsiz top, korner ve tuzak dışında. Hız ve skor katsayılarına dokunulmadı.
+Satırlar A mevcut, B aday, rakip, maç, kendi gol/şut/xG, rakip gol/şut/xG/karşı karşıya/kontra şutu/kafa/açık orta/penaltı/kırmızı, rakibin genişten (merkezden ≥99) içeri (merkezden <115, kale çizgisine <140) gönderdiği açık oyun pası, hedefin en yakın stoperini başka bir merkez oyuncusuyla paylaştığı pas, hedefin en yakın stoperden >7 m uzakta olduğu pas, ortalama en yakın stoper mesafesi m. Ölçüm pas çıkışında; paylaşılan en yakın stoper, fiili markaj göreviyle aynı olmayabilir. Seed satırları B−A kendi xG, rakip xG, karşı karşıya ve şut.
+İlk aday her stoper sırasında yeniden hesaplandı, 32 koşul:
+```
+A all 32 35 223 27.269 49 308 37.885 67 40 17 118 2 1 187 64 132 8.38
+B all 32 41 246 30.853 41 296 37.14 60 45 13 140 3 2 177 47 85 7.18
+A 5-3-2 8 6 50 5.119 15 73 9.016 17 6 7 31 1 0 52 21 35 8.02
+B 5-3-2 8 9 60 6.102 12 79 9.886 22 7 4 36 0 0 50 16 24 7.4
+A 4-4-2 8 7 65 8.003 11 83 9.687 16 15 6 27 0 1 46 18 35 8.71
+B 4-4-2 8 11 66 8.668 7 78 10.904 14 19 1 26 3 0 46 14 26 7.68
+A 4-3-1-2 8 7 40 4.78 13 79 9.506 15 12 2 26 1 0 41 17 27 7.94
+B 4-3-1-2 8 7 51 5.539 11 77 8.062 8 13 2 24 0 1 35 10 15 6.45
+A 4-3-3 8 15 68 9.366 10 73 9.676 19 7 2 34 0 0 48 8 35 8.84
+B 4-3-3 8 14 69 10.544 11 62 8.288 16 6 6 54 0 1 46 7 20 7.0
+219041 0.577 -2.566 -4 -13
+342498 -0.056 0.823 0 -8
+610391 1.913 -2.083 -3 -6
+733848 1.15 3.082 0 15
+```
+İkinci aday her hareket adımında tek ortak görev listesi, 64 koşul:
+```
+A all 64 60 421 55.43 98 654 84.588 161 81 28 250 9 1 378 119 267 8.52
+B all 64 64 442 53.661 82 651 79.101 129 105 28 290 9 5 398 124 204 7.41
+A 5-3-2 16 9 91 9.912 36 180 24.854 48 22 8 69 4 0 107 31 79 8.39
+B 5-3-2 16 13 89 11.178 15 173 20.64 36 24 9 78 2 0 121 41 61 7.44
+A 4-4-2 16 14 113 14.936 18 181 20.658 37 28 9 56 0 1 94 35 69 8.71
+B 4-4-2 16 19 116 14.868 22 180 23.095 37 40 4 56 4 0 96 35 65 8.14
+A 4-3-1-2 16 13 94 13.568 22 150 18.347 30 21 4 47 3 0 77 32 49 8.0
+B 4-3-1-2 16 16 95 9.105 27 174 19.499 25 24 3 41 3 3 61 20 28 7.14
+A 4-3-3 16 24 123 17.015 22 143 20.73 46 10 7 78 2 0 100 21 70 8.87
+B 4-3-3 16 16 142 18.511 18 124 15.867 31 17 12 115 0 2 120 28 50 6.95
+104057 -1.039 -0.62 -9 -1
+219041 -0.496 -1.99 -2 -12
+227514 -0.868 -2.247 -9 -12
+342498 0.13 -1.264 -6 -7
+610391 2.385 -0.515 4 4
+733848 -0.596 3.496 -3 23
+745113 0.526 -1.364 -8 1
+868570 -1.812 -0.982 1 1
+```
+Üçüncü aday ortak görev listesi yalnız motorun kontra süresi dışında, 64 koşul:
+```
+A all 64 60 421 55.43 98 654 84.588 161 81 28 250 9 1 378 119 267 8.52
+B all 64 71 491 60.003 85 610 72.333 127 93 28 284 5 4 375 123 217 7.81
+A 5-3-2 16 9 91 9.912 36 180 24.854 48 22 8 69 4 0 107 31 79 8.39
+B 5-3-2 16 18 120 15.251 21 177 21.967 50 28 10 73 0 0 105 38 62 7.89
+A 4-4-2 16 14 113 14.936 18 181 20.658 37 28 9 56 0 1 94 35 69 8.71
+B 4-4-2 16 24 127 15.429 25 164 19.866 32 30 5 64 3 0 96 33 63 8.22
+A 4-3-1-2 16 13 94 13.568 22 150 18.347 30 21 4 47 3 0 77 32 49 8.0
+B 4-3-1-2 16 11 106 12.566 24 153 16.112 18 22 6 43 1 3 58 23 31 7.73
+A 4-3-3 16 24 123 17.015 22 143 20.73 46 10 7 78 2 0 100 21 70 8.87
+B 4-3-3 16 18 138 16.757 15 116 14.389 27 13 7 104 1 1 116 29 61 7.45
+104057 -1.771 -2.242 -12 -9
+219041 0.267 -1.223 -3 -13
+227514 1.171 -2.326 -5 -12
+342498 -0.19 -0.75 3 2
+610391 1.518 -2.117 -4 -6
+733848 0.6 2.668 1 10
+745113 0.917 -4.393 -14 -15
+868570 2.06 -1.871 0 -1
+```
+Son aday yeni seed 310957,434414,782201,905658 ile 32 ek eşleşme:
+```
+A all 32 46 219 28.13 37 316 41.685 76 46 10 135 3 3 186 60 132 8.8
+B all 32 35 225 24.885 37 311 39.125 63 50 6 124 7 4 166 47 92 7.77
+A 5-3-2 8 7 45 3.952 8 79 10.486 18 15 2 33 1 0 51 21 37 8.73
+B 5-3-2 8 5 47 5.615 6 78 9.863 20 13 0 31 1 0 42 9 23 7.63
+A 4-4-2 8 11 56 9.002 11 80 8.536 16 14 2 30 0 0 45 16 38 8.8
+B 4-4-2 8 8 55 5.315 9 79 10.198 18 8 3 29 2 3 46 13 31 8.31
+A 4-3-1-2 8 13 55 7.169 7 78 10.083 14 9 2 21 0 2 39 16 25 8.75
+B 4-3-1-2 8 9 45 4.631 11 83 9.372 10 24 0 22 2 1 34 15 16 6.89
+A 4-3-3 8 15 63 8.007 11 79 12.579 28 8 4 51 2 1 51 7 32 8.9
+B 4-3-3 8 13 78 9.324 11 71 9.692 15 5 3 42 2 0 44 10 22 8.01
+310957 0.087 -1.275 -7 -4
+434414 -2.302 0.253 1 1
+782201 0.432 -0.65 -4 2
+905658 -1.463 -0.887 -3 -4
+```
+Toplam 96 çiftte genişten pas hedefi en yakın stoper mesafesi 8,61→7,80 m; >7 m 399/564→309/541. Rakip xG 126,27→111,46, şut 970→921, karşı karşıya 237→190, gol 135→122, kendi gol 106→106. Rakip kontra şut 127→143 ve kontra gol 20→25. 5-3-2 karşı karşıya 66→70, 4-3-1-2 kontra şut 30→46. Son 32 çiftte kendi gol 46→35. Varsayılan motor değişmedi. Sırada 4-3-1-2 karşısında genişten merkeze geçişte ve top kaybında rollerin dönüşü, 5-3-2 iki forvet arası koşular. Düşük çizgi, ofsayt tuzağı, kanat ve tempo denge konuları korunuyor.
+96 kontrol + 32 ilk aday + 64 ikinci + 96 son aday. İkinci ve son adayda ayrıca toplam 4 taktik/oyuncu değişimi maç kontrolü. checks/wing-cover.cjs ile seed 219041 ek 16 tekrar raporlardaki tüm metriklerde eşleşti. Node sözdizimi, süre, konum, skor, isabet, şut, pas, enerji, xG kontrolleri geçti. Tarayıcı/mobil testi yapılmadı. Yalnız demo test betiği ve günlük değişti.

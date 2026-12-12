@@ -1,5 +1,5 @@
 # Saha Patronu — Maç motoru geliştirme hafızası
-Güncel demo kod sürümü: V12.31 (3-4-3 kontrollü koşu ve dönüş sınandı, adaylar alınmadı; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
+Güncel demo kod sürümü: V12.31 (3-4-3 erken konumlanma ve dönüş ayrı sınandı, mevcut motor korundu; oynanış değişmedi). Demo: https://dogandelibalta1-del.github.io/saha-patronu-demo/?v=12.31
 
 ## Yeni sohbet başlangıcı
 Önce bu dosyayı, sonra engine.js, app.js, render.js, index.html ve test-worker.js dosyalarını oku. Git geçmişi ayrıntılı sürüm kaydıdır. Bu belgeyi her değişiklikte güncelle; test sonuçlarını ve doğrulanmamış noktaları ayrı belirt. Kullanıcı onaylamadan ana Saha Patronu deposuna veya canlı oyuna entegrasyon yapma.
@@ -1162,3 +1162,41 @@ events 4278 1918 129 4262
 966731 -1.81 3.66 -5 3
 ```
 İlk 48 koşulda safe hazır 4, xG 36,63, rakip kontra 78; prep hazır 14, xG 41,42, rakip kontra 63. Yeni 24 koşulda ctrl→prep hazır 1→7, rakip kontra 44→36 ama rakip xG 33,39→37,22, karşı karşıya 52→65, yenen gol 35→50. Özellikle 4-4-2 karşı karşıya 11→29. Kendi xG 18,83→18,79. 72 çift birlikte hazır 3/431→21/451 ancak üretim artışı doğrulanmadı. İki aday da beklemede, demo değişmedi. Sırada 4-4-2 karşısında kayıp sonrası ve yerleşik savunma anlarını ayırıp erken konumlanma ile dönüşü ayrı sınamak. 144 yeni motor çalıştırması. Ölçüm sayaçları çıkarılmış koşu bloğunda iki yön ve iki kanat için 24 izole kontrol geçti (eksik destek, erken faz, hedef, orta, dönüş süresi ve bitiş). JS syntax, süre, koordinat, gol/şut/isabet, pas, xG, son enerji sınırları geçti. Mobil/tarayıcı testi yapılmadı. Ana oyun değişmedi.
+
+## V12.31 — 3-4-3 ve 4-4-2, erken konumlanma × dönüş (12 Aralık)
+72ea644, engine.js SHA değişmedi. Önceki 112919/502153/647147/966731 sekiz maçında 4-4-2'nin karşı karşıyaları stok→tam aday 11→29. Şut etiketleri kontra 1→4, diğer açık oyun 10→24, duran top/korner 0→1. Motorun kontra süresi 3 sn. Diğer açık oyun etiketi savunmanın tamamen yerleştiğini kanıtlamaz. Önceki sohbet tablosundaki 110→110 yenen gol değişim göstermiyor.
+Node 24.24 spatialMatch(i,settings,[75,75],seed,true,true), i=0/1 ters taraf, diğer ayarlar varsayılan. stock mevcut; plain kontrollü ters kanat koşusu ve orta takibi; early plain + kanat pası uçuşunda konumlanma; late plain + 2 sn geri dönüş hedefi; both ikisi birlikte. Geri dönüş kapalıyken hedef değiştirilmez, gözlem sayaçları korunur. İlk 12 seed önceki iki gruptan, stock 24, late 16, both 24 kayıt yeniden kullanıldı. 56 yeni maç bu matrisi tamamladı. Yeni 4 seed 163193/315131/582013/851267, her mod 8 ek maç. Toplam 96 yeni çalıştırma, 160 sonuç, 32 farklı eşleşmiş başlangıç (16 seed × iki yön).
+Her blokta mod, maç, kendi gol/xG, rakip gol/xG/şut/kontra şut/kontra gol/karşı karşıya, kendi hazır ters kanat, rakip karşı karşıya ayrımı kontra/diğer açık oyun/duran top veya korner. Bloklar ilk 24, yeni 8, toplam 32. play 3-5 son kayıtlı kontra başlangıcından 3–5 sn sonra diğer açık oyun; other kalan. İkili satırlar ikinci eksi ilk rakip karşı karşıya farkı ve 16 seed içinde artış/eşit/azalış. Son 5 satır diğer açık oyun karşı karşıya, son 2 sn izlenebilir hedef pası, bunlardan geniş başlangıç/havadan/orta saha→forvet (örtüşebilir).
+```
+stock 24 25 21.41 39 34.96 266 41 3 56 0 4 48 4
+plain 24 14 17.274 37 35.157 245 31 3 62 3 9 46 7
+early 24 28 23.824 35 34.514 257 38 4 63 3 10 49 4
+late 24 15 21.544 41 36.768 275 45 7 58 1 9 43 6
+both 24 23 23.789 43 35.678 276 35 5 70 9 9 60 1
+stock 8 9 6.903 13 10.117 89 5 3 13 0 2 11 0
+play Counter({'other': 10, '3-5': 1})
+plain 8 3 7.032 18 13.943 95 12 2 26 0 2 21 3
+play Counter({'other': 19, '3-5': 2})
+early 8 6 5.824 12 11.313 82 13 0 24 0 4 18 2
+play Counter({'other': 17, '3-5': 1})
+late 8 9 7.33 8 10.854 84 10 2 20 0 2 17 1
+play Counter({'other': 17})
+both 8 9 6.162 18 11.155 92 16 2 20 0 5 15 0
+play Counter({'other': 15})
+stock 32 34 28.314 52 45.077 355 46 6 69 0 6 59 4
+plain 32 17 24.306 55 49.1 340 43 5 88 3 11 67 10
+early 32 34 29.648 47 45.827 339 51 4 87 3 14 67 6
+late 32 24 28.874 49 47.623 359 55 9 78 1 11 60 7
+both 32 32 29.951 61 46.833 368 51 7 90 9 14 75 1
+stock plain 19 9 4 3
+plain early -1 7 2 7
+late both 12 7 3 6
+plain late -10 5 2 9
+early both 3 6 3 7
+stock 59 51 32 25 31
+plain 67 61 42 34 48
+early 67 54 38 24 39
+late 60 52 36 28 33
+both 75 63 47 34 40
+```
+Geri dönüş eklenince plain→late 62→58 ve yeni 26→20; early→both ilk 63→70 ve yeni 24→20. Tek neden dönüş denemez. Plain bile stoktan 19 fazla karşı karşıya veriyor. Stok→both 69→90 farkı kontra +8, diğer açık oyun +16, kalan -3. Yeni grupta hazır ters kanat tüm modlarda 0. Kalıcı değişiklik yok. Sırada plain içindeki koşu ile orta takibini ayırmak, özellikle genişten gelen son paslarda stoper mesafesi ve 3-4-3 top kaybı öncesi konumları değerlendirmek. Sözdizimi, eşleşme, süre, koordinat, isabet/şut/gol, xG, pas, enerji ve karşı karşıya olay toplamları kontrol edildi. Tarayıcı/mobil testi yapılmadı. Ana oyun değişmedi.

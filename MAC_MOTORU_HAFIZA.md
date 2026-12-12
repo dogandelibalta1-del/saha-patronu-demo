@@ -1405,3 +1405,6 @@ Aynı 16 tuzak açık maç tekrarlandı. Çizgi 50/90 için tuzak sırasında 38
 
 ## V12.33 — Ofsayt karar eşiği
 Aynı 16 kısa pas maçı tekrarlandı. İki sınır pozisyonunda alıcı rakip yarı sahada ve topun önünde. Pas anında çizgiyi 1,64 ve 5,78 cm geçti. İkisi de motorun 0,5 saha birimi (9,05 cm) toleransında, ofsayt kararı çıkmadı.
+
+## V12.33 — Ofsayt sınır testi
+24 kontrollü konumda oyuncu konum kontrolü ve pas anı karar koşulu sınandı (48 doğrulama). İki yön, iki yarı saha, top çizginin önünde/gerisinde, eşik çevresinde 0,49/0,50/0,51 saha birimi. Tüm kontroller geçti.

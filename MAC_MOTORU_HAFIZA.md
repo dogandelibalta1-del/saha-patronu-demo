@@ -1465,3 +1465,6 @@ Canlı istatistiklere ve rapora topa sahip olma, toplam ve isabetli pas, xG, ofs
 
 ## 13 Aralık 2026 — 2D hazırlık kontrolü
 16 maçta 3 ofsayt. Çizgi 90 + tuzak açık 4 maçta 22 girişim, 0 doğrudan başarı, kornerler 20–2. Kontrollü testte korner sonrası asist adayı eski pasörde kaldı. Motor değişmedi.
+## 13 Aralık 2026 — Hazırlık 2D b3e638b
+Kontra koşusu, son savunmacı, korner asisti ve uzaklaştırma, ara pası ve ofsayt algısı düzenlendi.
+24 eş senaryoda ofsayt 10→18, tuzak başarısı 0/49→4/64. Tuzak açıkken korner farkı sürüyor (21–6). Kontrollü pozisyonlar ve motor testi geçti.

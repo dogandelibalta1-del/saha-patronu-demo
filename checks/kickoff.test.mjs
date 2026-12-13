@@ -68,3 +68,16 @@ runInNewContext(engine + `
   assert.equal(new Set(active).size, 11);
 `, {home, assert, document:{querySelector: () => ({value:'75', getContext: () => ({})})}});
 console.log('Match identity checks passed');
+
+import {prepareFriendlyTeam} from './kickoff.mjs';
+const state = {club:{id:7}, players};
+const friendly = {...lineup, competition:'friendly', template:1};
+const rows = [{...friendly, competition:'league', formation:'4-4-2'}, friendly];
+assert.equal(prepareFriendlyTeam(state, rows, 1).tactics.formation, '4-3-3');
+assert.throws(() => prepareFriendlyTeam(state, rows, 0));
+assert.throws(() => prepareFriendlyTeam(state, [...rows, friendly], 1));
+for (const invalid of [{listed:true}, {teamId:8}]) {
+  const copy = structuredClone(state);
+  Object.assign(copy.players[1], invalid);
+  assert.throws(() => prepareFriendlyTeam(copy, rows, 1));
+}

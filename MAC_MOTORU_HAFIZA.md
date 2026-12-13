@@ -1459,3 +1459,6 @@ Korner olayları, duran top uzmanlığı, mevki cezası ve takım antrenmanı ba
 
 ## Canlı taktik kontrolü
 Aynı başlangıçta 9 ayar ayrı ayrı 2D akışını değiştirdi. Sol/sağ/iki kanat resmî motorda aynı hesaplanıyor. 2D pas, topa sahip olma, xG ve ofsayt canlı istatistiklerde görünmüyor.
+
+## Hazırlık maçları — 2eac91b
+Canlı istatistiklere ve rapora topa sahip olma, toplam ve isabetli pas, xG, ofsayt ve top kapma eklendi. Yerel testte 12 satır doğrulandı.

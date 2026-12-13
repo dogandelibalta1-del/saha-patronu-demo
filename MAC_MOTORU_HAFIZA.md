@@ -1426,3 +1426,6 @@ Demo hazırlık şablonunu seçiyor. Ana oyunun worldSeed, loadLineups ve valida
 
 ## V12.33 — Hazırlık davetinden kadro okuma
 Demo kontrolüne loadFriendlyTeams eklendi. Salt okunur yerel SQLite testinde bekleyen davet reddedildi, kabul edilen maç 2-0 tamamlandı, iki değişiklik geçti. Canlı D1 bağlantısı kurulmadı.
+
+## V12.33 — Ana oyun 332c20e
+Tam ve uyumlu iki kadrolu yeni hazırlık maçları için sunucu motoru bağlandı. Yerel kayıt/devam, komut, sonuç ve XP çağrısı testleri geçti. Canlı yayın doğrulaması bekliyor.

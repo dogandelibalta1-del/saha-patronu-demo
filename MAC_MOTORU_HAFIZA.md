@@ -1453,3 +1453,6 @@ Sunucu saatine göre kare seçimi, 1,2 sn tampon. Yerel iki istemci testinde 480
 
 ## Hazırlık motoru kontrolü
 Yerel testte 89. dakikada kornerler motorda 2-1, canlı veride 0-0 (seed 1234). Eksikler arasında duran top yetenekleri, mevki uyumu ve takım antrenmanı bonusu var.
+
+## Hazırlık motoru — 7df440e
+Korner olayları, duran top uzmanlığı, mevki cezası ve takım antrenmanı bağlandı. Yerel kontroller geçti, motor ve canlı veride kornerler 2-5.

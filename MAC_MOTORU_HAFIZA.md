@@ -1420,3 +1420,6 @@ Başlangıç ve 20 yerel canlı maç testi geçti, 200/200 oyuncu değişikliği
 
 ## V12.33 — Hazırlık kadrosu, 13 Aralık
 Demo hazırlık şablonunu seçiyor. Ana oyunun worldSeed, loadLineups ve validateLineup işlevleriyle yerel testte 2×(11+7) kimlik eşleşti. D1 yanıtı örnekti, canlı bağlantı bekliyor.
+
+## V12.33 — İki kadrolu çevrimdışı hazırlık maçı
+Örnek D1 yanıtıyla 4-3-3 ve 4-4-2 tam maç oynadı (2-3). 2/2 değişiklik, 22 oyuncu kimliği, özellikleri ve taktikler doğrulandı. Canlı D1 bağlantısı açık.

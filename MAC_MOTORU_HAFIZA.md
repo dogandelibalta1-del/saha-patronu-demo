@@ -1447,3 +1447,6 @@ Doğuştan Lider kaptan saha içi özelliklere %2 katkı sağlıyor (üst sını
 
 ## Canlı maç — 7744c73
 Taktik onayı düğme altına taşındı. 2D hazırlık maçında kendi aktif kadronun enerji sekmesi eklendi. Yerel taktik, enerji ve değişiklik kontrolleri geçti.
+
+## 2D senkron — bfe46c9
+Sunucu saatine göre kare seçimi, 1,2 sn tampon. Yerel iki istemci testinde 480 ms gecikme ve beş yeniden açılışta 750/750 konum eşleşti. Gerçek cihaz testi bekliyor.

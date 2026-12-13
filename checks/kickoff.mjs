@@ -110,3 +110,27 @@ export function startDemoFriendly(home, away, engine) {
     engine.setBench(index, structuredClone(team.bench));
   });
 }
+
+export async function loadFriendlyTeams(db, inviteId, {prepareTeam, shirtsFor}) {
+  check(Number.isSafeInteger(inviteId) && inviteId > 0, 'Geçersiz davet');
+  const match = await db.prepare(`
+    SELECT f.home_team, f.sender, f.recipient, s.manager AS sm, r.manager AS rm
+    FROM world_friendly_invites f
+    JOIN world_teams s ON s.id = f.sender
+    JOIN world_teams r ON r.id = f.recipient
+    WHERE f.id = ? AND f.status = 'accepted'
+  `).bind(inviteId).first();
+  check(match && match.sender !== match.recipient &&
+    [match.sender, match.recipient].includes(match.home_team), 'Hazırlık maçı bulunamadı');
+  const clubs = [{id:match.sender, manager:match.sm}, {id:match.recipient, manager:match.rm}];
+  if (match.home_team === match.recipient) clubs.reverse();
+  const clock = await db.prepare('SELECT season FROM world_clock WHERE id=1').first();
+  const [home, away, shirts] = await Promise.all([
+    ...clubs.map(club => prepareTeam(db, club, clock?.season ?? 1, 'friendly')),
+    shirtsFor(db, clubs[0].id, clubs[1].id)
+  ]);
+  const numbers = new Map(shirts.map(row => [row.id, row.number]));
+  return [home, away].map(team => prepareDemoTeam({...team,
+    players: team.players.map(p => ({...p, shirtNumber:numbers.get(p.id) ?? null}))
+  }));
+}

@@ -1414,3 +1414,6 @@ Pas ve oyuncu konumu aynı ofsayt kontrolünü kullanıyor. 48/48 kontrol geçti
 
 ## V12.33 — 13 Aralık, entegrasyon ön kontrolü
 Başlangıç ve 20 yerel canlı maç testi geçti, 200/200 oyuncu değişikliği uygulandı. Açık işler arasında kalıcı oyuncu kimliğiyle uçtan uca kadro testi ve mobil tarayıcı kontrolü var.
+
+## V12.33 — Çevrimdışı kadro eşlemesi
+Örnek kadroda boş forma numaraları maç için tamamlandı. Tam maçta 101→112 kimlik takibi ve duraklama testi geçti. Gerçek sunucu bağlantısı sonraki aşama.

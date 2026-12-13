@@ -80,3 +80,13 @@ export function prepareDemoTeam(team) {
   // Resolve the current occupant after a substitution, independent of slot order.
   return {...match, idForShirt: number => ids.get(number), shirtForId: id => shirts.get(id)};
 }
+
+export function prepareFriendlyTeam(state, lineups, template) {
+  const teamId = state.club.id;
+  check(Number.isSafeInteger(teamId) && teamId > 0, 'Geçersiz takım');
+  check(Number.isInteger(template) && template >= 0 && template <= 3, 'Geçersiz şablon');
+  const matches = lineups.filter(row => row.competition === 'friendly' && row.template === template);
+  check(matches.length === 1, 'Hazırlık kadrosu bulunamadı veya yinelendi');
+  const players = state.players.filter(p => !p.listed && (p.teamId == null || p.teamId === teamId));
+  return prepareDemoTeam({teamId, players, lineup: matches[0]});
+}

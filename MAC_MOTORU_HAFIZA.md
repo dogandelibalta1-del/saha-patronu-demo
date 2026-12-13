@@ -1408,3 +1408,6 @@ Aynı 16 kısa pas maçı tekrarlandı. İki sınır pozisyonunda alıcı rakip 
 
 ## V12.33 — Ofsayt sınır testi
 24 kontrollü konumda oyuncu konum kontrolü ve pas anı karar koşulu sınandı (48 doğrulama). İki yön, iki yarı saha, top çizginin önünde/gerisinde, eşik çevresinde 0,49/0,50/0,51 saha birimi. Tüm kontroller geçti.
+
+## V12.33 — 13 Aralık, b828134
+Pas ve oyuncu konumu aynı ofsayt kontrolünü kullanıyor. 48/48 kontrol geçti, 16 kısa pas maçında ölçülen istatistikler eşleşti. Tolerans ve tuzak ayarları korundu.

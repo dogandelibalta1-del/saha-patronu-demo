@@ -1432,3 +1432,6 @@ Tam ve uyumlu iki kadrolu yeni hazırlık maçları için sunucu motoru bağland
 
 ## V12.33 — Ana oyun 971373e
 Hazırlık maçlarında sunucu konumları anlatım sekmesine bağlandı. Yerel maç, veri ve çizim kontrolleri geçti. Mobil görünüm ve canlı yayın doğrulaması bekliyor.
+
+## Canlı maç — eec6e6e
+Kompakt skor ve Kadro/Taktik/Roller sekmeleri eklendi. Taktik taslağı ve rol atama testleri geçti. Mobil görünüm doğrulaması bekliyor.

@@ -1429,3 +1429,6 @@ Demo kontrolüne loadFriendlyTeams eklendi. Salt okunur yerel SQLite testinde be
 
 ## V12.33 — Ana oyun 332c20e
 Tam ve uyumlu iki kadrolu yeni hazırlık maçları için sunucu motoru bağlandı. Yerel kayıt/devam, komut, sonuç ve XP çağrısı testleri geçti. Canlı yayın doğrulaması bekliyor.
+
+## V12.33 — Ana oyun 971373e
+Hazırlık maçlarında sunucu konumları anlatım sekmesine bağlandı. Yerel maç, veri ve çizim kontrolleri geçti. Mobil görünüm ve canlı yayın doğrulaması bekliyor.

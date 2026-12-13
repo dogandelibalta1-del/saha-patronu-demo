@@ -1474,3 +1474,6 @@ Kale dalgası, konfeti ve golcü/skor kartı maç saatiyle 1,85 sn gösteriliyor
 İki savunmacı top ve merkez arasında görev paylaşıyor. Destek koşuları ayrıldı. Görselden kurulan 16 senaryo ve motor testi geçti.
 ## 13 Aralık 2026 — Hazırlık 2D 68c962a
 Kaleciye açık yolda koşu süreye takılmıyor. 12 açık senaryoda geri pas yerine şut, 12 baskılı senaryoda pas görüldü. İki savunmacı ve motor testleri geçti.
+## 13 Aralık 2026 — Hazırlık 2D 6236362
+Açık kanat, kaleciye karşı pas (16/16), kontra süresi, seken top asisti ve top kapma düzeltildi. Çizgi ve tuzak kararları güncellendi.
+24 eş senaryoda çizgi 90 kornerleri 13–13, tuzak açıkken 24–11. Tuzaklı korner farkı takipte.

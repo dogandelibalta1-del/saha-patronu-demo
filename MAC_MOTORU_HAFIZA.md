@@ -1441,3 +1441,6 @@ Yayın maç saatine bağlandı, iki dakikalık oyun verisi tutuluyor. Yerel 5 dk
 
 ## Canlı maç düğmeleri — 13 Aralık
 Yerel olay testinde sekmeler, taktik, diziliş, beş rol, değişiklik ve iptal, ihraç, hak sınırı ve rapor geçti. Kaptan seçimi kaydediliyor, hazırlık motorunda özel etkisi yok. Mobil dokunma testi bekliyor.
+
+## Hazırlık maçı — bb4d460
+Doğuştan Lider kaptan saha içi özelliklere %2 katkı sağlıyor (üst sınır 99). Otomatik seçim, rol değişimi, ihraç, oyuncu değişikliği ve tekrar testleri geçti.

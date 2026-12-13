@@ -1462,3 +1462,6 @@ Aynı başlangıçta 9 ayar ayrı ayrı 2D akışını değiştirdi. Sol/sağ/ik
 
 ## Hazırlık maçları — 2eac91b
 Canlı istatistiklere ve rapora topa sahip olma, toplam ve isabetli pas, xG, ofsayt ve top kapma eklendi. Yerel testte 12 satır doğrulandı.
+
+## 13 Aralık 2026 — 2D hazırlık kontrolü
+16 maçta 3 ofsayt. Çizgi 90 + tuzak açık 4 maçta 22 girişim, 0 doğrudan başarı, kornerler 20–2. Kontrollü testte korner sonrası asist adayı eski pasörde kaldı. Motor değişmedi.

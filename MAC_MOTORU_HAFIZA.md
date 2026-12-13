@@ -1438,3 +1438,6 @@ Kompakt skor ve Kadro/Taktik/Roller sekmeleri eklendi. Taktik taslağı ve rol a
 
 ## 2D canlı maç — 99d219a
 Yayın maç saatine bağlandı, iki dakikalık oyun verisi tutuluyor. Yerel 5 dk testinde normal, gecikmeli, tek eksik paket ve yedek sorgu akışlarında boş kare süresi 0. Canlı cihaz testi bekliyor.
+
+## Canlı maç düğmeleri — 13 Aralık
+Yerel olay testinde sekmeler, taktik, diziliş, beş rol, değişiklik ve iptal, ihraç, hak sınırı ve rapor geçti. Kaptan seçimi kaydediliyor, hazırlık motorunda özel etkisi yok. Mobil dokunma testi bekliyor.

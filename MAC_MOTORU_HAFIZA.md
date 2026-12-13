@@ -1470,3 +1470,5 @@ Kontra koşusu, son savunmacı, korner asisti ve uzaklaştırma, ara pası ve of
 24 eş senaryoda ofsayt 10→18, tuzak başarısı 0/49→4/64. Tuzak açıkken korner farkı sürüyor (21–6). Kontrollü pozisyonlar ve motor testi geçti.
 ## 13 Aralık 2026 — Hazırlık 2D gol animasyonu 228bffc
 Kale dalgası, konfeti ve golcü/skor kartı maç saatiyle 1,85 sn gösteriliyor. Canvas testinde dakika geçişi, yeniden giriş ve azaltılmış hareket kontrol edildi.
+## 13 Aralık 2026 — Hazırlık 2D 8581dfc
+İki savunmacı top ve merkez arasında görev paylaşıyor. Destek koşuları ayrıldı. Görselden kurulan 16 senaryo ve motor testi geçti.

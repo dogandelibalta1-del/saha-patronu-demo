@@ -84,3 +84,25 @@ for (const invalid of [{listed:true}, {teamId:8}]) {
   Object.assign(copy.players[1], invalid);
   assert.throws(() => prepareFriendlyTeam(copy, rows, 1));
 }
+
+import {loadFriendlyTeams} from './kickoff.mjs';
+const invite = {sender:7, recipient:8, home_team:8, sm:'a', rm:'b'};
+const db = {prepare(query) {
+  assert.match(query.trim(), /^SELECT/);
+  if (query.includes('world_clock')) return {first: () => ({season:3})};
+  assert.match(query, /status = 'accepted'/);
+  return {bind: id => ({first: () => id === 1 ? invite : null})};
+}};
+const readers = {
+  prepareTeam(connection, club, season, competition) {
+    assert.equal(connection, db);
+    assert.equal(season, 3);
+    assert.equal(competition, 'friendly');
+    return club.id === 8 ? opponent : fixture;
+  },
+  shirtsFor: () => [{id:201, number:99}, {id:101, number:99}]
+};
+await assert.rejects(loadFriendlyTeams(db, 2, readers), /bulunamadı/);
+const pair = await loadFriendlyTeams(db, 1, readers);
+assert.deepEqual(pair.map(t => t.teamId), [8, 7]);
+assert.deepEqual(pair.map(t => t.idForShirt(99)), [201, 101]);

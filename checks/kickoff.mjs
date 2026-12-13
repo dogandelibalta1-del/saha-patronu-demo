@@ -59,3 +59,24 @@ export function inspectKickoff(team) {
   if(!xi[0]?.keeper||xi.slice(1).some(p=>p?.keeper))issues.push('keeper-slot');
   return {teamId:team.teamId,tactics:toDemoTactics(lineup.formation,lineup.tactics),starters:xi,bench,issues};
 }
+
+export function prepareDemoTeam(team) {
+  const match = inspectKickoff(team);
+  check(!match.issues.includes('incomplete-eleven'), 'Eksik ilk on bir');
+  check(!match.issues.includes('keeper-slot'), 'Kaleci yerleşimi');
+  const selected = [...match.starters, ...match.bench];
+  const used = new Set(selected.map(p => p.shirt));
+  const ids = new Map();
+  const shirts = new Map();
+  let next = 1;
+  for (const p of selected) {
+    if (p.shirt === null) {
+      while (used.has(next)) next++;
+      p.shirt = next++;
+    }
+    ids.set(p.shirt, p.playerId);
+    shirts.set(p.playerId, p.shirt);
+  }
+  // Resolve the current occupant after a substitution, independent of slot order.
+  return {...match, idForShirt: number => ids.get(number), shirtForId: id => shirts.get(id)};
+}

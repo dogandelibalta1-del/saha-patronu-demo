@@ -1435,3 +1435,6 @@ Hazırlık maçlarında sunucu konumları anlatım sekmesine bağlandı. Yerel m
 
 ## Canlı maç — eec6e6e
 Kompakt skor ve Kadro/Taktik/Roller sekmeleri eklendi. Taktik taslağı ve rol atama testleri geçti. Mobil görünüm doğrulaması bekliyor.
+
+## 2D canlı maç — 99d219a
+Yayın maç saatine bağlandı, iki dakikalık oyun verisi tutuluyor. Yerel 5 dk testinde normal, gecikmeli, tek eksik paket ve yedek sorgu akışlarında boş kare süresi 0. Canlı cihaz testi bekliyor.

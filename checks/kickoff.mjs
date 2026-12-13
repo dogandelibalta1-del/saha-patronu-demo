@@ -90,3 +90,23 @@ export function prepareFriendlyTeam(state, lineups, template) {
   const players = state.players.filter(p => !p.listed && (p.teamId == null || p.teamId === teamId));
   return prepareDemoTeam({teamId, players, lineup: matches[0]});
 }
+
+export function startDemoFriendly(home, away, engine) {
+  check(home.teamId !== away.teamId, 'Aynı takım');
+  const teams = [home, away];
+  const ids = teams.flatMap(team => [...team.starters, ...team.bench].map(p => p.playerId));
+  check(new Set(ids).size === ids.length, 'Ortak oyuncu kimliği');
+  teams.forEach((team, index) => Object.assign(engine.tactics[index], team.tactics));
+  engine.reset();
+  teams.forEach((team, index) => {
+    for (const slot of engine.side(index)) {
+      const {shirt, a} = team.starters[slot.i];
+      Object.assign(slot, {shirt, a: {...a},
+        speed: slot.i ? engine.paceFactor(a.pace) : engine.rating(a.agility),
+        skill: engine.rating(slot.i ? a.defense : a.reflex),
+        finish: engine.rating(slot.i ? a.finishing : 75),
+        passing: engine.rating(slot.i ? a.pass : a.shortPass)});
+    }
+    engine.setBench(index, structuredClone(team.bench));
+  });
+}

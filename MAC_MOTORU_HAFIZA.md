@@ -1444,3 +1444,6 @@ Yerel olay testinde sekmeler, taktik, diziliş, beş rol, değişiklik ve iptal,
 
 ## Hazırlık maçı — bb4d460
 Doğuştan Lider kaptan saha içi özelliklere %2 katkı sağlıyor (üst sınır 99). Otomatik seçim, rol değişimi, ihraç, oyuncu değişikliği ve tekrar testleri geçti.
+
+## Canlı maç — 7744c73
+Taktik onayı düğme altına taşındı. 2D hazırlık maçında kendi aktif kadronun enerji sekmesi eklendi. Yerel taktik, enerji ve değişiklik kontrolleri geçti.

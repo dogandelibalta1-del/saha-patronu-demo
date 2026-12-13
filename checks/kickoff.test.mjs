@@ -26,3 +26,45 @@ assert.deepEqual(mutate(t=>t.players[0].shirtNumber=null).issues,['missing-shirt
 assert.deepEqual(mutate(t=>t.lineup.starters.reverse()).issues,['keeper-slot']);
 for(const fn of [t=>t.lineup.substitutes[0]=100,t=>t.players[1].shirtNumber=90,t=>delete t.players[0].attributes.aerial,t=>t.lineup.tactics={press:110},t=>t.lineup.formation='invalid',t=>t.lineup.starters[8]=999])assert.throws(()=>mutate(fn));
 console.log('Kickoff checks passed');
+
+import {prepareDemoTeam} from './kickoff.mjs';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const fixture = structuredClone(team);
+fixture.players[0].shirtNumber = 1;
+fixture.players[1].shirtNumber = null;
+fixture.players[12].shirtNumber = null;
+const home = prepareDemoTeam(fixture);
+assert.equal(home.shirtForId(101), 2);
+assert.equal(home.shirtForId(112), 3);
+assert.equal(fixture.players[1].shirtNumber, null);
+assert.throws(() => prepareDemoTeam({...team, lineup:{...lineup, starters: Array(11).fill(0)}}));
+const engine = readFileSync(new URL('../engine.js', import.meta.url), 'utf8');
+runInNewContext(engine + `
+  let seed = 763021;
+  Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  Object.assign(tactics[0], home.tactics);
+  reset();
+  for (const p of side(0)) {
+    const {shirt, a} = home.starters[p.i];
+    Object.assign(p, {shirt, a,
+      speed: p.i ? paceFactor(a.pace) : rating(a.agility),
+      skill: rating(p.i ? a.defense : a.reflex),
+      finish: rating(p.i ? a.finishing : 75),
+      passing: rating(p.i ? a.pass : a.shortPass)});
+  }
+  benches[0] = home.bench.slice();
+  step(.05);
+  assert.equal(requestSub(0, home.shirtForId(101), home.shirtForId(111)), false);
+  assert.ok(requestSub(0, home.shirtForId(101), home.shirtForId(112)));
+  hold = 1;
+  processSubs();
+  assert.equal(changes[0].length, 1);
+  assert.equal(home.idForShirt(changes[0][0].outNumber), 101);
+  assert.equal(home.idForShirt(changes[0][0].inNumber), 112);
+  const active = side(0).map(p => home.idForShirt(shirt(p)));
+  assert.ok(active.includes(112) && !active.includes(101));
+  assert.equal(new Set(active).size, 11);
+`, {home, assert, document:{querySelector: () => ({value:'75', getContext: () => ({})})}});
+console.log('Match identity checks passed');

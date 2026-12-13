@@ -1423,3 +1423,6 @@ Demo hazırlık şablonunu seçiyor. Ana oyunun worldSeed, loadLineups ve valida
 
 ## V12.33 — İki kadrolu çevrimdışı hazırlık maçı
 Örnek D1 yanıtıyla 4-3-3 ve 4-4-2 tam maç oynadı (2-3). 2/2 değişiklik, 22 oyuncu kimliği, özellikleri ve taktikler doğrulandı. Canlı D1 bağlantısı açık.
+
+## V12.33 — Hazırlık davetinden kadro okuma
+Demo kontrolüne loadFriendlyTeams eklendi. Salt okunur yerel SQLite testinde bekleyen davet reddedildi, kabul edilen maç 2-0 tamamlandı, iki değişiklik geçti. Canlı D1 bağlantısı kurulmadı.

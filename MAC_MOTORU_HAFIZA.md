@@ -1411,3 +1411,6 @@ Aynı 16 kısa pas maçı tekrarlandı. İki sınır pozisyonunda alıcı rakip 
 
 ## V12.33 — 13 Aralık, b828134
 Pas ve oyuncu konumu aynı ofsayt kontrolünü kullanıyor. 48/48 kontrol geçti, 16 kısa pas maçında ölçülen istatistikler eşleşti. Tolerans ve tuzak ayarları korundu.
+
+## V12.33 — 13 Aralık, entegrasyon ön kontrolü
+Başlangıç ve 20 yerel canlı maç testi geçti, 200/200 oyuncu değişikliği uygulandı. Açık işler arasında kalıcı oyuncu kimliğiyle uçtan uca kadro testi ve mobil tarayıcı kontrolü var.

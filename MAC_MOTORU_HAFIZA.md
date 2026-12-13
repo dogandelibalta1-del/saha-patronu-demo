@@ -1417,3 +1417,6 @@ Başlangıç ve 20 yerel canlı maç testi geçti, 200/200 oyuncu değişikliği
 
 ## V12.33 — Çevrimdışı kadro eşlemesi
 Örnek kadroda boş forma numaraları maç için tamamlandı. Tam maçta 101→112 kimlik takibi ve duraklama testi geçti. Gerçek sunucu bağlantısı sonraki aşama.
+
+## V12.33 — Hazırlık kadrosu, 13 Aralık
+Demo hazırlık şablonunu seçiyor. Ana oyunun worldSeed, loadLineups ve validateLineup işlevleriyle yerel testte 2×(11+7) kimlik eşleşti. D1 yanıtı örnekti, canlı bağlantı bekliyor.

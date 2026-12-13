@@ -1456,3 +1456,6 @@ Yerel testte 89. dakikada kornerler motorda 2-1, canlı veride 0-0 (seed 1234). 
 
 ## Hazırlık motoru — 7df440e
 Korner olayları, duran top uzmanlığı, mevki cezası ve takım antrenmanı bağlandı. Yerel kontroller geçti, motor ve canlı veride kornerler 2-5.
+
+## Canlı taktik kontrolü
+Aynı başlangıçta 9 ayar ayrı ayrı 2D akışını değiştirdi. Sol/sağ/iki kanat resmî motorda aynı hesaplanıyor. 2D pas, topa sahip olma, xG ve ofsayt canlı istatistiklerde görünmüyor.

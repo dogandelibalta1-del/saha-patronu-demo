@@ -1450,3 +1450,6 @@ Taktik onayı düğme altına taşındı. 2D hazırlık maçında kendi aktif ka
 
 ## 2D senkron — bfe46c9
 Sunucu saatine göre kare seçimi, 1,2 sn tampon. Yerel iki istemci testinde 480 ms gecikme ve beş yeniden açılışta 750/750 konum eşleşti. Gerçek cihaz testi bekliyor.
+
+## Hazırlık motoru kontrolü
+Yerel testte 89. dakikada kornerler motorda 2-1, canlı veride 0-0 (seed 1234). Eksikler arasında duran top yetenekleri, mevki uyumu ve takım antrenmanı bonusu var.
